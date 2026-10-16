@@ -22,3 +22,9 @@ target_include_directories(${CMP_NAME}
     PUBLIC
         ${CMP_INC}
 )
+
+# Link libraries for the library target
+target_link_libraries(${CMP_NAME}
+    PUBLIC
+        Time
+)
