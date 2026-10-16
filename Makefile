@@ -24,6 +24,6 @@ clean:
 
 # Run the project
 .PHONY: run
-run: build
+run:
 	@echo "Running project..."
 	@$(BUILD_BIN_DIR)/frontier
