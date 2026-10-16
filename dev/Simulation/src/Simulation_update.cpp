@@ -1,0 +1,10 @@
+#include "Simulation.hpp"
+#include <iostream>
+
+using namespace std;
+
+void Simulation::update()
+{
+    // Update simulation state here
+    cout << "Updating simulation..." << endl;
+}
