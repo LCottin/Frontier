@@ -10,6 +10,7 @@ class Time
     public:
         Time() noexcept;
         void update(void) noexcept;
+        Tick getTick(void) const noexcept;
 
     private:
         Tick _tick;

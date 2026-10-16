@@ -10,4 +10,6 @@ void Simulation::update()
     cout << "Updating simulation..." << endl;
 
     _time.update();
+
+    cout << "Current tick: " << _time.getTick() << endl;
 }
