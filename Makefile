@@ -1,6 +1,7 @@
 # Compiler and build settings
 ROOT_DIR      = $(shell pwd)
 BUILD_DIR     = $(ROOT_DIR)/build
+SCRIPTS_DIR   = $(ROOT_DIR)/scripts
 BUILD_BIN_DIR = $(BUILD_DIR)/bin
 
 # Configure the project (run CMake if necessary)
@@ -27,3 +28,9 @@ clean:
 run:
 	@echo "Running project..."
 	@$(BUILD_BIN_DIR)/frontier
+
+# Install the project (optional)
+.PHONY: install
+install:
+	@echo "Installing project..."
+	$(SCRIPTS_DIR)/install.sh
