@@ -10,6 +10,12 @@ prepare:
 	@echo "Configuring project in $(ROOT_DIR)..."
 	@mkdir -p $(BUILD_BIN_DIR)
 
+# Install dependencies
+.PHONY: install_dependencies
+install_dependencies:
+	@echo "Installing dependencies..."
+	@$(SCRIPTS_DIR)/install.bash
+
 # Build the project
 .PHONY: build
 build: prepare
