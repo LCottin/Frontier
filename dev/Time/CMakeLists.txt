@@ -24,3 +24,7 @@ target_include_directories(${CMP_NAME}
     PUBLIC
         ${CMP_INC}
 )
+
+if (BUILD_UNIT_TESTS)
+    add_subdirectory(tests)
+endif()

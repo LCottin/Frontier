@@ -4,17 +4,35 @@ BUILD_DIR     = $(ROOT_DIR)/build
 SCRIPTS_DIR   = $(ROOT_DIR)/scripts
 BUILD_BIN_DIR = $(BUILD_DIR)/bin
 
-# Configure the project (run CMake if necessary)
+# Configure the project
 .PHONY: prepare
 prepare:
 	@echo "Configuring project in $(ROOT_DIR)..."
 	@mkdir -p $(BUILD_BIN_DIR)
-	@cmake -S . -B $(BUILD_DIR)
 
 # Build the project
 .PHONY: build
 build: prepare
 	@echo "Building project..."
+	@cmake -S . -B $(BUILD_DIR)
+	@$(MAKE) -C $(BUILD_DIR) --no-print-directory
+
+# Build the unit tests
+.PHONY: build_unit_tests
+build_unit_tests: prepare
+	@cmake -S . -B $(BUILD_DIR) -DBUILD_UNIT_TESTS=ON
+	@$(MAKE) -C $(BUILD_DIR) --no-print-directory
+
+# Build the integration tests
+.PHONY: build_integration_tests
+build_integration_tests: prepare
+	@cmake -S . -B $(BUILD_DIR) -DBUILD_INTEGRATION_TESTS=ON
+	@$(MAKE) -C $(BUILD_DIR) --no-print-directory
+
+# Build all with unit and integration tests
+.PHONY: build_all
+build_all: prepare
+	@cmake -S . -B $(BUILD_DIR) -DBUILD_UNIT_TESTS=ON -DBUILD_INTEGRATION_TESTS=ON
 	@$(MAKE) -C $(BUILD_DIR) --no-print-directory
 
 # Clean the build artifacts
@@ -34,3 +52,21 @@ run:
 install:
 	@echo "Installing project..."
 	$(SCRIPTS_DIR)/install.sh
+
+# Run unit tests
+.PHONY: run_unit_tests
+run_unit_tests:
+	@echo "Running unit tests..."
+	ctest --test-dir $(BUILD_DIR) --output-on-failure -L unit
+
+# Run integration tests
+.PHONY: run_integration_tests
+run_integration_tests:
+	@echo "Running integration tests..."
+	ctest --test-dir $(BUILD_DIR) --output-on-failure -L integration
+
+# Run all tests
+.PHONY: run_all_tests
+run_all_tests:
+	@echo "Running all tests..."
+	ctest --test-dir $(BUILD_DIR) --output-on-failure
