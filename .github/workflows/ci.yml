@@ -1,0 +1,54 @@
+name: FRONTIER CI
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Build and test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          bash ./scripts/install.sh
+
+      - name: Configure CMake
+        run: >
+          make clean
+          make prepare
+
+      - name: Compile Frontier
+        run: make build -j4
+
+      - name: Compile unit tests
+        run: make build_unit_tests -j4
+
+      - name: Compile integration tests
+        run: make build_integration_tests -j4
+
+      - name: Run unit tests
+        run: make run_unit_tests
+
+      - name: Run integration tests
+        run: make run_integration_tests
+

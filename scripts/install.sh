@@ -1,4 +1,4 @@
-apt install libc++-18-dev libc++abi-18-dev libgtest-dev cmake ninja-build
+apt install -y libc++-18-dev libc++abi-18-dev libgtest-dev cmake ninja-build
 cd /usr/src/gtest
 cmake .
 make -j
