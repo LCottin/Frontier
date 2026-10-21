@@ -9,6 +9,7 @@ set(CMAKE_ASM_COMPILER clang)
 set(CMAKE_C_COMPILER   clang)
 
 option(BUILD_UNIT_TESTS         "Build unit tests"        OFF)
+option(BUILD_INTEGRATION_TESTS  "Build integration tests" OFF)
 
 project(Frontier
     LANGUAGES CXX
@@ -17,7 +18,7 @@ project(Frontier
     set(BIN_DIR                         ${CMAKE_BINARY_DIR}/bin)
     set(CMAKE_RUNTIME_OUTPUT_DIRECTORY  ${BIN_DIR})
 
-    if (BUILD_UNIT_TESTS)
+    if (BUILD_UNIT_TESTS OR BUILD_INTEGRATION_TESTS)
 
         include(FetchContent)
 
@@ -32,6 +33,11 @@ project(Frontier
 
         FetchContent_MakeAvailable(googletest)
         enable_testing()
+
+        if (BUILD_INTEGRATION_TESTS)
+            add_subdirectory(integration)
+        endif()
+
     endif()
 
     add_subdirectory(dev)

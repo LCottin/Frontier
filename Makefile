@@ -23,6 +23,11 @@ build_unit_tests: prepare
 	@cmake -S . -B $(BUILD_DIR) -DBUILD_UNIT_TESTS=ON
 	@$(MAKE) -C $(BUILD_DIR) --no-print-directory
 
+# Build the integration tests
+.PHONY: build_integration_tests
+build_integration_tests: prepare
+	@cmake -S . -B $(BUILD_DIR) -DBUILD_INTEGRATION_TESTS=ON
+	@$(MAKE) -C $(BUILD_DIR) --no-print-directory
 # Clean the build artifacts
 .PHONY: clean
 clean:
@@ -46,4 +51,10 @@ install:
 run_unit_tests:
 	@echo "Running unit tests..."
 	ctest --test-dir $(BUILD_DIR) --output-on-failure -L unit
+
+# Run integration tests
+.PHONY: run_integration_tests
+run_integration_tests:
+	@echo "Running integration tests..."
+	ctest --test-dir $(BUILD_DIR) --output-on-failure -L integration
 
