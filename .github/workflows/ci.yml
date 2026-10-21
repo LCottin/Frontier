@@ -15,25 +15,27 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
-  build-and-test:
+  build_and_test:
     name: Build and test
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
+        with:
+          submodules: recursive
 
       - name: Install build dependencies
         run: |
           sudo apt-get update
-          bash ./scripts/install.sh
+          sudo make install_dependencies
 
-      - name: Configure CMake
-        run: >
+      - name: Configure project
+        run: |
           make clean
           make prepare
 
@@ -51,4 +53,3 @@ jobs:
 
       - name: Run integration tests
         run: make run_integration_tests
-
