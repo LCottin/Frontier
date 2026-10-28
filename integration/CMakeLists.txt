@@ -1,5 +1,6 @@
 set(INTEGRATION_TEST_NAME_LIST
     simulation
+    World
 )
 
 foreach (TEST_NAME ${INTEGRATION_TEST_NAME_LIST})
