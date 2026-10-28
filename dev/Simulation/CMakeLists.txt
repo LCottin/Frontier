@@ -2,12 +2,13 @@ set(CMP_NAME "Simulation")
 set(CMP_PATH ${CMAKE_CURRENT_SOURCE_DIR})
 
 # Source files of the library
-set (CMP_SRC
+set(CMP_SRC
     ${CMP_PATH}/src/Simulation_update.cpp
+    ${CMP_PATH}/src/Simulation.cpp
 )
 
 # Include directories of the library
-set (CMP_INC
+set(CMP_INC
     ${CMP_PATH}/inc
 )
 
@@ -27,4 +28,5 @@ target_include_directories(${CMP_NAME}
 target_link_libraries(${CMP_NAME}
     PUBLIC
         Time
+        World
 )

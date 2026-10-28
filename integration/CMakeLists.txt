@@ -1,4 +1,4 @@
-set (INTEGRATION_TEST_NAME_LIST
+set(INTEGRATION_TEST_NAME_LIST
     simulation
 )
 

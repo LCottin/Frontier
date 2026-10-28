@@ -4,7 +4,7 @@
 
 using namespace std;
 
-void Simulation::update()
+void Simulation::update(void)
 {
     // Update simulation state here
     cout << "Updating simulation..." << endl;
