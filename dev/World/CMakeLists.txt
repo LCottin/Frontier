@@ -4,6 +4,7 @@ set(CMP_PATH ${CMAKE_CURRENT_SOURCE_DIR})
 # Source files of the library
 set(CMP_SRC
     ${CMP_PATH}/src/World_generate.cpp
+    ${CMP_PATH}/src/World_get_cell.cpp
     ${CMP_PATH}/src/World_get_width.cpp
     ${CMP_PATH}/src/World_get_height.cpp
     ${CMP_PATH}/src/World_get_seed.cpp

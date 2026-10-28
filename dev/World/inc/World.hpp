@@ -19,6 +19,9 @@ class World
         std::size_t getWidth(void)  const noexcept;
         std::size_t getHeight(void) const noexcept;
         seed_t      getSeed(void)   const noexcept;
+        Terrain     getCell(
+                        const std::size_t row,
+                        const std::size_t line) const;
 
     private:
         std::size_t          _Width;
