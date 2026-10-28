@@ -1,0 +1,35 @@
+#ifndef __WORLD_HPP__
+#define __WORLD_HPP__
+
+#include <cstdint>
+#include <vector>
+
+#include "Terrain.hpp"
+
+using seed_t = std::uint32_t;
+
+class World
+{
+    public:
+        explicit World(
+                    const std::size_t width  = 800,
+                    const std::size_t height = 600,
+                    const seed_t      seed   = 0);
+
+        std::size_t getWidth(void)  const noexcept;
+        std::size_t getHeight(void) const noexcept;
+        seed_t      getSeed(void)   const noexcept;
+        Terrain     getCell(
+                        const std::size_t row,
+                        const std::size_t line) const;
+
+    private:
+        std::size_t          _Width;
+        std::size_t          _Height;
+        seed_t               _Seed;
+        std::vector<Terrain> _Cells;
+
+        void _Generate(void) noexcept;
+};
+
+#endif /* __WORLD_HPP__ */

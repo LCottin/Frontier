@@ -1,4 +1,4 @@
-set (SIMULATION_TEST_NAME_LIST
+set(SIMULATION_TEST_NAME_LIST
     update
 )
 

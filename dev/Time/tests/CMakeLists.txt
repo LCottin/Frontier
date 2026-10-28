@@ -1,4 +1,4 @@
-set (TIME_TEST_NAME_LIST
+set(TIME_TEST_NAME_LIST
     update
 )
 
