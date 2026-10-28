@@ -11,10 +11,14 @@ using seed_t = std::uint32_t;
 class World
 {
     public:
-        World(
-            const std::size_t width,
-            const std::size_t height,
-            const seed_t      seed);
+        explicit World(
+                    const std::size_t width  = 800,
+                    const std::size_t height = 600,
+                    const seed_t      seed   = 0);
+
+        std::size_t getWidth(void)  const noexcept;
+        std::size_t getHeight(void) const noexcept;
+        seed_t      getSeed(void)   const noexcept;
 
     private:
         std::size_t          _Width;

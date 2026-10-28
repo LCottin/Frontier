@@ -7,7 +7,11 @@
 class Simulation
 {
     public:
-        explicit Simulation(const seed_t seed = 0);
+        explicit Simulation(
+                    const std::size_t width  = 800,
+                    const std::size_t height = 600,
+                    const seed_t      seed   = 0);
+
         void update(void);
 
     private:
