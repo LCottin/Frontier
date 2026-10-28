@@ -24,7 +24,7 @@ namespace Frontier::unit_test::time::test_data
         TimeUpdateExpected  expected;
     };
 
-    constexpr std::array<TimeUpdateScenario, 4> time_update_scenarios
+    constexpr std::array time_update_scenarios
     {
         TimeUpdateScenario
         {
