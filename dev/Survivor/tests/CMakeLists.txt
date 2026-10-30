@@ -1,0 +1,10 @@
+set(SURVIVOR_TEST_NAME_LIST
+    get_health
+    get_id
+    get_position
+    get_satiety
+)
+
+foreach (TEST_NAME ${SURVIVOR_TEST_NAME_LIST})
+    add_subdirectory(${TEST_NAME})
+endforeach()

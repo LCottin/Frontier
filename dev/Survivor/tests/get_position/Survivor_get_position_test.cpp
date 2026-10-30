@@ -1,0 +1,39 @@
+#include <gtest/gtest.h>
+
+#include "Survivor.hpp"
+#include "Survivor_get_position_tests.hpp"
+
+namespace Frontier::unit_test::survivor
+{
+    class SurvivorGetPositionTest:
+        public ::testing::Test,
+        public ::testing::WithParamInterface<test_data::SurvivorGetPositionScenario>
+    {
+    };
+
+    TEST_P(SurvivorGetPositionTest, )
+    {
+        const auto& scenario = GetParam();
+
+        Survivor survivor;
+
+        EXPECT_EQ(
+            survivor.getPosition().x,
+            scenario.expected.expected_position.x);
+
+        EXPECT_EQ(
+            survivor.getPosition().y,
+            scenario.expected.expected_position.y);
+    }
+
+    INSTANTIATE_TEST_SUITE_P
+    (
+        Scenarios,
+        SurvivorGetPositionTest,
+        ::testing::ValuesIn(test_data::survivor_get_position_scenarios),
+        [](const ::testing::TestParamInfo<test_data::SurvivorGetPositionScenario>& info)
+        {
+            return std::string(info.param.name);
+        }
+    );
+}
