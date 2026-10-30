@@ -1,0 +1,86 @@
+#ifndef __TERMINAL_RENDERER_RENDER_TESTS_HPP__
+#define __TERMINAL_RENDERER_RENDER_TESTS_HPP__
+
+#include <array>
+#include <cstdint>
+#include <string_view>
+
+#include "World.hpp"
+
+namespace Frontier::unit_test::terminal_render::test_data
+{
+    struct TerminalRendererInputs
+    {
+        std::uint64_t world_width;
+        std::uint64_t world_height;
+        seed_t        world_seed;
+    };
+
+    struct TerminalRendererExpected
+    {
+        std::string_view tag_world_size;
+        std::string_view tag_world_seed;
+        std::string_view tag_world_legend;
+    };
+
+    struct TerminalRendererScenario
+    {
+        std::string_view          name;
+        TerminalRendererInputs    inputs;
+        TerminalRendererExpected  expected;
+    };
+
+    constexpr std::array terminal_renderer_render_scenarios
+    {
+        TerminalRendererScenario
+        {
+            .name   = "Minimal_world",
+            .inputs =
+            {
+                .world_width  = 1,
+                .world_height = 1,
+                .world_seed   = 0
+            },
+            .expected =
+            {
+                .tag_world_size   = "World:",
+                .tag_world_seed   = "Seed:",
+                .tag_world_legend = "Legend:",
+            }
+        },
+        TerminalRendererScenario
+        {
+            .name   = "Intermediate_world",
+            .inputs =
+            {
+                .world_width  = 600,
+                .world_height = 800,
+                .world_seed   = UINT32_MAX/2
+            },
+            .expected =
+            {
+                .tag_world_size   = "World:",
+                .tag_world_seed   = "Seed:",
+                .tag_world_legend = "Legend:",
+            }
+        },
+        TerminalRendererScenario
+        {
+            .name   = "Maximal_world",
+            .inputs =
+            {
+                .world_width  = 1920,
+                .world_height = 1080,
+                .world_seed   = UINT32_MAX
+            },
+            .expected =
+            {
+                .tag_world_size   = "World:",
+                .tag_world_seed   = "Seed:",
+                .tag_world_legend = "Legend:",
+            }
+        }
+    };
+}
+
+#endif /* __TERMINAL_RENDERER_RENDER_TESTS_HPP__ */

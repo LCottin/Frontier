@@ -28,3 +28,7 @@ target_link_libraries(${CMP_NAME}
     PUBLIC
         World
 )
+
+if (BUILD_UNIT_TESTS)
+    add_subdirectory(tests)
+endif()
