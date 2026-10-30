@@ -1,0 +1,30 @@
+#ifndef __SURVIVOR_HPP__
+#define __SURVIVOR_HPP__
+
+#include <cstdint>
+
+using survivorID_t = std::uint32_t;
+
+typedef struct
+{
+    std::uint32_t x;
+    std::uint32_t y;
+} position_t;
+
+class Survivor
+{
+    public:
+        Survivor()                                 noexcept;
+        survivorID_t       getID(void)       const noexcept;
+        const position_t  &getPosition(void) const noexcept;
+        std::uint8_t       getSatiety(void)  const noexcept;
+        std::uint8_t       getHealth(void)   const noexcept;
+
+    private:
+        survivorID_t _ID;
+        position_t   _Position;
+        std::uint8_t _Satiety;
+        std::uint8_t _Health;
+};
+
+#endif /* __SURVIVOR_HPP__ */
