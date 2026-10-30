@@ -14,6 +14,8 @@ class Simulation
 
         void update(void);
 
+        const World &getWorld(void) const noexcept;
+
     private:
         Time  _time;
         World _world;

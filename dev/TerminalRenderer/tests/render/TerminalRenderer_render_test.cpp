@@ -1,0 +1,56 @@
+
+#include <gtest/gtest.h>
+#include <sstream>
+
+#include "TerminalRenderer.hpp"
+#include "TerminalRenderer_render_test.hpp"
+
+using namespace std;
+
+namespace Frontier::unit_test::terminal_render
+{
+    class TerminalRendererTest:
+        public ::testing::Test,
+        public ::testing::WithParamInterface<test_data::TerminalRendererScenario>
+    {
+    };
+
+    TEST_P(TerminalRendererTest, )
+    {
+        const auto& scenario = GetParam();
+
+        const World world(
+            scenario.inputs.world_width,
+            scenario.inputs.world_height,
+            scenario.inputs.world_seed);
+
+        const TerminalRenderer renderer;
+        ostringstream output;
+
+        renderer.render(world, output);
+
+        EXPECT_NE(
+            output.str().find(scenario.expected.tag_world_size),
+            string::npos);
+
+        EXPECT_NE(
+            output.str().find(scenario.expected.tag_world_seed),
+            string::npos);
+
+        EXPECT_NE(
+            output.str().find(scenario.expected.tag_world_legend),
+            string::npos);
+    }
+
+    INSTANTIATE_TEST_SUITE_P
+    (
+        Scenarios,
+        TerminalRendererTest,
+        ::testing::ValuesIn(test_data::terminal_renderer_render_scenarios),
+        [](const ::testing::TestParamInfo<test_data::TerminalRendererScenario>& info)
+        {
+            return string(info.param.name);
+        }
+    );
+}
+
