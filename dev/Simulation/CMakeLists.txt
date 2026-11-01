@@ -30,4 +30,5 @@ target_link_libraries(${CMP_NAME}
     PUBLIC
         Time
         World
+        Survivor
 )
