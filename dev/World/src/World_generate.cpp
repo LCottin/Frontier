@@ -13,7 +13,7 @@ void World::_Generate(void) noexcept
         for (size_t x = 0; x < _Width; x++)
         {
             uint32_t value = dist(rng);
-            _Cells[y * _Width + x] = static_cast<Terrain>(value % static_cast<uint32_t>(Terrain::MAX_TERRAIN_TYPES));
+            _Cells[y * _Width + x] = static_cast<Terrain>(value % static_cast<uint32_t>(Terrain::COUNT));
         }
     }
 }

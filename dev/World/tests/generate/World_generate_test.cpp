@@ -23,7 +23,7 @@ namespace Frontier::unit_test::world::test_data
             {
                 EXPECT_LT(
                     static_cast<std::uint8_t>(world.getCell(w, h)),
-                    static_cast<std::uint8_t>(Terrain::MAX_TERRAIN_TYPES));
+                    static_cast<std::uint8_t>(Terrain::COUNT));
             }
         }
 

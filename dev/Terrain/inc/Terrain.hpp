@@ -11,7 +11,7 @@ enum class Terrain : std::uint8_t
     WATER,
     FOREST,
 
-    MAX_TERRAIN_TYPES
+    COUNT
 };
 
 struct TerrainInfo
@@ -20,11 +20,11 @@ struct TerrainInfo
     char             symbol;
 };
 
-inline constexpr std::array<TerrainInfo, static_cast<std::size_t>(Terrain::MAX_TERRAIN_TYPES)> terrain_info =
+inline constexpr std::array<TerrainInfo, static_cast<std::size_t>(Terrain::COUNT)> terrain_info =
 {{
     {"Grass",  '.'},
+    {"Water",  '~'},
     {"Forest", 'T'},
-    {"Water",  '~'}
 }};
 
 constexpr const TerrainInfo& getTerrainInfo(Terrain terrain) noexcept
