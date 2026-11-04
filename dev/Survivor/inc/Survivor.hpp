@@ -14,7 +14,7 @@ typedef struct
 class Survivor
 {
     public:
-        Survivor()                                                     noexcept;
+        Survivor(const survivorID_t id)                                noexcept;
         survivorID_t       getID(void)                           const noexcept;
         const position_t  &getPosition(void)                     const noexcept;
         std::uint8_t       getSatiety(void)                      const noexcept;

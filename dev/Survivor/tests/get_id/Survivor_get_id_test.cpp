@@ -16,12 +16,12 @@ namespace Frontier::unit_test::survivor
     {
         const auto& scenario = GetParam();
 
-        std::vector<Survivor> survivors(scenario.inputs.nb_survivors);
-
         for (std::uint16_t i = 0; i < scenario.inputs.nb_survivors; i++)
         {
+            Survivor survivor(i);
+
             EXPECT_EQ(
-                survivors[i].getID(),
+                survivor.getID(),
                 i);
         }
     }

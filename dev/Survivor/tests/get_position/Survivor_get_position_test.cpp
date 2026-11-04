@@ -15,7 +15,7 @@ namespace Frontier::unit_test::survivor
     {
         const auto& scenario = GetParam();
 
-        Survivor survivor;
+        Survivor survivor(0);
 
         EXPECT_EQ(
             survivor.getPosition().x,
