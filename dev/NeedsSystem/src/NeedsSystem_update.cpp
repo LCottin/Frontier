@@ -14,9 +14,25 @@ void NeedsSystem::update(std::vector<Survivor> &survivors)
 
             if (timers.satietyTimer == 0U)
             {
-                survivor.takeDamage(1U);
+                survivor.reduceSatiety(1U);
 
                 timers.satietyTimer = 100U;
+            }
+
+            if (survivor.getSatiety() == 0U)
+            {
+                timers.healthTimer -= 1U;
+
+                if (timers.healthTimer == 0U)
+                {
+                    survivor.takeDamage(1U);
+
+                    timers.healthTimer = 100U;
+                }
+            }
+            else
+            {
+                timers.healthTimer = 100U;
             }
         }
     }

@@ -8,6 +8,7 @@ set(CMP_SRC
     ${CMP_PATH}/src/Survivor_get_position.cpp
     ${CMP_PATH}/src/Survivor_get_satiety.cpp
     ${CMP_PATH}/src/Survivor_is_alive.cpp
+    ${CMP_PATH}/src/Survivor_reduce_satiety.cpp
     ${CMP_PATH}/src/Survivor_take_damage.cpp
     ${CMP_PATH}/src/Survivor.cpp
 )

@@ -19,6 +19,7 @@ class NeedsSystem
         struct SurvivorTimers
         {
             std::uint32_t satietyTimer;
+            std::uint32_t healthTimer;
         };
 
         std::unordered_map<survivorID_t, SurvivorTimers> _SurvivorTimers;

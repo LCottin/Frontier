@@ -4,6 +4,7 @@ set(SURVIVOR_TEST_NAME_LIST
     get_position
     get_satiety
     is_alive
+    reduce_satiety
     take_damage
 )
 
