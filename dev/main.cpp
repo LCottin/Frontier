@@ -12,8 +12,11 @@ int main(void)
     Simulation        simulation(50, 50, 0);
     TerminalRenderer  terminalRenderer;
 
-    simulation.update();
-    terminalRenderer.render(simulation.getWorld(), cout);
+    while (true)
+    {
+        simulation.update();
+        terminalRenderer.render(simulation.getWorld(), cout);
+    }
 
     return 0;
 }

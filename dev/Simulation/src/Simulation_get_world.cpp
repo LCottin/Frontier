@@ -2,5 +2,5 @@
 
 const World &Simulation::getWorld(void) const noexcept
 {
-    return _world;
+    return _World;
 }
