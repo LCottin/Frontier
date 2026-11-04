@@ -22,6 +22,7 @@ class Survivor
         void               takeDamage(const std::uint8_t damage)                   noexcept;
         void               reduceSatiety(const std::uint8_t amount)                noexcept;
         bool               isAlive(void)                                     const noexcept;
+        void               moveTo(const position_t &position)                      noexcept;
 
     private:
         survivorID_t _ID;

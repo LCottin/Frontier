@@ -5,6 +5,7 @@
 #include <vector>
 
 #include "Terrain.hpp"
+#include "Survivor.hpp"
 
 using seed_t = std::uint32_t;
 
@@ -16,9 +17,10 @@ class World
                     const std::size_t height = 600,
                     const seed_t      seed   = 0);
 
-        std::size_t getWidth(void)  const noexcept;
-        std::size_t getHeight(void) const noexcept;
-        seed_t      getSeed(void)   const noexcept;
+        std::size_t getWidth(void)                        const noexcept;
+        std::size_t getHeight(void)                       const noexcept;
+        seed_t      getSeed(void)                         const noexcept;
+        bool        canMoveTo(const position_t &position) const noexcept;
         Terrain     getCell(
                         const std::size_t row,
                         const std::size_t line) const;

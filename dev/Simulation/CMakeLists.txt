@@ -5,6 +5,7 @@ set(CMP_PATH ${CMAKE_CURRENT_SOURCE_DIR})
 set(CMP_SRC
     ${CMP_PATH}/src/Simulation_get_world.cpp
     ${CMP_PATH}/src/Simulation_remove_dead_survivors.cpp
+    ${CMP_PATH}/src/Simulation_try_move_survivor.cpp
     ${CMP_PATH}/src/Simulation_update.cpp
     ${CMP_PATH}/src/Simulation.cpp
 )
@@ -33,4 +34,5 @@ target_link_libraries(${CMP_NAME}
         World
         Survivor
         NeedsSystem
+        MovementSystem
 )
