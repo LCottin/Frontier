@@ -27,6 +27,8 @@ class Simulation
         World                 _World;
         std::vector<Survivor> _Survivors;
         NeedsSystem           _NeedsSystem;
+
+        void removeDeadSurvivors(void) noexcept;
 };
 
 #endif /* __SIMULATION_HPP__ */

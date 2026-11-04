@@ -4,6 +4,7 @@ set(CMP_PATH ${CMAKE_CURRENT_SOURCE_DIR})
 # Source files of the library
 set(CMP_SRC
     ${CMP_PATH}/src/NeedsSystem_on_survivor_created.cpp
+    ${CMP_PATH}/src/NeedsSystem_on_survivor_removed.cpp
     ${CMP_PATH}/src/NeedsSystem_update.cpp
 )
 

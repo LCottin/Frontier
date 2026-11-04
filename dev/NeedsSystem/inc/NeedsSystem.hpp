@@ -13,6 +13,7 @@ class NeedsSystem
 
         void update(std::vector<Survivor> &survivors);
         void onSurvivorCreated(const survivorID_t id);
+        void onSurvivorRemoved(const survivorID_t id);
 
     private:
         struct SurvivorTimers

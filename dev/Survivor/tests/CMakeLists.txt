@@ -3,6 +3,7 @@ set(SURVIVOR_TEST_NAME_LIST
     get_id
     get_position
     get_satiety
+    is_alive
     take_damage
 )
 
