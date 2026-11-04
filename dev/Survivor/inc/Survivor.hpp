@@ -14,14 +14,14 @@ typedef struct
 class Survivor
 {
     public:
-        Survivor(const survivorID_t id)                                   noexcept;
-        survivorID_t       getID(void)                              const noexcept;
-        const position_t  &getPosition(void)                        const noexcept;
-        std::uint8_t       getSatiety(void)                         const noexcept;
-        std::uint8_t       getHealth(void)                          const noexcept;
-        void               takeDamage(const std::uint8_t damage)          noexcept;
-        void               reduceSatiety(const std::uint8_t amount)       noexcept;
-        bool               isAlive(void)                            const noexcept;
+        Survivor(const survivorID_t id, const position_t &position = {0, 0})       noexcept;
+        survivorID_t       getID(void)                                       const noexcept;
+        const position_t  &getPosition(void)                                 const noexcept;
+        std::uint8_t       getSatiety(void)                                  const noexcept;
+        std::uint8_t       getHealth(void)                                   const noexcept;
+        void               takeDamage(const std::uint8_t damage)                   noexcept;
+        void               reduceSatiety(const std::uint8_t amount)                noexcept;
+        bool               isAlive(void)                                     const noexcept;
 
     private:
         survivorID_t _ID;

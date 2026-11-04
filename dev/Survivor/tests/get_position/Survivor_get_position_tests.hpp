@@ -7,14 +7,21 @@
 
 namespace Frontier::unit_test::survivor::test_data
 {
+    struct SurvivorGetPositionInputs
+    {
+        bool       use_default;
+        position_t position;
+    };
+
     struct SurvivorGetPositionExpected
     {
-        position_t expected_position;
+        position_t position;
     };
 
     struct SurvivorGetPositionScenario
     {
         std::string_view             name;
+        SurvivorGetPositionInputs    inputs;
         SurvivorGetPositionExpected  expected;
     };
 
@@ -22,7 +29,29 @@ namespace Frontier::unit_test::survivor::test_data
     {
         SurvivorGetPositionScenario
         {
-            .name       = "Initial_position",
+            .name       = "Minimal_position",
+            .inputs     = {false, 0, 0},
+            .expected   = {0, 0}
+        },
+
+        SurvivorGetPositionScenario
+        {
+            .name       = "Intermediate_position",
+            .inputs     = {false, 800, 600},
+            .expected   = {800, 600}
+        },
+
+        SurvivorGetPositionScenario
+        {
+            .name       = "Maximal_position",
+            .inputs     = {false, 1920, 1080},
+            .expected   = {1920, 1080}
+        },
+
+        SurvivorGetPositionScenario
+        {
+            .name       = "Default_position",
+            .inputs     = {true},
             .expected   = {0, 0}
         },
     };

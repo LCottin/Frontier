@@ -15,15 +15,25 @@ namespace Frontier::unit_test::survivor
     {
         const auto& scenario = GetParam();
 
-        Survivor survivor(0);
+        const Survivor survivor = [&]() -> Survivor
+        {
+            if (scenario.inputs.use_default == false)
+            {
+                return Survivor(
+                    0,
+                    scenario.inputs.position);
+            }
+
+            return Survivor(0);
+        }();
 
         EXPECT_EQ(
             survivor.getPosition().x,
-            scenario.expected.expected_position.x);
+            scenario.expected.position.x);
 
         EXPECT_EQ(
             survivor.getPosition().y,
-            scenario.expected.expected_position.y);
+            scenario.expected.position.y);
     }
 
     INSTANTIATE_TEST_SUITE_P
