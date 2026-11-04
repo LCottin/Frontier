@@ -14,5 +14,6 @@ Simulation::Simulation(
     for (size_t i = 0; i < survivors; i++)
     {
         _Survivors.emplace_back();
+        _NeedsSystem.onSurvivorCreated(_Survivors.back().getID());
     }
 }

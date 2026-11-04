@@ -4,6 +4,7 @@ add_subdirectory(Terrain)
 add_subdirectory(World)
 add_subdirectory(TerminalRenderer)
 add_subdirectory(Survivor)
+add_subdirectory(NeedsSystem)
 
 add_executable(frontier
     main.cpp

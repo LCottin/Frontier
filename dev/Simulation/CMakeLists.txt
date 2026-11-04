@@ -31,4 +31,5 @@ target_link_libraries(${CMP_NAME}
         Time
         World
         Survivor
+        NeedsSystem
 )

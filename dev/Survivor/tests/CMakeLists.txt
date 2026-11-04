@@ -3,6 +3,7 @@ set(SURVIVOR_TEST_NAME_LIST
     get_id
     get_position
     get_satiety
+    take_damage
 )
 
 foreach (TEST_NAME ${SURVIVOR_TEST_NAME_LIST})

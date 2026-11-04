@@ -10,6 +10,7 @@ void Simulation::update(void)
     cout << "Updating simulation..." << endl;
 
     _Time.update();
+    _NeedsSystem.update(_Survivors);
 
     cout << "Current tick: " << _Time.getTick() << endl;
 }

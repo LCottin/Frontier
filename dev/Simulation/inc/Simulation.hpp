@@ -7,6 +7,7 @@
 #include "Time.hpp"
 #include "World.hpp"
 #include "Survivor.hpp"
+#include "NeedsSystem.hpp"
 
 class Simulation
 {
@@ -25,7 +26,7 @@ class Simulation
         Time                  _Time;
         World                 _World;
         std::vector<Survivor> _Survivors;
-
+        NeedsSystem           _NeedsSystem;
 };
 
 #endif /* __SIMULATION_HPP__ */
