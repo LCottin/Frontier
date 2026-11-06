@@ -27,12 +27,12 @@ int main(void)
         terminalRenderer.render(simulation, cout);
 
         char input;
-        cout << "\nCommand (z/q/s/d, n, r, q): ";
+        cout << "\nCommand (z/q/s/d, n, r, x): ";
 
         if (!(cin >> input))
             break;
 
-        if (input == 'q')
+        if (input == 'x')
             break;
 
         switch (input)
