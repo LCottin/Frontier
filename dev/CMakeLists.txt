@@ -13,9 +13,6 @@ add_executable(frontier
 
 target_link_libraries(frontier
     Simulation
-    Time
-    Terrain
-    World
     TerminalRenderer
-    Survivor
+    MovementSystem
 )
