@@ -3,6 +3,7 @@ set(CMP_PATH ${CMAKE_CURRENT_SOURCE_DIR})
 
 # Source files of the library
 set(CMP_SRC
+    ${CMP_PATH}/src/TerminalRenderer_map.cpp
     ${CMP_PATH}/src/TerminalRenderer_render.cpp
 )
 
@@ -26,7 +27,7 @@ target_include_directories(${CMP_NAME}
 # Link with libraries if needed
 target_link_libraries(${CMP_NAME}
     PUBLIC
-        World
+        Simulation
 )
 
 if (BUILD_UNIT_TESTS)

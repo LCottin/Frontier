@@ -3,8 +3,8 @@
 #include <algorithm>
 
 bool Simulation::tryMoveSurvivor(
-    survivorID_t  id,
-    Direction    &direction) noexcept
+    survivorID_t id,
+    Direction    direction) noexcept
 {
     bool canMove;
 

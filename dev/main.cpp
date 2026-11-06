@@ -7,15 +7,16 @@ using namespace std;
 
 int main(void)
 {
-    cout << "Hello, World!" << endl;
+    /* Clear screen first */
+    cout << "\033[2J\033[H" << endl;
 
-    Simulation        simulation(50, 50, 0);
+    Simulation        simulation(20, 20, 0, 2);
     TerminalRenderer  terminalRenderer;
 
     while (true)
     {
         simulation.update();
-        terminalRenderer.render(simulation.getWorld(), cout);
+        terminalRenderer.render(simulation, cout);
     }
 
     return 0;

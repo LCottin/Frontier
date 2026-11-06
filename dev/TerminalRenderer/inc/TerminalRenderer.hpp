@@ -4,14 +4,17 @@
 #include <cstdint>
 #include <ostream>
 
-#include "World.hpp"
+#include "Simulation.hpp"
 
 class TerminalRenderer
 {
     public:
         void render(
-            const World  &world,
-            std::ostream &output) const;
+            const Simulation  &simulation,
+            std::ostream      &output) const;
+
+    private:
+            std::vector<std::string> _Map(const Simulation &simulation) const;
 };
 
 #endif /* __TERMINAL_RENDERER_HPP__ */

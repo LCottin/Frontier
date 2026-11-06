@@ -3,11 +3,19 @@
 
 using namespace std;
 
-
 void TerminalRenderer::render(
-    const World &world,
-    ostream     &output) const
+    const Simulation& simulation,
+    ostream&          output) const
 {
+    const World& world    = simulation.getWorld();
+    const auto& survivors = simulation.getSurvivors();
+
+    const auto map = _Map(simulation);
+
+    /* Reset cursor cursor to top-left */
+    output << "\033[H";
+
+    /* Display world settings */
     output << "\n\nWorld: "
            << world.getWidth() << "x" << world.getHeight()
            << " | Seed: " << world.getSeed()
@@ -18,35 +26,39 @@ void TerminalRenderer::render(
     {
         output << (x % 10);
     }
-
     output << "\n\n";
 
-    /* Print terrain map */
+    /* Print map with row coordinates */
     for (size_t y = 0; y < world.getHeight(); y++)
     {
-        if (y < 10)
-        {
-            output << ' ';
-        }
-
-        output << y << "\t";
-
-        for (size_t x = 0; x < world.getWidth(); x++)
-        {
-            const auto terrain = world.getCell(x, y);
-            output << getTerrainInfo(terrain).symbol;
-        }
-
-        output << '\n';
+        output << (y < 10 ? " " : "")
+               << y << "\t"
+               << map[y] << '\n';
     }
 
     /* Print terrain legend */
     output << "\nLegend:\n";
-
     for (const auto& info : terrain_info)
     {
         output << "  "
                << info.symbol << " : "
                << info.name << '\n';
     }
+
+    /* Print survivors information */
+    if (survivors.empty() == false)
+    {
+        output << "\nSurvivors:\n";
+        for (const Survivor& survivor : survivors)
+        {
+            output << "\033[2K  ";
+            survivor.displayInfo(output);
+            output << '\n';
+        }
+    }
+
+    /* Clear remaining lines from previous frame */
+    output << "\033[J";
+
+    output.flush();
 }

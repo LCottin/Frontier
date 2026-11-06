@@ -21,11 +21,12 @@ class Simulation
 
         void update(void);
 
-        const World &getWorld(void) const noexcept;
+        const World                 &getWorld(void)     const noexcept;
+        const std::vector<Survivor> &getSurvivors(void) const noexcept;
 
         bool tryMoveSurvivor(
-                survivorID_t  id,
-                Direction    &direction) noexcept;
+                survivorID_t id,
+                Direction    direction) noexcept;
 
     private:
         Time                  _Time;
