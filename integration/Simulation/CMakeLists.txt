@@ -1,6 +1,7 @@
 set(SIMULATION_TEST_NAME_LIST
     determinism
     move_invalid_direction
+    move_invalid_position
     remove_dead
     update_needs
 )
