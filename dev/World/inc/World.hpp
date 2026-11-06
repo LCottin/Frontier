@@ -21,6 +21,7 @@ class World
         std::size_t getHeight(void)                       const noexcept;
         seed_t      getSeed(void)                         const noexcept;
         bool        canMoveTo(const position_t &position) const noexcept;
+        Terrain     getCell(const position_t &position)   const;
         Terrain     getCell(
                         const std::size_t row,
                         const std::size_t line) const;
@@ -31,7 +32,12 @@ class World
         seed_t               _Seed;
         std::vector<Terrain> _Cells;
 
-        void _Generate(void) noexcept;
+        void _Generate(void)                                     noexcept;
+        bool _IsPositionInside(const position_t &position) const noexcept;
+        bool _IsPositionInside(
+                const std::size_t row,
+                const std::size_t line)                    const noexcept;
+        bool _IsCellWalkable(const Terrain cell)           const noexcept;
 };
 
 #endif /* __WORLD_HPP__ */
