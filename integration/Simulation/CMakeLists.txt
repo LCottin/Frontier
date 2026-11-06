@@ -1,5 +1,5 @@
 set(SIMULATION_TEST_NAME_LIST
-    update
+    determinism
 )
 
 foreach (TEST_NAME ${SIMULATION_TEST_NAME_LIST})

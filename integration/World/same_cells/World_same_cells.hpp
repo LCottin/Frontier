@@ -57,4 +57,4 @@ namespace Frontier::integration::world::test_data
     };
 }
 
-#endif /* __WORLD_GET_HEIGHT_TEST_HPP__ */
+#endif /* __WORLD_SAME_CELLS_HPP__ */
