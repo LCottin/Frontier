@@ -14,7 +14,6 @@ namespace Frontier::unit_test::world::test_data
 
     TEST_P(WorldGetWidthTest, )
     {
-        const auto& scenario = GetParam();
         const World world;
 
         for (std::size_t h = 0; h < world.getHeight(); h++)

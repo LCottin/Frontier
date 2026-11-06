@@ -19,7 +19,7 @@ namespace Frontier::unit_test::terminal_render
     {
         const auto& scenario = GetParam();
 
-        const World world(
+        const Simulation simulation(
             scenario.inputs.world_width,
             scenario.inputs.world_height,
             scenario.inputs.world_seed);
@@ -27,7 +27,7 @@ namespace Frontier::unit_test::terminal_render
         const TerminalRenderer renderer;
         ostringstream output;
 
-        renderer.render(world, output);
+        renderer.render(simulation, output);
 
         EXPECT_NE(
             output.str().find(scenario.expected.tag_world_size),

@@ -8,6 +8,7 @@
 #include "World.hpp"
 #include "Survivor.hpp"
 #include "NeedsSystem.hpp"
+#include "MovementSystem.hpp"
 
 class Simulation
 {
@@ -20,13 +21,19 @@ class Simulation
 
         void update(void);
 
-        const World &getWorld(void) const noexcept;
+        const World                 &getWorld(void)     const noexcept;
+        const std::vector<Survivor> &getSurvivors(void) const noexcept;
+
+        bool tryMoveSurvivor(
+                survivorID_t id,
+                Direction    direction) noexcept;
 
     private:
         Time                  _Time;
         World                 _World;
         std::vector<Survivor> _Survivors;
         NeedsSystem           _NeedsSystem;
+        MovementSystem        _MovementSystem;
 
         void removeDeadSurvivors(void) noexcept;
 };

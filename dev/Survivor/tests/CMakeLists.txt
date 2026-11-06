@@ -1,9 +1,11 @@
 set(SURVIVOR_TEST_NAME_LIST
+    display_info
     get_health
     get_id
     get_position
     get_satiety
     is_alive
+    move_to
     reduce_satiety
     take_damage
 )

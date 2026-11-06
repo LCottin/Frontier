@@ -3,11 +3,13 @@ set(CMP_PATH ${CMAKE_CURRENT_SOURCE_DIR})
 
 # Source files of the library
 set(CMP_SRC
+    ${CMP_PATH}/src/Survivor_display_info.cpp
     ${CMP_PATH}/src/Survivor_get_health.cpp
     ${CMP_PATH}/src/Survivor_get_id.cpp
     ${CMP_PATH}/src/Survivor_get_position.cpp
     ${CMP_PATH}/src/Survivor_get_satiety.cpp
     ${CMP_PATH}/src/Survivor_is_alive.cpp
+    ${CMP_PATH}/src/Survivor_move_to.cpp
     ${CMP_PATH}/src/Survivor_reduce_satiety.cpp
     ${CMP_PATH}/src/Survivor_take_damage.cpp
     ${CMP_PATH}/src/Survivor.cpp
