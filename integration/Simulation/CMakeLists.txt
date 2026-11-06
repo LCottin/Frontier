@@ -1,5 +1,6 @@
 set(SIMULATION_TEST_NAME_LIST
     determinism
+    remove_dead
     update_needs
 )
 
