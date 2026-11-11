@@ -3,7 +3,7 @@
 #include <sstream>
 
 #include "TerminalRenderer.hpp"
-#include "TerminalRenderer_render_test.hpp"
+#include "TerminalRenderer_render_tests.hpp"
 
 using namespace std;
 
@@ -39,6 +39,26 @@ namespace Frontier::unit_test::terminal_render
 
         EXPECT_NE(
             output.str().find(scenario.expected.tag_world_legend),
+            string::npos);
+
+        EXPECT_NE(
+            output.str().find(scenario.expected.tag_world_survivors),
+            string::npos);
+
+        EXPECT_NE(
+            output.str().find(scenario.expected.tag_world_S),
+            string::npos);
+
+        EXPECT_NE(
+            output.str().find(scenario.expected.tag_world_ID),
+            string::npos);
+
+        EXPECT_NE(
+            output.str().find(scenario.expected.tag_world_health),
+            string::npos);
+
+        EXPECT_NE(
+            output.str().find(scenario.expected.tag_world_satiety),
             string::npos);
     }
 

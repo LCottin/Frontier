@@ -37,3 +37,7 @@ target_link_libraries(${CMP_NAME}
         NeedsSystem
         MovementSystem
 )
+
+if (BUILD_UNIT_TESTS)
+    add_subdirectory(tests)
+endif()

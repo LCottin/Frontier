@@ -39,7 +39,6 @@ namespace Frontier::integration::simulation::test_data
             EXPECT_EQ(
                 survivor.getHealth(),
                 scenario.expected.health);
-
         }
     }
 
