@@ -3,17 +3,17 @@
 
 #include <cstdint>
 
-using Tick = std::uint64_t;
+using tick_t = std::uint64_t;
 
 class Time
 {
     public:
         Time() noexcept;
         void update(void) noexcept;
-        Tick getTick(void) const noexcept;
+        tick_t getTick(void) const noexcept;
 
     private:
-        Tick _tick;
+        tick_t _tick;
 };
 
 #endif /* __TIME_HPP__ */

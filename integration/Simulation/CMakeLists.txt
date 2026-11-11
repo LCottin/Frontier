@@ -1,5 +1,9 @@
 set(SIMULATION_TEST_NAME_LIST
-    update
+    determinism
+    move_invalid_direction
+    move_invalid_position
+    remove_dead
+    update_needs
 )
 
 foreach (TEST_NAME ${SIMULATION_TEST_NAME_LIST})

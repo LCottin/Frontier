@@ -17,14 +17,14 @@ class World
                     const std::size_t height = 600,
                     const seed_t      seed   = 0);
 
-        std::size_t getWidth(void)                        const noexcept;
-        std::size_t getHeight(void)                       const noexcept;
-        seed_t      getSeed(void)                         const noexcept;
-        bool        canMoveTo(const position_t &position) const noexcept;
-        Terrain     getCell(const position_t &position)   const;
-        Terrain     getCell(
-                        const std::size_t row,
-                        const std::size_t line) const;
+        std::uint32_t   getWidth(void)                        const noexcept;
+        std::uint32_t   getHeight(void)                       const noexcept;
+        seed_t          getSeed(void)                         const noexcept;
+        bool            canMoveTo(const position_t &position) const noexcept;
+        Terrain         getCell(const position_t &position)   const;
+        Terrain         getCell(
+                            const std::size_t row,
+                            const std::size_t line) const;
 
     private:
         std::size_t          _Width;

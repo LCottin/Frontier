@@ -76,3 +76,9 @@ run_integration_tests:
 run_all_tests:
 	@echo "Running all tests..."
 	ctest --test-dir $(BUILD_DIR) --output-on-failure
+
+# Run failed tests
+.PHONY: run_failed_tests
+run_failed_tests:
+	@echo "Running all failed tests..."
+	ctest --test-dir $(BUILD_DIR) --output-on-failure --rerun-failed
