@@ -1,6 +1,9 @@
 #include "Survivor.hpp"
 
-survivorID_t Survivor::getID(void) const noexcept
+namespace frontier::core::survivor
 {
-    return _ID;
+    survivorID_t Survivor::getID(void) const noexcept
+    {
+        return _ID;
+    }
 }

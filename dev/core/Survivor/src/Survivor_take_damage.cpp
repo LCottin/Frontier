@@ -1,13 +1,16 @@
 #include "Survivor.hpp"
 
-void Survivor::takeDamage(const std::uint8_t damage) noexcept
+namespace frontier::core::survivor
 {
-    if (damage >= _Health)
+    void Survivor::takeDamage(const std::uint8_t damage) noexcept
     {
-        _Health = 0U;
-    }
-    else
-    {
-        _Health -= damage;
+        if (damage >= _Health)
+        {
+            _Health = 0U;
+        }
+        else
+        {
+            _Health -= damage;
+        }
     }
 }

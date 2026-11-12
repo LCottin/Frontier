@@ -2,20 +2,23 @@
 
 #include <stdexcept>
 
-Terrain World::getCell(
-    const std::size_t row,
-    const std::size_t line) const
+namespace frontier::core::world
 {
-    if (_IsPositionInside(row, line) == false)
+    terrain::Terrain World::getCell(
+        const std::size_t row,
+        const std::size_t line) const
     {
-        throw std::out_of_range("World coordinate out of range");
+        if (_IsPositionInside(row, line) == false)
+        {
+            throw std::out_of_range("World coordinate out of range");
+        }
+
+        return _Cells[line * _Width + row];
     }
 
-    return _Cells[line * _Width + row];
-}
 
-
-Terrain World::getCell(const position_t &position) const
-{
-    return getCell(position.x, position.y);
+    terrain::Terrain World::getCell(const survivor::position_t &position) const
+    {
+        return getCell(position.x, position.y);
+    }
 }

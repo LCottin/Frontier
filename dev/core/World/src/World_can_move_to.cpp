@@ -1,18 +1,21 @@
 #include "World.hpp"
 
-bool World::canMoveTo(const position_t &position) const noexcept
+namespace frontier::core::world
 {
-    bool canMove;
-
-    if (_IsPositionInside(position) == false)
+    bool World::canMoveTo(const survivor::position_t &position) const noexcept
     {
-        canMove = false;
-    }
-    else
-    {
-        const Terrain cell = getCell(position);
-        canMove            = _IsCellWalkable(cell);
-    }
+        bool canMove;
 
-    return canMove;
+        if (_IsPositionInside(position) == false)
+        {
+            canMove = false;
+        }
+        else
+        {
+            const terrain::Terrain cell = getCell(position);
+            canMove                     = _IsCellWalkable(cell);
+        }
+
+        return canMove;
+    }
 }

@@ -1,8 +1,11 @@
 #include "Simulation.hpp"
 
-void Simulation::update(void)
+namespace frontier::core::simulation
 {
-    _Time.update();
-    _NeedsSystem.update(_Survivors);
-    removeDeadSurvivors();
+    void Simulation::update(void)
+    {
+        _Time.update();
+        _NeedsSystem.update(_Survivors);
+        removeDeadSurvivors();
+    }
 }

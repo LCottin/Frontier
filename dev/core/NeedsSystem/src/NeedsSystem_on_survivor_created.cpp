@@ -2,12 +2,17 @@
 
 #include <stdexcept>
 
-void NeedsSystem::onSurvivorCreated(const survivorID_t id)
+namespace frontier::core::needs_system
 {
-    const auto [it, inserted] = _SurvivorTimers.try_emplace(id, SurvivorTimers{100U, 100U});
+    using survivor::survivorID_t;
 
-    if (inserted == false)
+    void NeedsSystem::onSurvivorCreated(const survivorID_t id)
     {
-        throw std::invalid_argument("Survivor already exists");
+        const auto [it, inserted] = _SurvivorTimers.try_emplace(id, SurvivorTimers{100U, 100U});
+
+        if (inserted == false)
+        {
+            throw std::invalid_argument("Survivor already exists");
+        }
     }
 }

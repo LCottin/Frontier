@@ -7,37 +7,44 @@
 #include "Terrain.hpp"
 #include "Survivor.hpp"
 
-using seed_t = std::uint32_t;
-
-class World
+namespace frontier::core::world
 {
-    public:
-        explicit World(
-                    const std::size_t width  = 800,
-                    const std::size_t height = 600,
-                    const seed_t      seed   = 0);
+    namespace terrain = frontier::core::terrain;
+    namespace survivor = frontier::core::survivor;
 
-        std::uint32_t   getWidth(void)                        const noexcept;
-        std::uint32_t   getHeight(void)                       const noexcept;
-        seed_t          getSeed(void)                         const noexcept;
-        bool            canMoveTo(const position_t &position) const noexcept;
-        Terrain         getCell(const position_t &position)   const;
-        Terrain         getCell(
-                            const std::size_t row,
-                            const std::size_t line) const;
+    using seed_t = std::uint32_t;
 
-    private:
-        std::size_t          _Width;
-        std::size_t          _Height;
-        seed_t               _Seed;
-        std::vector<Terrain> _Cells;
+    class World
+    {
+        public:
+            explicit World(
+                        const std::size_t width  = 800,
+                        const std::size_t height = 600,
+                        const seed_t      seed   = 0);
 
-        void _Generate(void)                                     noexcept;
-        bool _IsPositionInside(const position_t &position) const noexcept;
-        bool _IsPositionInside(
-                const std::size_t row,
-                const std::size_t line)                    const noexcept;
-        bool _IsCellWalkable(const Terrain cell)           const noexcept;
-};
+            std::uint32_t   getWidth(void)                                         const noexcept;
+            std::uint32_t   getHeight(void)                                        const noexcept;
+            seed_t          getSeed(void)                                          const noexcept;
+            bool            canMoveTo(const survivor::position_t &position)        const noexcept;
+            terrain::Terrain         getCell(const survivor::position_t &position) const;
+            terrain::Terrain         getCell(
+                                const std::size_t row,
+                                const std::size_t line) const;
+
+        private:
+            std::size_t          _Width;
+            std::size_t          _Height;
+            seed_t               _Seed;
+            std::vector<terrain::Terrain> _Cells;
+
+            void _Generate(void)                                               noexcept;
+            bool _IsPositionInside(const survivor::position_t &position) const noexcept;
+            bool _IsPositionInside(
+                    const std::size_t row,
+                    const std::size_t line)                   const noexcept;
+
+            bool _IsCellWalkable(const terrain::Terrain cell) const noexcept;
+    };
+}
 
 #endif /* __WORLD_HPP__ */

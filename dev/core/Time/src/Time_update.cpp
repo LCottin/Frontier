@@ -1,6 +1,9 @@
 #include "Time.hpp"
 
-void Time::update(void) noexcept
+namespace frontier::core::time
 {
-    _tick++;
+    void Time::update(void) noexcept
+    {
+        _Tick++;
+    }
 }

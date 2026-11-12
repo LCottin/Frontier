@@ -1,37 +1,44 @@
 #include "TerminalRenderer.hpp"
 #include "Terrain.hpp"
+#include "World.hpp"
+#include "Survivor.hpp"
 
-using namespace std;
-
-vector<string> TerminalRenderer::_Map(
-    const Simulation& simulation) const
+namespace frontier::rendering::terminal_renderer
 {
-    const World& world    = simulation.getWorld();
-    const auto& survivors = simulation.getSurvivors();
+    using namespace std;
+    using namespace frontier::core::world;
+    using namespace frontier::core::survivor;
 
-    vector<string> map(
-        world.getHeight(),
-        string(world.getWidth(), ' '));
-
-    /* Initialize terrain */
-    for (size_t y = 0; y < world.getHeight(); y++)
+    vector<string> TerminalRenderer::_Map(
+        const simulation::Simulation& simulation) const
     {
-        for (size_t x = 0; x < world.getWidth(); x++)
+        const World& world    = simulation.getWorld();
+        const auto& survivors = simulation.getSurvivors();
+
+        vector<string> map(
+            world.getHeight(),
+            string(world.getWidth(), ' '));
+
+        /* Initialize terrain */
+        for (size_t y = 0; y < world.getHeight(); y++)
         {
-            map[y][x] = getTerrainInfo(world.getCell(x, y)).symbol;
+            for (size_t x = 0; x < world.getWidth(); x++)
+            {
+                map[y][x] = getTerrainInfo(world.getCell(x, y)).symbol;
+            }
         }
-    }
 
-    /* Place survivors */
-    for (const Survivor& survivor : survivors)
-    {
-        const position_t& position = survivor.getPosition();
-
-        if ((position.x < world.getWidth()) && (position.y < world.getHeight()))
+        /* Place survivors */
+        for (const Survivor& survivor : survivors)
         {
-            map[position.y][position.x] = 'S';
-        }
-    }
+            const position_t& position = survivor.getPosition();
 
-    return map;
+            if ((position.x < world.getWidth()) && (position.y < world.getHeight()))
+            {
+                map[position.y][position.x] = 'S';
+            }
+        }
+
+        return map;
+    }
 }

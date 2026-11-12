@@ -1,13 +1,16 @@
 #include "Survivor.hpp"
 
-void Survivor::reduceSatiety(const std::uint8_t amount) noexcept
+namespace frontier::core::survivor
 {
-    if (amount >= _Satiety)
+    void Survivor::reduceSatiety(const std::uint8_t amount) noexcept
     {
-        _Satiety = 0U;
-    }
-    else
-    {
-        _Satiety -= amount;
+        if (amount >= _Satiety)
+        {
+            _Satiety = 0U;
+        }
+        else
+        {
+            _Satiety -= amount;
+        }
     }
 }

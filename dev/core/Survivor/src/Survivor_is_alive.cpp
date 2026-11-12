@@ -1,6 +1,9 @@
 #include "Survivor.hpp"
 
-bool Survivor::isAlive(void) const noexcept
+namespace frontier::core::survivor
 {
-    return _Health > 0U;
+    bool Survivor::isAlive(void) const noexcept
+    {
+        return _Health > 0U;
+    }
 }

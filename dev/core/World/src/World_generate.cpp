@@ -1,19 +1,22 @@
 #include "World.hpp"
 #include <random>
 
-using namespace std;
-
-void World::_Generate(void) noexcept
+namespace frontier::core::world
 {
-    mt19937 rng(_Seed);
-    uniform_int_distribution<uint32_t> dist(0, UINT8_MAX);
+    using namespace std;
 
-    for (size_t y = 0; y < _Height; y++)
+    void World::_Generate(void) noexcept
     {
-        for (size_t x = 0; x < _Width; x++)
+        mt19937 rng(_Seed);
+        uniform_int_distribution<uint32_t> dist(0, UINT8_MAX);
+
+        for (size_t y = 0; y < _Height; y++)
         {
-            uint32_t value = dist(rng);
-            _Cells[y * _Width + x] = static_cast<Terrain>(value % static_cast<uint32_t>(Terrain::COUNT));
+            for (size_t x = 0; x < _Width; x++)
+            {
+                const uint32_t value = dist(rng);
+                _Cells[y * _Width + x] = static_cast<terrain::Terrain>(value % static_cast<uint32_t>(terrain::Terrain::COUNT));
+            }
         }
     }
 }

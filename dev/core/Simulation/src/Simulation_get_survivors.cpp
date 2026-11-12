@@ -1,6 +1,9 @@
 #include "Simulation.hpp"
 
-const std::vector<Survivor> &Simulation::getSurvivors(void) const noexcept
+namespace frontier::core::simulation
 {
-    return _Survivors;
+    const std::vector<survivor::Survivor> &Simulation::getSurvivors(void) const noexcept
+    {
+        return _Survivors;
+    }
 }

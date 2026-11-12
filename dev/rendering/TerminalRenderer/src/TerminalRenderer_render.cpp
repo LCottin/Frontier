@@ -1,64 +1,72 @@
 #include "TerminalRenderer.hpp"
 #include "Terrain.hpp"
+#include "World.hpp"
+#include "Survivor.hpp"
 
-using namespace std;
-
-void TerminalRenderer::render(
-    const Simulation& simulation,
-    ostream&          output) const
+namespace frontier::rendering::terminal_renderer
 {
-    const World& world    = simulation.getWorld();
-    const auto& survivors = simulation.getSurvivors();
+    using namespace std;
+    using namespace frontier::core::world;
+    using namespace frontier::core::survivor;
+    using namespace frontier::core::terrain;
 
-    const auto map = _Map(simulation);
-
-    /* Reset cursor cursor to top-left */
-    output << "\033[H";
-
-    /* Display world settings */
-    output << "\n\nWorld: "
-           << world.getWidth() << "x" << world.getHeight()
-           << " | Seed: " << world.getSeed()
-           << "\n\n\t";
-
-    /* Print column coordinates */
-    for (size_t x = 0; x < world.getWidth(); x++)
+    void TerminalRenderer::render(
+        const simulation::Simulation& simulation,
+        ostream&                      output) const
     {
-        output << (x % 10);
-    }
-    output << "\n\n";
+        const World& world    = simulation.getWorld();
+        const auto& survivors = simulation.getSurvivors();
 
-    /* Print map with row coordinates */
-    for (size_t y = 0; y < world.getHeight(); y++)
-    {
-        output << (y < 10 ? " " : "")
-               << y << "\t"
-               << map[y] << '\n';
-    }
+        const auto map = _Map(simulation);
 
-    /* Print terrain legend */
-    output << "\nLegend:\n";
-    for (const auto& info : terrain_info)
-    {
-        output << "  "
-               << info.symbol << " : "
-               << info.name << '\n';
-    }
+        /* Reset cursor cursor to top-left */
+        output << "\033[H";
 
-    /* Print survivors information */
-    if (survivors.empty() == false)
-    {
-        output << "\nSurvivors:\n";
-        for (const Survivor& survivor : survivors)
+        /* Display world settings */
+        output << "\n\nWorld: "
+            << world.getWidth() << "x" << world.getHeight()
+            << " | Seed: " << world.getSeed()
+            << "\n\n\t";
+
+        /* Print column coordinates */
+        for (size_t x = 0; x < world.getWidth(); x++)
         {
-            output << "\033[2K  ";
-            survivor.displayInfo(output);
-            output << '\n';
+            output << (x % 10);
         }
+        output << "\n\n";
+
+        /* Print map with row coordinates */
+        for (size_t y = 0; y < world.getHeight(); y++)
+        {
+            output << (y < 10 ? " " : "")
+                << y << "\t"
+                << map[y] << '\n';
+        }
+
+        /* Print terrain legend */
+        output << "\nLegend:\n";
+        for (const auto& info : terrain_info)
+        {
+            output << "  "
+                << info.symbol << " : "
+                << info.name << '\n';
+        }
+
+        /* Print survivors information */
+        if (survivors.empty() == false)
+        {
+            output << "\nSurvivors:\n";
+            for (const Survivor& survivor : survivors)
+            {
+                output << "\033[2K  ";
+                survivor.displayInfo(output);
+                output << '\n';
+            }
+        }
+
+        /* Clear remaining lines from previous frame */
+        output << "\033[J";
+
+        output.flush();
     }
-
-    /* Clear remaining lines from previous frame */
-    output << "\033[J";
-
-    output.flush();
 }

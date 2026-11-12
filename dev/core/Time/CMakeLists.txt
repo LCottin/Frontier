@@ -3,7 +3,7 @@ set(CMP_PATH ${CMAKE_CURRENT_SOURCE_DIR})
 
 # Source files of the library
 set(CMP_SRC
-    ${CMP_PATH}/src/Time_getTick.cpp
+    ${CMP_PATH}/src/Time_get_tick.cpp
     ${CMP_PATH}/src/Time_update.cpp
     ${CMP_PATH}/src/Time.cpp
 )

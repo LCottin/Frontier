@@ -1,6 +1,9 @@
 #include "Survivor.hpp"
 
-std::uint8_t Survivor::getSatiety(void) const noexcept
+namespace frontier::core::survivor
 {
-    return _Satiety;
+    std::uint8_t Survivor::getSatiety(void) const noexcept
+    {
+        return _Satiety;
+    }
 }

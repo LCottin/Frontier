@@ -2,14 +2,19 @@
 
 #include <stdexcept>
 
-void NeedsSystem::onSurvivorRemoved(const survivorID_t id)
+namespace frontier::core::needs_system
 {
-    const auto it = _SurvivorTimers.find(id);
+    using survivor::survivorID_t;
 
-    if (it == _SurvivorTimers.end())
+    void NeedsSystem::onSurvivorRemoved(const survivorID_t id)
     {
-        throw std::invalid_argument("Survivor does not exist");
-    }
+        const auto it = _SurvivorTimers.find(id);
 
-    _SurvivorTimers.erase(it);
+        if (it == _SurvivorTimers.end())
+        {
+            throw std::invalid_argument("Survivor does not exist");
+        }
+
+        _SurvivorTimers.erase(it);
+    }
 }

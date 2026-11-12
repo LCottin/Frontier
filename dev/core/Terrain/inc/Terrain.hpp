@@ -5,32 +5,34 @@
 #include <cstdint>
 #include <string_view>
 
-enum class Terrain : std::uint8_t
+namespace frontier::core::terrain
 {
-    GRASS,
-    WATER,
-    FOREST,
+    enum class Terrain : std::uint8_t
+    {
+        GRASS,
+        WATER,
+        FOREST,
 
-    COUNT
-};
+        COUNT
+    };
 
-struct TerrainInfo
-{
-    std::string_view name;
-    char             symbol;
-};
+    struct TerrainInfo
+    {
+        std::string_view name;
+        char             symbol;
+    };
 
-inline constexpr std::array<TerrainInfo, static_cast<std::size_t>(Terrain::COUNT)> terrain_info =
-{{
-    {"Grass",  '.'},
-    {"Water",  '~'},
-    {"Forest", 'T'},
-}};
+    inline constexpr std::array<TerrainInfo, static_cast<std::size_t>(Terrain::COUNT)> terrain_info =
+    {{
+        {"Grass",  '.'},
+        {"Water",  '~'},
+        {"Forest", 'T'},
+    }};
 
-constexpr const TerrainInfo& getTerrainInfo(Terrain terrain) noexcept
-{
-    return terrain_info[static_cast<std::size_t>(terrain)];
+    constexpr const TerrainInfo& getTerrainInfo(Terrain terrain) noexcept
+    {
+        return terrain_info[static_cast<std::size_t>(terrain)];
+    }
 }
-
 
 #endif /* __TERRAIN_HPP__ */

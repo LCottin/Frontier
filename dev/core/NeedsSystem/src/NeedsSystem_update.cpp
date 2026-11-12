@@ -1,38 +1,43 @@
 #include "NeedsSystem.hpp"
 
-void NeedsSystem::update(std::vector<Survivor> &survivors)
+namespace frontier::core::needs_system
 {
-    for (auto &survivor: survivors)
+    using survivor::Survivor;
+
+    void NeedsSystem::update(std::vector<Survivor> &survivors)
     {
-        auto it = _SurvivorTimers.find(survivor.getID());
-
-        if (it != _SurvivorTimers.end())
+        for (auto &survivor: survivors)
         {
-            SurvivorTimers &timers = it->second;
+            auto it = _SurvivorTimers.find(survivor.getID());
 
-            timers.satietyTimer -= 1U;
-
-            if (timers.satietyTimer == 0U)
+            if (it != _SurvivorTimers.end())
             {
-                survivor.reduceSatiety(1U);
+                SurvivorTimers &timers = it->second;
 
-                timers.satietyTimer = 100U;
-            }
+                timers.satietyTimer -= 1U;
 
-            if (survivor.getSatiety() == 0U)
-            {
-                timers.healthTimer -= 1U;
-
-                if (timers.healthTimer == 0U)
+                if (timers.satietyTimer == 0U)
                 {
-                    survivor.takeDamage(1U);
+                    survivor.reduceSatiety(1U);
 
+                    timers.satietyTimer = 100U;
+                }
+
+                if (survivor.getSatiety() == 0U)
+                {
+                    timers.healthTimer -= 1U;
+
+                    if (timers.healthTimer == 0U)
+                    {
+                        survivor.takeDamage(1U);
+
+                        timers.healthTimer = 100U;
+                    }
+                }
+                else
+                {
                     timers.healthTimer = 100U;
                 }
-            }
-            else
-            {
-                timers.healthTimer = 100U;
             }
         }
     }

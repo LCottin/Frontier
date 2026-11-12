@@ -1,6 +1,9 @@
 #include "Simulation.hpp"
 
-const World &Simulation::getWorld(void) const noexcept
+namespace frontier::core::simulation
 {
-    return _World;
+    const world::World &Simulation::getWorld(void) const noexcept
+    {
+        return _World;
+    }
 }

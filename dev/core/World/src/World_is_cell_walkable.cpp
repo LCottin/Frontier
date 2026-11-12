@@ -1,6 +1,9 @@
 #include "World.hpp"
 
-bool World::_IsCellWalkable(const Terrain cell) const noexcept
+namespace frontier::core::world
 {
-    return cell != Terrain::WATER;
+    bool World::_IsCellWalkable(const terrain::Terrain cell) const noexcept
+    {
+        return (cell != terrain::Terrain::WATER);
+    }
 }

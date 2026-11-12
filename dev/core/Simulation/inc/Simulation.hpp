@@ -10,32 +10,41 @@
 #include "NeedsSystem.hpp"
 #include "MovementSystem.hpp"
 
-class Simulation
+namespace frontier::core::simulation
 {
-    public:
-        explicit Simulation(
-                    const std::size_t width     = 800,
-                    const std::size_t height    = 600,
-                    const seed_t      seed      = 0,
-                    const std::size_t survivors = 10);
+    namespace time            = frontier::core::time;
+    namespace world           = frontier::core::world;
+    namespace survivor        = frontier::core::survivor;
+    namespace needs_system    = frontier::core::needs_system ;
+    namespace movement_system = frontier::core::movement_system;
 
-        void update(void);
+    class Simulation
+    {
+        public:
+            explicit Simulation(
+                        const std::size_t   width     = 800,
+                        const std::size_t   height    = 600,
+                        const world::seed_t seed      = 0,
+                        const std::size_t   survivors = 10);
 
-        const World                 &getWorld(void)     const noexcept;
-        const std::vector<Survivor> &getSurvivors(void) const noexcept;
+            void update(void);
 
-        bool tryMoveSurvivor(
-                survivorID_t id,
-                Direction    direction) noexcept;
+            const world::World                    &getWorld(void)     const noexcept;
+            const std::vector<survivor::Survivor> &getSurvivors(void) const noexcept;
 
-    private:
-        Time                  _Time;
-        World                 _World;
-        std::vector<Survivor> _Survivors;
-        NeedsSystem           _NeedsSystem;
-        MovementSystem        _MovementSystem;
+            bool tryMoveSurvivor(
+                    survivor::survivorID_t     id,
+                    movement_system::Direction direction) noexcept;
 
-        void removeDeadSurvivors(void) noexcept;
-};
+        private:
+            time::Time                        _Time;
+            world::World                    _World;
+            std::vector<survivor::Survivor> _Survivors;
+            needs_system::NeedsSystem       _NeedsSystem;
+            movement_system::MovementSystem _MovementSystem;
+
+            void removeDeadSurvivors(void) noexcept;
+    };
+}
 
 #endif /* __SIMULATION_HPP__ */

@@ -7,22 +7,27 @@
 
 #include "Survivor.hpp"
 
-class NeedsSystem
+namespace frontier::core::needs_system
 {
-    public:
+    namespace survivor = frontier::core::survivor;
 
-        void update(std::vector<Survivor> &survivors);
-        void onSurvivorCreated(const survivorID_t id);
-        void onSurvivorRemoved(const survivorID_t id);
+    class NeedsSystem
+    {
+        public:
 
-    private:
-        struct SurvivorTimers
-        {
-            std::uint32_t satietyTimer;
-            std::uint32_t healthTimer;
-        };
+            void update(std::vector<survivor::Survivor> &survivors);
+            void onSurvivorCreated(const survivor::survivorID_t id);
+            void onSurvivorRemoved(const survivor::survivorID_t id);
 
-        std::unordered_map<survivorID_t, SurvivorTimers> _SurvivorTimers;
-};
+        private:
+            struct SurvivorTimers
+            {
+                std::uint32_t satietyTimer;
+                std::uint32_t healthTimer;
+            };
+
+            std::unordered_map<survivor::survivorID_t, SurvivorTimers> _SurvivorTimers;
+    };
+}
 
 #endif /* __NEEDS_SYSTEM_HPP__ */

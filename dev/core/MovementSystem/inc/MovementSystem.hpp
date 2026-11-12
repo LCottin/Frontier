@@ -1,28 +1,30 @@
 #ifndef __MOVEMENT_SYSTEM_HPP__
 #define __MOVEMENT_SYSTEM_HPP__
 
-#include <cstdint>
-
 #include "Survivor.hpp"
 #include "World.hpp"
 
-enum class Direction : std::uint8_t
+namespace frontier::core::movement_system
 {
-    NORTH,
-    SOUTH,
-    EAST,
-    WEST
-};
+    namespace survivor = frontier::core::survivor;
+    namespace world    = frontier::core::world;
 
-class MovementSystem
-{
-    public:
-        bool tryMove(
-            Survivor        &survivor,
-            Direction        direction,
-            const World     &world)         const;
+    enum class Direction: std::uint8_t
+    {
+        NORTH,
+        SOUTH,
+        EAST,
+        WEST
+    };
 
-    private:
-};
+    class MovementSystem
+    {
+        public:
+            bool tryMove(
+                survivor::Survivor     &survivor,
+                Direction               direction,
+                const world::World     &world)         const;
+    };
+}
 
 #endif /* __MOVEMENT_SYSTEM_HPP__ */

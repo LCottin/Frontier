@@ -1,6 +1,9 @@
 #include "Survivor.hpp"
 
-const position_t &Survivor::getPosition(void) const noexcept
+namespace frontier::core::survivor
 {
-    return _Position;
+    const position_t &Survivor::getPosition(void) const noexcept
+    {
+        return _Position;
+    }
 }

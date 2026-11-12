@@ -3,13 +3,15 @@
 #include <iostream>
 #include <thread>
 
-
 #include "Simulation.hpp"
 #include "TerminalRenderer.hpp"
 #include "MovementSystem.hpp"
 
 using namespace std;
 using namespace chrono_literals;
+using namespace frontier::core::simulation;
+using namespace frontier::core::movement_system;
+using namespace frontier::rendering::terminal_renderer;
 
 int main(void)
 {
@@ -42,8 +44,8 @@ int main(void)
             case 'q':
             case 'd':
             {
-                const auto survivorCount = simulation.getSurvivors().size();
-                survivorID_t selectedID = 0;
+                const size_t survivorCount        = simulation.getSurvivors().size();
+                survivor::survivorID_t selectedID = 0;
 
                 if (survivorCount > 1)
                 {

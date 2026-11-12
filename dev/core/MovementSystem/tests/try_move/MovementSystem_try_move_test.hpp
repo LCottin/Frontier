@@ -1,11 +1,12 @@
 #ifndef __MOVEMENTS_SYSTEM_TRY_MOVE_HPP__
 #define __MOVEMENTS_SYSTEM_TRY_MOVE_HPP__
 
-#include <array>
-#include <cstdint>
 #include <string_view>
+
 namespace Frontier::unit_test::movement_system::test_data
 {
+    using namespace frontier::core::movement_system;
+
     struct MovementSystemTryMoveInput
     {
         position_t position;

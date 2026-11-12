@@ -1,6 +1,9 @@
 #include "World.hpp"
 
-seed_t World::getSeed(void) const noexcept
+namespace frontier::core::world
 {
-    return _Seed;
+    seed_t World::getSeed(void) const noexcept
+    {
+        return _Seed;
+    }
 }

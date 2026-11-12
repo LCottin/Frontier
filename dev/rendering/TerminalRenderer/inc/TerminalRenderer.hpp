@@ -6,15 +6,20 @@
 
 #include "Simulation.hpp"
 
-class TerminalRenderer
+namespace frontier::rendering::terminal_renderer
 {
-    public:
-        void render(
-            const Simulation  &simulation,
-            std::ostream      &output) const;
+    namespace simulation = frontier::core::simulation;
 
-    private:
-            std::vector<std::string> _Map(const Simulation &simulation) const;
-};
+    class TerminalRenderer
+    {
+        public:
+            void render(
+                const simulation::Simulation &simulation,
+                std::ostream                 &output) const;
+
+        private:
+                std::vector<std::string> _Map(const simulation::Simulation &simulation) const;
+    };
+}
 
 #endif /* __TERMINAL_RENDERER_HPP__ */
