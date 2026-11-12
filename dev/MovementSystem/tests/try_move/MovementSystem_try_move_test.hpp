@@ -33,13 +33,13 @@ namespace Frontier::unit_test::movement_system::test_data
             .name   = "Move_north",
             .inputs =
             {
-                .position  = {3, 1},
+                .position  = {2, 3},
                 .direction = Direction::NORTH,
             },
             .expected =
             {
                 .success  = true,
-                .position = {3, 0}
+                .position = {2, 2}
             }
         },
 
@@ -48,13 +48,13 @@ namespace Frontier::unit_test::movement_system::test_data
             .name   = "Move_south",
             .inputs =
             {
-                .position  = {3, 1},
+                .position  = {2, 3},
                 .direction = Direction::SOUTH,
             },
             .expected =
             {
                 .success  = true,
-                .position = {3, 2}
+                .position = {2, 4}
             }
         },
 
@@ -63,13 +63,13 @@ namespace Frontier::unit_test::movement_system::test_data
             .name   = "Move_east",
             .inputs =
             {
-                .position  = {3, 1},
+                .position  = {2, 3},
                 .direction = Direction::EAST,
             },
             .expected =
             {
                 .success  = true,
-                .position = {4, 1}
+                .position = {3, 3}
             }
         },
 
@@ -78,13 +78,13 @@ namespace Frontier::unit_test::movement_system::test_data
             .name   = "Move_west",
             .inputs =
             {
-                .position  = {3, 1},
+                .position  = {2, 3},
                 .direction = Direction::WEST,
             },
             .expected =
             {
                 .success  = true,
-                .position = {2, 1}
+                .position = {1, 3}
             }
         },
 
@@ -94,7 +94,7 @@ namespace Frontier::unit_test::movement_system::test_data
             .inputs =
             {
                 .position  = {0, 0},
-                .direction = Direction::EAST
+                .direction = Direction::SOUTH
             },
             .expected =
             {
