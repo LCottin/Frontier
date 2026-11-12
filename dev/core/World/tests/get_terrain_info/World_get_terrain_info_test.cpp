@@ -2,8 +2,11 @@
 
 #include "Terrain.hpp"
 
-namespace Frontier::unit_test::world::test_data
+namespace frontier::unit_test::world::test_data
 {
+    using frontier::core::terrain::Terrain;
+    using frontier::core::terrain::getTerrainInfo;
+
     TEST(WorldTerrainInfoTest, MapsEveryTerrainToItsExpectedNameAndSymbol)
     {
         EXPECT_EQ(getTerrainInfo(Terrain::GRASS).name, "Grass");

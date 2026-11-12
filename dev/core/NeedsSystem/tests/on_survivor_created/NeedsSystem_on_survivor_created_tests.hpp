@@ -5,8 +5,12 @@
 #include <cstdint>
 #include <string_view>
 
-namespace Frontier::unit_test::needs_system::test_data
+#include "Survivor.hpp"
+
+namespace frontier::unit_test::needs_system::test_data
 {
+    using frontier::core::survivor::survivorID_t;
+
     struct NeedsSystemOnSurvivorCreatedInputs
     {
         survivorID_t    survivor_id;

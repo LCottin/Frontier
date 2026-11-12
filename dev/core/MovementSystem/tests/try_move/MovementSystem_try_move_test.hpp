@@ -3,9 +3,13 @@
 
 #include <string_view>
 
-namespace Frontier::unit_test::movement_system::test_data
+#include "MovementSystem.hpp"
+
+namespace frontier::unit_test::movement_system::test_data
 {
-    using namespace frontier::core::movement_system;
+    using frontier::core::movement_system::Direction;
+    using frontier::core::survivor::position_t;
+
 
     struct MovementSystemTryMoveInput
     {

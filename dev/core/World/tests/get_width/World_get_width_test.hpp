@@ -5,7 +5,7 @@
 #include <cstdint>
 #include <string_view>
 
-namespace Frontier::unit_test::world::test_data
+namespace frontier::unit_test::world::test_data
 {
     struct WorldGetWidthInputs
     {

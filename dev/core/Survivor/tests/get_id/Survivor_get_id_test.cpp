@@ -4,8 +4,10 @@
 #include "Survivor.hpp"
 #include "Survivor_get_id_tests.hpp"
 
-namespace Frontier::unit_test::survivor
+namespace frontier::unit_test::survivor
 {
+    using frontier::core::survivor::Survivor;
+
     class SurvivorGetIDTest:
         public ::testing::Test,
         public ::testing::WithParamInterface<test_data::SurvivorGetIDScenario>

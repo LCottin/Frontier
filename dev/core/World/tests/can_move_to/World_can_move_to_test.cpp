@@ -3,8 +3,12 @@
 #include "World.hpp"
 #include "World_can_move_to_tests.hpp"
 
-namespace Frontier::unit_test::world
+namespace frontier::unit_test::world
 {
+    using frontier::core::world::World;
+    using frontier::core::survivor::position_t;
+    using frontier::core::terrain::Terrain;
+
     class WorldCanMoveToTest:
         public ::testing::Test,
         public ::testing::WithParamInterface<test_data::WorldCanMoveToScenario>

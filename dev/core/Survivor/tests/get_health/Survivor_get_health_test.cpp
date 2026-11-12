@@ -3,8 +3,10 @@
 #include "Survivor.hpp"
 #include "Survivor_get_health_tests.hpp"
 
-namespace Frontier::unit_test::survivor
+namespace frontier::unit_test::survivor
 {
+    using frontier::core::survivor::Survivor;
+
     class SurvivorGetHealthTest:
         public ::testing::Test,
         public ::testing::WithParamInterface<test_data::SurvivorGetHealthScenario>

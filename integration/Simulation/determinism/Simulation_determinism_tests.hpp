@@ -5,8 +5,12 @@
 #include <cstdint>
 #include <string_view>
 
-namespace Frontier::integration::simulation::test_data
+#include "World.hpp"
+
+namespace frontier::integration::simulation::test_data
 {
+    using frontier::core::world::seed_t;
+
     struct SimulationDeterminismInputs
     {
         std::size_t   width;

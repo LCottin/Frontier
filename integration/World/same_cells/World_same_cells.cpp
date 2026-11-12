@@ -4,8 +4,10 @@
 #include "World.hpp"
 #include "World_same_cells.hpp"
 
-namespace Frontier::integration::world::test_data
+namespace frontier::integration::world::test_data
 {
+    using frontier::core::world::World;
+
     class WorldSameCellsTest:
         public ::testing::Test,
         public ::testing::WithParamInterface<test_data::WorldSameCellsScenario>

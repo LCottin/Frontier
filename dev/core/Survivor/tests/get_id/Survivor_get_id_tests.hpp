@@ -5,7 +5,7 @@
 #include <cstdint>
 #include <string_view>
 
-namespace Frontier::unit_test::survivor::test_data
+namespace frontier::unit_test::survivor::test_data
 {
     struct SurvivorGetIDInputs
     {

@@ -5,7 +5,7 @@
 #include <cstdint>
 #include <string_view>
 
-namespace Frontier::integration::simulation::test_data
+namespace frontier::integration::simulation::test_data
 {
     struct SimulationUpdateNeedsInputs
     {

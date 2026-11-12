@@ -3,8 +3,10 @@
 #include "Survivor.hpp"
 #include "Survivor_take_damage_tests.hpp"
 
-namespace Frontier::unit_test::survivor
+namespace frontier::unit_test::survivor
 {
+    using frontier::core::survivor::Survivor;
+
     class SurvivorTakeDamageTest:
         public ::testing::Test,
         public ::testing::WithParamInterface<test_data::SurvivorTakeDamageScenario>

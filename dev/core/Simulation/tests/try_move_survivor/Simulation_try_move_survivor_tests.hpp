@@ -7,8 +7,10 @@
 
 #include "Simulation.hpp"
 
-namespace Frontier::unit_test::simulation::test_data
+namespace frontier::unit_test::simulation::test_data
 {
+    using frontier::core::movement_system::Direction;
+
     struct SimulationTryMoveSurvivorInputs
     {
         Direction direction;

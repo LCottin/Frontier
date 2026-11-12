@@ -5,8 +5,13 @@
 #include <cstdint>
 #include <string_view>
 
-namespace Frontier::unit_test::survivor::test_data
+#include "Survivor.hpp"
+
+namespace frontier::unit_test::survivor::test_data
 {
+    using frontier::core::survivor::position_t;
+    using frontier::core::survivor::survivorID_t;
+
     struct SurvivorDisplayInfoInputs
     {
         survivorID_t id;

@@ -7,8 +7,11 @@
 #include "NeedsSystem.hpp"
 #include "NeedsSystem_update_tests.hpp"
 
-namespace Frontier::unit_test::needs_system
+namespace frontier::unit_test::needs_system
 {
+    using frontier::core::needs_system::NeedsSystem;
+    using frontier::core::survivor::Survivor;
+
     class NeedsSystemUpdateTest:
         public ::testing::Test,
         public ::testing::WithParamInterface<test_data::NeedsSystemUpdateScenario>

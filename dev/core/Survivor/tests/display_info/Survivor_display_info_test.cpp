@@ -4,8 +4,10 @@
 #include "Survivor.hpp"
 #include "Survivor_display_info_tests.hpp"
 
-namespace Frontier::unit_test::survivor
+namespace frontier::unit_test::survivor
 {
+    using frontier::core::survivor::Survivor;
+
     class SurvivorDisplayInfoTest:
         public ::testing::Test,
         public ::testing::WithParamInterface<test_data::SurvivorDisplayInfoScenario>

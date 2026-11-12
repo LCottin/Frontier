@@ -6,8 +6,13 @@
 
 using namespace std;
 
-namespace Frontier::unit_test::simulation
+namespace frontier::unit_test::simulation
 {
+    using frontier::core::simulation::Simulation;
+    using frontier::core::world::World;
+    using frontier::core::survivor::Survivor;
+    using frontier::core::survivor::survivorID_t;
+
     class SimulationConstructionTest:
         public ::testing::Test,
         public ::testing::WithParamInterface<test_data::SimulationConstructionScenario>

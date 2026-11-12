@@ -4,8 +4,10 @@
 #include "Time.hpp"
 #include "Time_update_tests.hpp"
 
-namespace Frontier::unit_test::time
+namespace frontier::unit_test::time
 {
+    using frontier::core::time::Time;
+
     class TimeTest:
         public ::testing::Test,
         public ::testing::WithParamInterface<test_data::TimeUpdateScenario>

@@ -7,8 +7,10 @@
 
 #include "Simulation.hpp"
 
-namespace Frontier::unit_test::simulation::test_data
+namespace frontier::unit_test::simulation::test_data
 {
+    using frontier::core::world::seed_t;
+
     struct SimulationConstructionInputs
     {
         std::uint64_t world_width;

@@ -5,8 +5,12 @@
 #include <cstdint>
 #include <string_view>
 
-namespace Frontier::unit_test::world::test_data
+#include "World.hpp"
+
+namespace frontier::unit_test::world::test_data
 {
+    using frontier::core::world::seed_t;
+
     struct WorldGetSeedInputs
     {
         seed_t        seed;

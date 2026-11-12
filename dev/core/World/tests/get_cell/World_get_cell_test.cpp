@@ -2,8 +2,12 @@
 
 #include "World.hpp"
 
-namespace Frontier::unit_test::world
+namespace frontier::unit_test::world
 {
+    using frontier::core::world::World;
+    using frontier::core::survivor::position_t;
+    using frontier::core::terrain::Terrain;
+
     TEST(WorldGetCellTest, IdenticalAndInRangeCells)
     {
         const World world;

@@ -7,8 +7,11 @@
 
 using namespace std;
 
-namespace Frontier::unit_test::terminal_render
+namespace frontier::unit_test::terminal_render
 {
+    using frontier::core::simulation::Simulation;
+    using frontier::rendering::terminal_renderer::TerminalRenderer;
+
     class TerminalRendererTest:
         public ::testing::Test,
         public ::testing::WithParamInterface<test_data::TerminalRendererScenario>

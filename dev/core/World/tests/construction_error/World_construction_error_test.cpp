@@ -4,8 +4,12 @@
 #include "World.hpp"
 #include "World_construction_error_test.hpp"
 
-namespace Frontier::unit_test::world::test_data
+namespace frontier::unit_test::world::test_data
 {
+    using frontier::core::world::World;
+    using frontier::core::survivor::position_t;
+    using frontier::core::terrain::Terrain;
+
     class WorldConstructionErrorTest:
         public ::testing::Test,
         public ::testing::WithParamInterface<test_data::WorldConstructionErrorScenario>

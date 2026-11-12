@@ -5,8 +5,12 @@
 #include <cstdint>
 #include <string_view>
 
-namespace Frontier::integration::world::test_data
+#include "World.hpp"
+
+namespace frontier::integration::world::test_data
 {
+    using frontier::core::world::seed_t;
+
     struct WorldSameCellsInputs
     {
         std::size_t width;

@@ -4,8 +4,11 @@
 #include "NeedsSystem.hpp"
 #include "NeedsSystem_on_survivor_created_tests.hpp"
 
-namespace Frontier::unit_test::needs_system::test_data
+namespace frontier::unit_test::needs_system::test_data
 {
+    using frontier::core::needs_system::NeedsSystem;
+    using frontier::core::survivor::Survivor;
+
     class NeedsSystemOnSurvivorCreatedTest:
         public ::testing::Test,
         public ::testing::WithParamInterface<test_data::NeedsSystemOnSurvivorCreatedScenario>

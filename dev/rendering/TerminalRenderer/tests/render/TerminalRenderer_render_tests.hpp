@@ -7,8 +7,10 @@
 
 #include "World.hpp"
 
-namespace Frontier::unit_test::terminal_render::test_data
+namespace frontier::unit_test::terminal_render::test_data
 {
+    using frontier::core::world::seed_t;
+
     struct TerminalRendererInputs
     {
         std::uint64_t world_width;

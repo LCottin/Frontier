@@ -3,8 +3,12 @@
 #include "MovementSystem.hpp"
 #include "MovementSystem_try_move_test.hpp"
 
-namespace Frontier::unit_test::movement_system
+namespace frontier::unit_test::movement_system
 {
+    using frontier::core::movement_system::MovementSystem;
+    using frontier::core::world::World;
+    using frontier::core::survivor::Survivor;
+
     class MovementSystemTryMoveTest:
         public ::testing::Test,
         public ::testing::WithParamInterface<test_data::MovementSystemTryMoveScenario>

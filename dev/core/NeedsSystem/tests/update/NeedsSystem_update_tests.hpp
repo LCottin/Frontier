@@ -7,7 +7,7 @@
 #include <vector>
 #include <string_view>
 
-namespace Frontier::unit_test::needs_system::test_data
+namespace frontier::unit_test::needs_system::test_data
 {
     struct NeedsSystemUpdateSurvivorInput
     {
