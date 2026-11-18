@@ -65,6 +65,7 @@ gcovr \
     --html-nested "${GCOVR_DIR}/index.html" \
     --html-title "${COVERAGE_TITLE}" \
     --gcov-executable gcov-14 \
+    --cobertura ${COVERAGE_DIR}/coverage.xml \
     --txt "${GCOVR_DIR}/coverage.txt" \
     --txt-metric branch
 
