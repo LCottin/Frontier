@@ -1,6 +1,7 @@
 #include "World.hpp"
 
 #include <stdexcept>
+#include <string>
 
 namespace frontier::core::world
 {
@@ -15,14 +16,18 @@ namespace frontier::core::world
         _Height = height;
         _Seed   = seed;
 
-        if ((_Width == 0) || (_Width > 1920))
+        if ((_Width < constants::MIN_WIDTH) || (_Width > constants::MAX_WIDTH))
         {
-            throw invalid_argument("Width must be between 1 and 1920.");
+            throw invalid_argument(
+                "Width must be between " + to_string(constants::MIN_WIDTH)
+                + " and " + to_string(constants::MAX_WIDTH) + ".");
         }
 
-        if ((_Height == 0) || (_Height > 1080))
+        if ((_Height < constants::MIN_HEIGHT) || (_Height > constants::MAX_HEIGHT))
         {
-            throw invalid_argument("Height must be between 1 and 1080.");
+            throw invalid_argument(
+                "Height must be between " + to_string(constants::MIN_HEIGHT)
+                + " and " + to_string(constants::MAX_HEIGHT) + ".");
         }
 
         _Cells.resize(_Width * _Height);

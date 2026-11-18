@@ -8,7 +8,7 @@ namespace frontier::core::survivor
     {
         _ID         = id;
         _Position   = position;
-        _Satiety    = 100;
-        _Health     = 100;
+        _Satiety    = constants::INITIAL_SATIETY;
+        _Health     = constants::INITIAL_HEALTH;
     }
 }

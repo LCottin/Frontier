@@ -9,6 +9,13 @@
 
 namespace frontier::core::needs_system
 {
+    namespace constants
+    {
+        inline constexpr std::uint32_t NEED_DECAY_INTERVAL = 100U;
+        inline constexpr std::uint8_t  NEED_DECAY_AMOUNT   =   1U;
+        inline constexpr std::uint32_t TIMER_STEP          =   1U;
+    }
+
     namespace survivor = frontier::core::survivor;
 
     class NeedsSystem

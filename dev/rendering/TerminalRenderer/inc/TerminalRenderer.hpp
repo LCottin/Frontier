@@ -8,6 +8,11 @@
 
 namespace frontier::rendering::terminal_renderer
 {
+    namespace constants
+    {
+        inline constexpr std::size_t COORDINATE_DIGIT_BASE = 10U;
+    }
+
     namespace simulation = frontier::core::simulation;
 
     class TerminalRenderer

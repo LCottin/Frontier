@@ -31,14 +31,14 @@ namespace frontier::rendering::terminal_renderer
         /* Print column coordinates */
         for (size_t x = 0; x < world.getWidth(); x++)
         {
-            output << (x % 10);
+            output << (x % constants::COORDINATE_DIGIT_BASE);
         }
         output << "\n\n";
 
         /* Print map with row coordinates */
         for (size_t y = 0; y < world.getHeight(); y++)
         {
-            output << (y < 10 ? " " : "")
+            output << ((y < constants::COORDINATE_DIGIT_BASE) ? " " : "")
                 << y << "\t"
                 << map[y] << '\n';
         }

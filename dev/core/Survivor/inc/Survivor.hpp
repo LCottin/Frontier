@@ -6,6 +6,12 @@
 
 namespace frontier::core::survivor
 {
+    namespace constants
+    {
+        inline constexpr std::uint8_t INITIAL_SATIETY = 100U;
+        inline constexpr std::uint8_t INITIAL_HEALTH  = 100U;
+    }
+
     using survivorID_t = std::uint32_t;
 
     typedef struct

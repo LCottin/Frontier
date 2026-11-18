@@ -13,17 +13,30 @@ using namespace frontier::core::simulation;
 using namespace frontier::core::movement_system;
 using namespace frontier::rendering::terminal_renderer;
 
+namespace frontier::applications::constants
+{
+    inline constexpr std::size_t                   WORLD_WIDTH       =  10U;
+    inline constexpr std::size_t                   WORLD_HEIGHT      =  10U;
+    inline constexpr frontier::core::world::seed_t WORLD_SEED        = 141U;
+    inline constexpr std::size_t                   SURVIVOR_COUNT    =   2U;
+    inline constexpr auto                          RENDER_INTERVAL   = 250ms;
+}
+
 int main(void)
 {
     /* Clear screen first */
     cout << "\033[2J\033[H" << endl;
 
-    Simulation        simulation(10, 10, 141, 2);
+    Simulation simulation(
+        frontier::applications::constants::WORLD_WIDTH,
+        frontier::applications::constants::WORLD_HEIGHT,
+        frontier::applications::constants::WORLD_SEED,
+        frontier::applications::constants::SURVIVOR_COUNT);
+
     TerminalRenderer  terminalRenderer;
 
     while (true)
     {
-        constexpr auto RENDER_INTERVAL = 250ms;
         const auto nextRender = chrono::steady_clock::now();
 
         terminalRenderer.render(simulation, cout);
@@ -85,7 +98,8 @@ int main(void)
                 break;
         }
 
-        this_thread::sleep_until(nextRender + RENDER_INTERVAL);
+        this_thread::sleep_until(
+            nextRender + frontier::applications::constants::RENDER_INTERVAL);
     }
 
     return 0;

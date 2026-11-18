@@ -8,7 +8,9 @@ namespace frontier::core::needs_system
 
     void NeedsSystem::onSurvivorCreated(const survivorID_t id)
     {
-        const auto [it, inserted] = _SurvivorTimers.try_emplace(id, SurvivorTimers{100U, 100U});
+        const auto [it, inserted] = _SurvivorTimers.try_emplace(
+            id,
+            SurvivorTimers{constants::NEED_DECAY_INTERVAL, constants::NEED_DECAY_INTERVAL});
 
         if (inserted == false)
         {

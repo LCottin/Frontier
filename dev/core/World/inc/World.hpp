@@ -9,7 +9,18 @@
 
 namespace frontier::core::world
 {
-    namespace terrain = frontier::core::terrain;
+    namespace constants
+    {
+        inline constexpr std::size_t   MIN_WIDTH      =    1U;
+        inline constexpr std::size_t   MIN_HEIGHT     =    1U;
+        inline constexpr std::size_t   DEFAULT_WIDTH  =  800U;
+        inline constexpr std::size_t   DEFAULT_HEIGHT =  600U;
+        inline constexpr std::uint32_t DEFAULT_SEED   =    0U;
+        inline constexpr std::size_t   MAX_WIDTH      = 1920U;
+        inline constexpr std::size_t   MAX_HEIGHT     = 1080U;
+    }
+
+    namespace terrain  = frontier::core::terrain;
     namespace survivor = frontier::core::survivor;
 
     using seed_t = std::uint32_t;
@@ -18,9 +29,9 @@ namespace frontier::core::world
     {
         public:
             explicit World(
-                        const std::size_t width  = 800,
-                        const std::size_t height = 600,
-                        const seed_t      seed   = 0);
+                        const std::size_t width  = constants::DEFAULT_WIDTH,
+                        const std::size_t height = constants::DEFAULT_HEIGHT,
+                        const seed_t      seed   = constants::DEFAULT_SEED);
 
             std::uint32_t   getWidth(void)                                         const noexcept;
             std::uint32_t   getHeight(void)                                        const noexcept;

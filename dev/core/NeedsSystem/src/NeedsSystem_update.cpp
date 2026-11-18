@@ -14,29 +14,29 @@ namespace frontier::core::needs_system
             {
                 SurvivorTimers &timers = it->second;
 
-                timers.satietyTimer -= 1U;
+                timers.satietyTimer -= constants::TIMER_STEP;
 
                 if (timers.satietyTimer == 0U)
                 {
-                    survivor.reduceSatiety(1U);
+                    survivor.reduceSatiety(constants::NEED_DECAY_AMOUNT);
 
-                    timers.satietyTimer = 100U;
+                    timers.satietyTimer = constants::NEED_DECAY_INTERVAL;
                 }
 
                 if (survivor.getSatiety() == 0U)
                 {
-                    timers.healthTimer -= 1U;
+                    timers.healthTimer -= constants::TIMER_STEP;
 
                     if (timers.healthTimer == 0U)
                     {
-                        survivor.takeDamage(1U);
+                        survivor.takeDamage(constants::NEED_DECAY_AMOUNT);
 
-                        timers.healthTimer = 100U;
+                        timers.healthTimer = constants::NEED_DECAY_INTERVAL;
                     }
                 }
                 else
                 {
-                    timers.healthTimer = 100U;
+                    timers.healthTimer = constants::NEED_DECAY_INTERVAL;
                 }
             }
         }

@@ -12,6 +12,11 @@
 
 namespace frontier::core::simulation
 {
+    namespace constants
+    {
+        inline constexpr std::size_t DEFAULT_SURVIVOR_COUNT = 10U;
+    }
+
     namespace time            = frontier::core::time;
     namespace world           = frontier::core::world;
     namespace survivor        = frontier::core::survivor;
@@ -22,10 +27,10 @@ namespace frontier::core::simulation
     {
         public:
             explicit Simulation(
-                        const std::size_t   width     = 800,
-                        const std::size_t   height    = 600,
-                        const world::seed_t seed      = 0,
-                        const std::size_t   survivors = 10);
+                        const std::size_t   width     = world::constants::DEFAULT_WIDTH,
+                        const std::size_t   height    = world::constants::DEFAULT_HEIGHT,
+                        const world::seed_t seed      = world::constants::DEFAULT_SEED,
+                        const std::size_t   survivors = constants::DEFAULT_SURVIVOR_COUNT);
 
             void update(void);
 
