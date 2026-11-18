@@ -43,9 +43,9 @@ namespace frontier::unit_test::survivor
         Scenarios,
         SurvivorGetPositionTest,
         ::testing::ValuesIn(test_data::survivor_get_position_scenarios),
-        [](const ::testing::TestParamInfo<test_data::SurvivorGetPositionScenario>& info)
+        [](const ::testing::TestParamInfo<test_data::SurvivorGetPositionScenario>& scenario_info)
         {
-            return std::string(info.param.name);
+            return std::string(scenario_info.param.name);
         }
     );
 }

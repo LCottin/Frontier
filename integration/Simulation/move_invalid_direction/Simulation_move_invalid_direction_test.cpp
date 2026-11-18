@@ -33,9 +33,9 @@ namespace frontier::integration::simulation::test_data
         Scenarios,
         SimulationMoveInvalidDirectionTest,
         ::testing::ValuesIn(test_data::simulation_move_invalid_direction_scenarios),
-        [](const ::testing::TestParamInfo<test_data::SimulationMoveInvalidDirectionScenario>& info)
+        [](const ::testing::TestParamInfo<test_data::SimulationMoveInvalidDirectionScenario>& scenario_info)
         {
-            return std::string(info.param.name);
+            return std::string(scenario_info.param.name);
         }
     );
 }

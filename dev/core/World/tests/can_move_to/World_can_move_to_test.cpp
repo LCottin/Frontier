@@ -42,8 +42,8 @@ namespace frontier::unit_test::world
 
         ASSERT_TRUE(found_walkable);
         ASSERT_TRUE(found_water);
-        EXPECT_FALSE(world.canMoveTo({world.getWidth(), 0}));
-        EXPECT_FALSE(world.canMoveTo({0, world.getHeight()}));
+        EXPECT_FALSE(world.canMoveTo({static_cast<std::uint32_t>(world.getWidth()), 0}));
+        EXPECT_FALSE(world.canMoveTo({0, static_cast<std::uint32_t>(world.getHeight())}));
         EXPECT_FALSE(world.canMoveTo({UINT32_MAX, UINT32_MAX}));
     }
 
@@ -51,9 +51,9 @@ namespace frontier::unit_test::world
         Scenarios,
         WorldCanMoveToTest,
         ::testing::ValuesIn(test_data::world_can_move_to_scenarios),
-        [](const ::testing::TestParamInfo<test_data::WorldCanMoveToScenario>& info)
+        [](const ::testing::TestParamInfo<test_data::WorldCanMoveToScenario>& scenario_info)
         {
-            return std::string(info.param.name);
+            return std::string(scenario_info.param.name);
         }
     );
 }

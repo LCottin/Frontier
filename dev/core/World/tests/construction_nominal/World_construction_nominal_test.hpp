@@ -94,6 +94,9 @@ namespace frontier::unit_test::world::test_data
             .name   = "Default_values",
             .inputs =
             {
+                .width       = 0,
+                .height      = 0,
+                .seed        = 0,
                 .use_default = true
             },
             .expected =

@@ -33,9 +33,9 @@ namespace frontier::unit_test::needs_system::test_data
         Scenarios,
         NeedsSystemOnSurvivorRemovedTest,
         ::testing::ValuesIn(test_data::needs_system_on_survivor_removed_scenarios),
-        [](const ::testing::TestParamInfo<test_data::NeedsSystemOnSurvivorRemovedScenario>& info)
+        [](const ::testing::TestParamInfo<test_data::NeedsSystemOnSurvivorRemovedScenario>& scenario_info)
         {
-            return std::string(info.param.name);
+            return std::string(scenario_info.param.name);
         }
     );
 }

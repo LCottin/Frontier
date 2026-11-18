@@ -44,9 +44,9 @@ namespace frontier::integration::world::test_data
         Scenarios,
         WorldSameCellsTest,
         ::testing::ValuesIn(test_data::world_same_cells_scenarios),
-        [](const ::testing::TestParamInfo<test_data::WorldSameCellsScenario>& info)
+        [](const ::testing::TestParamInfo<test_data::WorldSameCellsScenario>& scenario_info)
         {
-            return std::string(info.param.name);
+            return std::string(scenario_info.param.name);
         }
     );
 }

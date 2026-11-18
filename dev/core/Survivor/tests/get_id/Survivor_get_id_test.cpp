@@ -33,9 +33,9 @@ namespace frontier::unit_test::survivor
         Scenarios,
         SurvivorGetIDTest,
         ::testing::ValuesIn(test_data::survivor_get_id_scenarios),
-        [](const ::testing::TestParamInfo<test_data::SurvivorGetIDScenario>& info)
+        [](const ::testing::TestParamInfo<test_data::SurvivorGetIDScenario>& scenario_info)
         {
-            return std::string(info.param.name);
+            return std::string(scenario_info.param.name);
         }
     );
 }

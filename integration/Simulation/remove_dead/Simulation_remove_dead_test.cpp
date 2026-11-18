@@ -40,9 +40,9 @@ namespace frontier::integration::simulation::test_data
         Scenarios,
         SimulationRemoveDeadTest,
         ::testing::ValuesIn(test_data::simulation_remove_dead_scenarios),
-        [](const ::testing::TestParamInfo<test_data::SimulationRemoveDeadScenario>& info)
+        [](const ::testing::TestParamInfo<test_data::SimulationRemoveDeadScenario>& scenario_info)
         {
-            return std::string(info.param.name);
+            return std::string(scenario_info.param.name);
         }
     );
 }

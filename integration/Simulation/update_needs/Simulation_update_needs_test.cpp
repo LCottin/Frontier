@@ -54,9 +54,9 @@ namespace frontier::integration::simulation::test_data
         Scenarios,
         SimulationUpdateNeedsTest,
         ::testing::ValuesIn(test_data::simulation_update_needs_scenarios),
-        [](const ::testing::TestParamInfo<test_data::SimulationUpdateNeedsScenario>& info)
+        [](const ::testing::TestParamInfo<test_data::SimulationUpdateNeedsScenario>& scenario_info)
         {
-            return std::string(info.param.name);
+            return std::string(scenario_info.param.name);
         }
     );
 }

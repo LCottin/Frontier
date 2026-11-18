@@ -44,9 +44,9 @@ namespace frontier::unit_test::world::test_data
         Scenarios,
         WorldGetWidthTest,
         ::testing::ValuesIn(test_data::world_generate_scenarios),
-        [](const ::testing::TestParamInfo<test_data::WorldGenerateScenario>& info)
+        [](const ::testing::TestParamInfo<test_data::WorldGenerateScenario>& scenario_info)
         {
-            return std::string(info.param.name);
+            return std::string(scenario_info.param.name);
         }
     );
 }

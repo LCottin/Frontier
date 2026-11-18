@@ -29,9 +29,9 @@ namespace frontier::unit_test::survivor
         Scenarios,
         SurvivorGetHealthTest,
         ::testing::ValuesIn(test_data::survivor_get_health_scenarios),
-        [](const ::testing::TestParamInfo<test_data::SurvivorGetHealthScenario>& info)
+        [](const ::testing::TestParamInfo<test_data::SurvivorGetHealthScenario>& scenario_info)
         {
-            return std::string(info.param.name);
+            return std::string(scenario_info.param.name);
         }
     );
 }

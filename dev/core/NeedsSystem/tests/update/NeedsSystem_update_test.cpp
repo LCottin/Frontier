@@ -83,9 +83,9 @@ namespace frontier::unit_test::needs_system
     (
         Scenarios,
         NeedsSystemUpdateTest,::testing::ValuesIn(test_data::needs_system_update_scenarios),
-        [](const ::testing::TestParamInfo<test_data::NeedsSystemUpdateScenario>& info)
+        [](const ::testing::TestParamInfo<test_data::NeedsSystemUpdateScenario>& scenario_info)
         {
-            return std::string(info.param.name);
+            return std::string(scenario_info.param.name);
         }
     );
 }

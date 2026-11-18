@@ -63,9 +63,9 @@ namespace frontier::unit_test::simulation
         Scenarios,
         SimulationConstructionTest,
         ::testing::ValuesIn(test_data::simulation_construction_scenarios),
-        [](const ::testing::TestParamInfo<test_data::SimulationConstructionScenario>& info)
+        [](const ::testing::TestParamInfo<test_data::SimulationConstructionScenario>& scenario_info)
         {
-            return string(info.param.name);
+            return std::string(scenario_info.param.name);
         }
     );
 }

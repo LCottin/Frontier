@@ -37,29 +37,29 @@ namespace frontier::unit_test::survivor::test_data
         SurvivorGetPositionScenario
         {
             .name       = "Minimal_position",
-            .inputs     = {false, 0, 0},
-            .expected   = {0, 0}
+            .inputs     = {false, {0, 0}},
+            .expected   = {{0, 0}}
         },
 
         SurvivorGetPositionScenario
         {
             .name       = "Intermediate_position",
-            .inputs     = {false, world_constants::DEFAULT_WIDTH, world_constants::DEFAULT_HEIGHT},
-            .expected   = {world_constants::DEFAULT_WIDTH, world_constants::DEFAULT_HEIGHT}
+            .inputs     = {false, {world_constants::DEFAULT_WIDTH, world_constants::DEFAULT_HEIGHT}},
+            .expected   = {{world_constants::DEFAULT_WIDTH, world_constants::DEFAULT_HEIGHT}}
         },
 
         SurvivorGetPositionScenario
         {
             .name       = "Maximal_position",
-            .inputs     = {false, world_constants::MAX_WIDTH, world_constants::MAX_HEIGHT},
-            .expected   = {world_constants::MAX_WIDTH, world_constants::MAX_HEIGHT}
+            .inputs     = {false, {world_constants::MAX_WIDTH, world_constants::MAX_HEIGHT}},
+            .expected   = {{world_constants::MAX_WIDTH, world_constants::MAX_HEIGHT}}
         },
 
         SurvivorGetPositionScenario
         {
             .name       = "Default_position",
-            .inputs     = {true},
-            .expected   = {0, 0}
+            .inputs     = {true, {0, 0}},
+            .expected   = {{0, 0}}
         },
     };
 }

@@ -70,9 +70,9 @@ namespace frontier::unit_test::terminal_render
         Scenarios,
         TerminalRendererTest,
         ::testing::ValuesIn(test_data::terminal_renderer_render_scenarios),
-        [](const ::testing::TestParamInfo<test_data::TerminalRendererScenario>& info)
+        [](const ::testing::TestParamInfo<test_data::TerminalRendererScenario>& scenario_info)
         {
-            return string(info.param.name);
+            return std::string(scenario_info.param.name);
         }
     );
 }

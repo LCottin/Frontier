@@ -33,9 +33,9 @@ namespace frontier::unit_test::simulation
         Scenarios,
         SimulationTryMoveSurvivorTest,
         ::testing::ValuesIn(test_data::simulation_try_move_survivor_scenarios),
-        [](const ::testing::TestParamInfo<test_data::SimulationTryMoveSurvivorScenario>& info)
+        [](const ::testing::TestParamInfo<test_data::SimulationTryMoveSurvivorScenario>& scenario_info)
         {
-            return string(info.param.name);
+            return std::string(scenario_info.param.name);
         }
     );
 }

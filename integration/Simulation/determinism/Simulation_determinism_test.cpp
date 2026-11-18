@@ -72,9 +72,9 @@ namespace frontier::integration::simulation::test_data
         Scenarios,
         SimulationDeterminismTest,
         ::testing::ValuesIn(test_data::simulation_determinism_scenarios),
-        [](const ::testing::TestParamInfo<test_data::SimulationDeterminismScenario>& info)
+        [](const ::testing::TestParamInfo<test_data::SimulationDeterminismScenario>& scenario_info)
         {
-            return std::string(info.param.name);
+            return std::string(scenario_info.param.name);
         }
     );
 }

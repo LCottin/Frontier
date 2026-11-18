@@ -30,9 +30,9 @@ namespace frontier::unit_test::survivor
         Scenarios,
         SurvivorTakeDamageTest,
         ::testing::ValuesIn(test_data::survivor_take_damage_scenarios),
-        [](const ::testing::TestParamInfo<test_data::SurvivorTakeDamageScenario>& info)
+        [](const ::testing::TestParamInfo<test_data::SurvivorTakeDamageScenario>& scenario_info)
         {
-            return std::string(info.param.name);
+            return std::string(scenario_info.param.name);
         }
     );
 }

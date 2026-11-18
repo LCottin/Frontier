@@ -33,8 +33,8 @@ namespace frontier::core::world
                         const std::size_t height = constants::DEFAULT_HEIGHT,
                         const seed_t      seed   = constants::DEFAULT_SEED);
 
-            std::uint32_t   getWidth(void)                                         const noexcept;
-            std::uint32_t   getHeight(void)                                        const noexcept;
+            std::size_t     getWidth(void)                                         const noexcept;
+            std::size_t     getHeight(void)                                        const noexcept;
             seed_t          getSeed(void)                                          const noexcept;
             bool            canMoveTo(const survivor::position_t &position)        const noexcept;
             terrain::Terrain         getCell(const survivor::position_t &position) const;

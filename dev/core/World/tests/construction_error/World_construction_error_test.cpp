@@ -35,9 +35,9 @@ namespace frontier::unit_test::world::test_data
         Scenarios,
         WorldConstructionErrorTest,
         ::testing::ValuesIn(test_data::world_construction_error_scenarios),
-        [](const ::testing::TestParamInfo<test_data::WorldConstructionErrorScenario>& info)
+        [](const ::testing::TestParamInfo<test_data::WorldConstructionErrorScenario>& scenario_info)
         {
-            return std::string(info.param.name);
+            return std::string(scenario_info.param.name);
         }
     );
 }

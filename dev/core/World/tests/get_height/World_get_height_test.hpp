@@ -78,6 +78,7 @@ namespace frontier::unit_test::world::test_data
             .name   = "Default_height",
             .inputs =
             {
+                .height      = 0,
                 .use_default = true,
             },
             .expected =

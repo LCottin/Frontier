@@ -45,9 +45,9 @@ namespace frontier::unit_test::world::test_data
         Scenarios,
         WorldGetSeedTest,
         ::testing::ValuesIn(test_data::world_get_seed_scenarios),
-        [](const ::testing::TestParamInfo<test_data::WorldGetSeedScenario>& info)
+        [](const ::testing::TestParamInfo<test_data::WorldGetSeedScenario>& scenario_info)
         {
-            return std::string(info.param.name);
+            return std::string(scenario_info.param.name);
         }
     );
 }

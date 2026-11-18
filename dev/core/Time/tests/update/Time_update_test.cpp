@@ -33,9 +33,9 @@ namespace frontier::unit_test::time
         Scenarios,
         TimeTest,
         ::testing::ValuesIn(test_data::time_update_scenarios),
-        [](const ::testing::TestParamInfo<test_data::TimeUpdateScenario>& info)
+        [](const ::testing::TestParamInfo<test_data::TimeUpdateScenario>& scenario_info)
         {
-            return std::string(info.param.name);
+            return std::string(scenario_info.param.name);
         }
     );
 }

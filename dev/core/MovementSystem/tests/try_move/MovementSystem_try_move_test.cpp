@@ -47,9 +47,9 @@ namespace frontier::unit_test::movement_system
         MovementSystemTryMoveTest,
         ::testing::ValuesIn(test_data::movement_system_try_move_scenarios),
         [](const ::testing::TestParamInfo<
-            test_data::MovementSystemTryMoveScenario>& info)
+            test_data::MovementSystemTryMoveScenario>& scenario_info)
         {
-            return std::string(info.param.name);
+            return std::string(scenario_info.param.name);
         }
     );
 }

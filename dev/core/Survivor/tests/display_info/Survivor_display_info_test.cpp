@@ -36,9 +36,9 @@ namespace frontier::unit_test::survivor
         Scenarios,
         SurvivorDisplayInfoTest,
         ::testing::ValuesIn(test_data::survivor_display_info_scenarios),
-        [](const ::testing::TestParamInfo<test_data::SurvivorDisplayInfoScenario>& info)
+        [](const ::testing::TestParamInfo<test_data::SurvivorDisplayInfoScenario>& scenario_info)
         {
-            return std::string(info.param.name);
+            return std::string(scenario_info.param.name);
         }
     );
 }
