@@ -82,3 +82,16 @@ run_all_tests:
 run_failed_tests:
 	@echo "Running all failed tests..."
 	ctest --test-dir $(BUILD_DIR) --output-on-failure --rerun-failed
+
+# Run coverage analysis
+.PHONY: check_coverage
+check_coverage:
+	@$(MAKE) clean
+	@cmake -S . -B $(BUILD_DIR) \
+		-DENABLE_COVERAGE=ON \
+		-DCMAKE_BUILD_TYPE=Debug \
+		-DBUILD_UNIT_TESTS=ON \
+		-DBUILD_INTEGRATION_TESTS=ON
+	@$(MAKE) -C $(BUILD_DIR) --no-print-directory -j8
+	@$(MAKE) run_all_tests
+	@$(SCRIPTS_DIR)/generate_coverage.bash $(ROOT_DIR) $(BUILD_DIR)
