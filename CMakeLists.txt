@@ -5,16 +5,26 @@ set(CMAKE_CXX_STANDARD          20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS        OFF)
 
-set(CMAKE_ASM_COMPILER clang)
-set(CMAKE_C_COMPILER   clang)
+set(CMAKE_CXX_COMPILER   g++-14)
 
 option(BUILD_UNIT_TESTS         "Build unit tests"        OFF)
 option(BUILD_INTEGRATION_TESTS  "Build integration tests" OFF)
+option(ENABLE_COVERAGE          "Enable code coverage"    OFF)
+
+if(ENABLE_COVERAGE)
+    add_compile_options(
+        --coverage
+        -fcondition-coverage
+        -O0
+        -g
+    )
+
+    add_link_options(--coverage)
+endif()
 
 set(CMAKE_CXX_FLAGS
     "   -Wall                           \
         -Wextra                         \
-        -g                              \
         -Wpointer-arith                 \
         -Wcast-qual                     \
         -Wshadow                        \
