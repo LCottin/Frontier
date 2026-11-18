@@ -3,8 +3,15 @@
 #include "Simulation.hpp"
 #include "Simulation_update_needs_tests.hpp"
 
-namespace Frontier::integration::simulation::test_data
+namespace frontier::integration::simulation::test_data
 {
+    using frontier::core::simulation::Simulation;
+    using frontier::core::time::tick_t;
+    using frontier::core::survivor::Survivor;
+    using frontier::core::survivor::survivorID_t;
+    using frontier::core::movement_system::Direction;
+    using frontier::core::world::World;
+
     class SimulationUpdateNeedsTest:
         public ::testing::Test,
         public ::testing::WithParamInterface<test_data::SimulationUpdateNeedsScenario>
@@ -47,9 +54,9 @@ namespace Frontier::integration::simulation::test_data
         Scenarios,
         SimulationUpdateNeedsTest,
         ::testing::ValuesIn(test_data::simulation_update_needs_scenarios),
-        [](const ::testing::TestParamInfo<test_data::SimulationUpdateNeedsScenario>& info)
+        [](const ::testing::TestParamInfo<test_data::SimulationUpdateNeedsScenario>& scenario_info)
         {
-            return std::string(info.param.name);
+            return std::string(scenario_info.param.name);
         }
     );
 }

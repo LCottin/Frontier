@@ -5,8 +5,12 @@
 #include <cstdint>
 #include <string_view>
 
-namespace Frontier::integration::simulation::test_data
+#include "NeedsSystem.hpp"
+
+namespace frontier::integration::simulation::test_data
 {
+    namespace needs_constants = frontier::core::needs_system::constants;
+
     struct SimulationRemoveDeadInputs
     {
         std::uint32_t nb_survivors;
@@ -27,7 +31,7 @@ namespace Frontier::integration::simulation::test_data
             .inputs =
             {
                 .nb_survivors = 1,
-                .nb_ticks     = 20000,
+                .nb_ticks     = 200 * needs_constants::NEED_DECAY_INTERVAL,
             },
         },
 
@@ -37,7 +41,7 @@ namespace Frontier::integration::simulation::test_data
             .inputs =
             {
                 .nb_survivors = UINT16_MAX,
-                .nb_ticks     = 20000,
+                .nb_ticks     = 200 * needs_constants::NEED_DECAY_INTERVAL,
             },
         },
 
@@ -47,7 +51,7 @@ namespace Frontier::integration::simulation::test_data
             .inputs =
             {
                 .nb_survivors = UINT32_MAX,
-                .nb_ticks     = 20000,
+                .nb_ticks     = 200 * needs_constants::NEED_DECAY_INTERVAL,
             },
         },
     };

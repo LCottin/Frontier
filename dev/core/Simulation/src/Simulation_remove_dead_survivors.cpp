@@ -1,0 +1,21 @@
+#include "Simulation.hpp"
+
+namespace frontier::core::simulation
+{
+    void Simulation::removeDeadSurvivors(void) noexcept
+    {
+        for (const survivor::Survivor& survivor : _Survivors)
+        {
+            if (!survivor.isAlive())
+            {
+                _NeedsSystem.onSurvivorRemoved(survivor.getID());
+            }
+        }
+
+        std::erase_if(_Survivors,
+            [](const survivor::Survivor& survivor)
+            {
+                return survivor.isAlive() == false;
+            });
+    }
+}

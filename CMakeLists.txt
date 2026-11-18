@@ -1,7 +1,7 @@
 
 cmake_minimum_required(VERSION 3.25)
 
-set(CMAKE_CXX_STANDARD          23)
+set(CMAKE_CXX_STANDARD          20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS        OFF)
 
@@ -10,6 +10,27 @@ set(CMAKE_C_COMPILER   clang)
 
 option(BUILD_UNIT_TESTS         "Build unit tests"        OFF)
 option(BUILD_INTEGRATION_TESTS  "Build integration tests" OFF)
+
+set(CMAKE_CXX_FLAGS
+    "   -Wall                           \
+        -Wextra                         \
+        -g                              \
+        -Wpointer-arith                 \
+        -Wcast-qual                     \
+        -Wshadow                        \
+        -Wdeprecated                    \
+        -Wundef                         \
+        -Wredundant-decls               \
+        -Wconversion                    \
+        -Wsign-conversion               \
+        -std=c++20                      \
+        -Wnon-virtual-dtor              \
+        -Wold-style-cast                \
+        -Woverloaded-virtual            \
+        -Wnull-dereference              \
+        -Wdouble-promotion              \
+        -Wformat=2"
+)
 
 project(Frontier
     LANGUAGES CXX

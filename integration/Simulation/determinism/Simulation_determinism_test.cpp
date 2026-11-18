@@ -3,8 +3,15 @@
 #include "Simulation.hpp"
 #include "Simulation_determinism_tests.hpp"
 
-namespace Frontier::integration::simulation::test_data
+namespace frontier::integration::simulation::test_data
 {
+    using frontier::core::simulation::Simulation;
+    using frontier::core::time::tick_t;
+    using frontier::core::survivor::Survivor;
+    using frontier::core::survivor::survivorID_t;
+    using frontier::core::movement_system::Direction;
+    using frontier::core::world::World;
+
     class SimulationDeterminismTest:
         public ::testing::Test,
         public ::testing::WithParamInterface<test_data::SimulationDeterminismScenario>
@@ -65,9 +72,9 @@ namespace Frontier::integration::simulation::test_data
         Scenarios,
         SimulationDeterminismTest,
         ::testing::ValuesIn(test_data::simulation_determinism_scenarios),
-        [](const ::testing::TestParamInfo<test_data::SimulationDeterminismScenario>& info)
+        [](const ::testing::TestParamInfo<test_data::SimulationDeterminismScenario>& scenario_info)
         {
-            return std::string(info.param.name);
+            return std::string(scenario_info.param.name);
         }
     );
 }

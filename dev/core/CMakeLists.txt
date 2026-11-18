@@ -1,0 +1,7 @@
+add_subdirectory(MovementSystem)
+add_subdirectory(NeedsSystem)
+add_subdirectory(Simulation)
+add_subdirectory(Survivor)
+add_subdirectory(Terrain)
+add_subdirectory(Time)
+add_subdirectory(World)

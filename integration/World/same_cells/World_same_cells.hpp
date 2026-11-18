@@ -5,8 +5,14 @@
 #include <cstdint>
 #include <string_view>
 
-namespace Frontier::integration::world::test_data
+#include "World.hpp"
+
+namespace frontier::integration::world::test_data
 {
+    using frontier::core::world::seed_t;
+
+    namespace constants = frontier::core::world::constants;
+
     struct WorldSameCellsInputs
     {
         std::size_t width;
@@ -29,7 +35,7 @@ namespace Frontier::integration::world::test_data
             {
                 .width  = UINT8_MAX,
                 .height = UINT8_MAX,
-                .seed   = 0
+                .seed   = constants::DEFAULT_SEED
             }
         },
 
@@ -49,8 +55,8 @@ namespace Frontier::integration::world::test_data
             .name   = "Maximal_seed",
             .inputs =
             {
-                .width  = 1920,
-                .height = 1080,
+                .width  = constants::MAX_WIDTH,
+                .height = constants::MAX_HEIGHT,
                 .seed   = UINT32_MAX
             }
         },

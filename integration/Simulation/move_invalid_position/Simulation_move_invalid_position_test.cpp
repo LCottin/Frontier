@@ -3,8 +3,15 @@
 #include "Simulation.hpp"
 #include "Simulation_move_invalid_position_tests.hpp"
 
-namespace Frontier::integration::simulation::test_data
+namespace frontier::integration::simulation::test_data
 {
+    using frontier::core::simulation::Simulation;
+    using frontier::core::time::tick_t;
+    using frontier::core::survivor::Survivor;
+    using frontier::core::survivor::survivorID_t;
+    using frontier::core::movement_system::Direction;
+    using frontier::core::world::World;
+
     class SimulationMoveInvalidPositionTest:
         public ::testing::Test,
         public ::testing::WithParamInterface<test_data::SimulationMoveInvalidPositionScenario>
@@ -16,7 +23,6 @@ namespace Frontier::integration::simulation::test_data
         Simulation simulation;
         Survivor survivor     = simulation.getSurvivors().front();
         const survivorID_t id = survivor.getID();
-        const World& world    = simulation.getWorld();
 
         /* Top left corner */
         survivor.moveTo({0, 0});
@@ -44,9 +50,9 @@ namespace Frontier::integration::simulation::test_data
         Scenarios,
         SimulationMoveInvalidPositionTest,
         ::testing::ValuesIn(test_data::simulation_move_invalid_position_scenarios),
-        [](const ::testing::TestParamInfo<test_data::SimulationMoveInvalidPositionScenario>& info)
+        [](const ::testing::TestParamInfo<test_data::SimulationMoveInvalidPositionScenario>& scenario_info)
         {
-            return std::string(info.param.name);
+            return std::string(scenario_info.param.name);
         }
     );
 }
