@@ -5,8 +5,12 @@
 #include <cstdint>
 #include <string_view>
 
+#include "World.hpp"
+
 namespace frontier::unit_test::world::test_data
 {
+    namespace constants = frontier::core::world::constants;
+
     struct WorldConstructionErrorInputs
     {
         std::size_t   width;
@@ -27,9 +31,9 @@ namespace frontier::unit_test::world::test_data
             .name   = "Out_of_range_minimal_width",
             .inputs =
             {
-                .width  = 0,
-                .height = 1,
-                .seed   = 0
+                .width  = constants::MIN_WIDTH - 1U,
+                .height = constants::MIN_HEIGHT,
+                .seed   = constants::DEFAULT_SEED
             },
         },
 
@@ -38,9 +42,9 @@ namespace frontier::unit_test::world::test_data
             .name   = "Out_of_range_maximal_width",
             .inputs =
             {
-                .width  = 1921,
-                .height = 1,
-                .seed   = 0
+                .width  = constants::MAX_WIDTH + 1U,
+                .height = constants::MIN_HEIGHT,
+                .seed   = constants::DEFAULT_SEED
             },
         },
 
@@ -49,9 +53,9 @@ namespace frontier::unit_test::world::test_data
             .name   = "Out_of_range_minimal_height",
             .inputs =
             {
-                .width  = 1,
-                .height = 0,
-                .seed   = 0
+                .width  = constants::MIN_WIDTH,
+                .height = constants::MIN_HEIGHT - 1U,
+                .seed   = constants::DEFAULT_SEED
             },
         },
 
@@ -60,9 +64,9 @@ namespace frontier::unit_test::world::test_data
             .name   = "Out_of_range_maximal_height",
             .inputs =
             {
-                .width  = 1,
-                .height = 1081,
-                .seed   = 0
+                .width  = constants::MIN_WIDTH,
+                .height = constants::MAX_HEIGHT + 1U,
+                .seed   = constants::DEFAULT_SEED
             },
         }
     };

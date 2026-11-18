@@ -5,8 +5,14 @@
 #include <cstdint>
 #include <string_view>
 
+#include "Survivor.hpp"
+#include "NeedsSystem.hpp"
+
 namespace frontier::integration::simulation::test_data
 {
+    namespace survivor_constants = frontier::core::survivor::constants;
+    namespace needs_constants    = frontier::core::needs_system::constants;
+
     struct SimulationUpdateNeedsInputs
     {
         std::uint32_t nb_survivors;
@@ -38,8 +44,8 @@ namespace frontier::integration::simulation::test_data
             },
             .expected =
             {
-                .satiety = 100,
-                .health  = 100
+                .satiety = survivor_constants::INITIAL_SATIETY,
+                .health  = survivor_constants::INITIAL_HEALTH
             }
         },
 
@@ -53,8 +59,8 @@ namespace frontier::integration::simulation::test_data
             },
             .expected =
             {
-                .satiety = 98,
-                .health  = 100
+                .satiety = survivor_constants::INITIAL_SATIETY - (2 * needs_constants::NEED_DECAY_AMOUNT),
+                .health  = survivor_constants::INITIAL_HEALTH
             }
         },
 
@@ -64,7 +70,7 @@ namespace frontier::integration::simulation::test_data
             .inputs =
             {
                 .nb_survivors = UINT16_MAX,
-                .nb_ticks     = 19900,
+                .nb_ticks     = 199 * needs_constants::NEED_DECAY_INTERVAL,
             },
             .expected =
             {

@@ -6,10 +6,13 @@
 #include <string_view>
 
 #include "Survivor.hpp"
+#include "World.hpp"
 
 namespace frontier::unit_test::survivor::test_data
 {
     using frontier::core::survivor::position_t;
+
+    namespace world_constants = frontier::core::world::constants;
 
     struct SurvivorMoveToInputs
     {
@@ -34,8 +37,10 @@ namespace frontier::unit_test::survivor::test_data
         SurvivorMoveToScenario
         {
             .name       = "Do_not_move",
-            .inputs     = {{100, 100}, {100, 100}},
-            .expected   = {{100, 100}}
+            .inputs     = {
+                {world_constants::DEFAULT_WIDTH, world_constants::DEFAULT_HEIGHT},
+                {world_constants::DEFAULT_WIDTH, world_constants::DEFAULT_HEIGHT}},
+            .expected   = {{world_constants::DEFAULT_WIDTH, world_constants::DEFAULT_HEIGHT}}
         },
 
         SurvivorMoveToScenario

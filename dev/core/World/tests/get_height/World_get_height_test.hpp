@@ -5,8 +5,12 @@
 #include <cstdint>
 #include <string_view>
 
+#include "World.hpp"
+
 namespace frontier::unit_test::world::test_data
 {
+    namespace constants = frontier::core::world::constants;
+
     struct WorldGetHeightInputs
     {
         std::size_t   height;
@@ -32,12 +36,12 @@ namespace frontier::unit_test::world::test_data
             .name   = "In_range_minimal_height",
             .inputs =
             {
-                .height      = 1,
+                .height      = constants::MIN_HEIGHT,
                 .use_default = false,
             },
             .expected =
             {
-                .expected_height  = 1,
+                .expected_height  = constants::MIN_HEIGHT,
             }
         },
 
@@ -46,12 +50,12 @@ namespace frontier::unit_test::world::test_data
             .name   = "In_range_standard_height",
             .inputs =
             {
-                .height      = 800,
+                .height      = constants::DEFAULT_WIDTH,
                 .use_default = false,
             },
             .expected =
             {
-                .expected_height = 800,
+                .expected_height = constants::DEFAULT_WIDTH,
             }
         },
 
@@ -60,12 +64,12 @@ namespace frontier::unit_test::world::test_data
             .name   = "In_range_maximal_height",
             .inputs =
             {
-                .height      = 1080,
+                .height      = constants::MAX_HEIGHT,
                 .use_default = false,
             },
             .expected =
             {
-                .expected_height = 1080,
+                .expected_height = constants::MAX_HEIGHT,
             }
         },
 
@@ -78,7 +82,7 @@ namespace frontier::unit_test::world::test_data
             },
             .expected =
             {
-                .expected_height = 600,
+                .expected_height = constants::DEFAULT_HEIGHT,
             }
         },
     };

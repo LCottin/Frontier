@@ -5,8 +5,12 @@
 #include <cstdint>
 #include <string_view>
 
+#include "World.hpp"
+
 namespace frontier::unit_test::world::test_data
 {
+    namespace constants = frontier::core::world::constants;
+
     struct WorldGetWidthInputs
     {
         std::size_t   width;
@@ -32,12 +36,12 @@ namespace frontier::unit_test::world::test_data
             .name   = "In_range_minimal_width",
             .inputs =
             {
-                .width       = 1,
+                .width       = constants::MIN_WIDTH,
                 .use_default = false,
             },
             .expected =
             {
-                .expected_width  = 1,
+                .expected_width  = constants::MIN_WIDTH,
             }
         },
 
@@ -46,12 +50,12 @@ namespace frontier::unit_test::world::test_data
             .name   = "In_range_standard_width",
             .inputs =
             {
-                .width       = 600,
+                .width       = constants::DEFAULT_HEIGHT,
                 .use_default = false,
             },
             .expected =
             {
-                .expected_width = 600,
+                .expected_width = constants::DEFAULT_HEIGHT,
             }
         },
 
@@ -60,12 +64,12 @@ namespace frontier::unit_test::world::test_data
             .name   = "In_range_maximal_width",
             .inputs =
             {
-                .width       = 1920,
+                .width       = constants::MAX_WIDTH,
                 .use_default = false,
             },
             .expected =
             {
-                .expected_width = 1920,
+                .expected_width = constants::MAX_WIDTH,
             }
         },
 
@@ -78,7 +82,7 @@ namespace frontier::unit_test::world::test_data
             },
             .expected =
             {
-                .expected_width = 800,
+                .expected_width = constants::DEFAULT_WIDTH,
             }
         },
     };

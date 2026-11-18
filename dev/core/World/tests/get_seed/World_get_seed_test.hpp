@@ -11,6 +11,8 @@ namespace frontier::unit_test::world::test_data
 {
     using frontier::core::world::seed_t;
 
+    namespace constants = frontier::core::world::constants;
+
     struct WorldGetSeedInputs
     {
         seed_t        seed;
@@ -36,12 +38,12 @@ namespace frontier::unit_test::world::test_data
             .name   = "In_range_minimal_seed",
             .inputs =
             {
-                .seed        = 0,
+                .seed        = constants::DEFAULT_SEED,
                 .use_default = false,
             },
             .expected =
             {
-                .expected_seed  = 0,
+                .expected_seed  = constants::DEFAULT_SEED,
             }
         },
 
@@ -82,7 +84,7 @@ namespace frontier::unit_test::world::test_data
             },
             .expected =
             {
-                .expected_seed = 0,
+                .expected_seed = constants::DEFAULT_SEED,
             }
         },
     };

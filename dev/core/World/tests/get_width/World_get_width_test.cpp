@@ -10,6 +10,8 @@ namespace frontier::unit_test::world::test_data
     using frontier::core::survivor::position_t;
     using frontier::core::terrain::Terrain;
 
+    namespace constants = frontier::core::world::constants;
+
     class WorldGetWidthTest:
         public ::testing::Test,
         public ::testing::WithParamInterface<test_data::WorldGetWidthScenario>
@@ -26,8 +28,8 @@ namespace frontier::unit_test::world::test_data
             {
                 return World{
                         scenario.inputs.width,
-                        1,
-                        0};
+                        constants::MIN_HEIGHT,
+                        constants::DEFAULT_SEED};
             }
 
             return World{};

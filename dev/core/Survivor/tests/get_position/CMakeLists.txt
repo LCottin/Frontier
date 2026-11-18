@@ -6,6 +6,7 @@ target_link_libraries(unit_test_survivor_get_position
     PRIVATE
         GTest::gtest_main
         Survivor
+        World
 )
 
 include(GoogleTest)

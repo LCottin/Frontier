@@ -10,6 +10,8 @@ namespace frontier::unit_test::world::test_data
     using frontier::core::survivor::position_t;
     using frontier::core::terrain::Terrain;
 
+    namespace constants = frontier::core::world::constants;
+
     class WorldGetHeightTest:
         public ::testing::Test,
         public ::testing::WithParamInterface<test_data::WorldGetHeightScenario>
@@ -25,9 +27,9 @@ namespace frontier::unit_test::world::test_data
             if (scenario.inputs.use_default == false)
             {
                 return World{
-                        1,
+                        constants::MIN_WIDTH,
                         scenario.inputs.height,
-                        0};
+                        constants::DEFAULT_SEED};
             }
 
             return World{};

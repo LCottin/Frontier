@@ -5,8 +5,12 @@
 #include <cstdint>
 #include <string_view>
 
+#include "Survivor.hpp"
+
 namespace frontier::unit_test::survivor::test_data
 {
+    namespace constants = frontier::core::survivor::constants;
+
     struct SurvivorReduceSatietyInputs
     {
         std::uint8_t amount;
@@ -30,34 +34,34 @@ namespace frontier::unit_test::survivor::test_data
         {
             .name       = "Initial_satiety",
             .inputs     = {0},
-            .expected   = {100}
+            .expected   = {constants::INITIAL_SATIETY}
         },
 
         SurvivorReduceSatietyScenario
         {
             .name       = "Reduce_minimal_amount",
             .inputs     = {1},
-            .expected   = {99}
+            .expected   = {constants::INITIAL_SATIETY - 1}
         },
 
         SurvivorReduceSatietyScenario
         {
             .name       = "Reduce_half_satiety",
-            .inputs     = {50},
-            .expected   = {50}
+            .inputs     = {constants::INITIAL_SATIETY / 2},
+            .expected   = {constants::INITIAL_SATIETY / 2}
         },
 
         SurvivorReduceSatietyScenario
         {
             .name       = "Reduce_maximal_satiety",
-            .inputs     = {100},
+            .inputs     = {constants::INITIAL_SATIETY},
             .expected   = {0}
         },
 
         SurvivorReduceSatietyScenario
         {
             .name       = "Reduce_overkill_satiety",
-            .inputs     = {101},
+            .inputs     = {constants::INITIAL_SATIETY + 1},
             .expected   = {0}
         },
     };

@@ -6,10 +6,13 @@
 #include <string_view>
 
 #include "Survivor.hpp"
+#include "World.hpp"
 
 namespace frontier::unit_test::survivor::test_data
 {
     using frontier::core::survivor::position_t;
+
+    namespace world_constants = frontier::core::world::constants;
 
     struct SurvivorGetPositionInputs
     {
@@ -41,15 +44,15 @@ namespace frontier::unit_test::survivor::test_data
         SurvivorGetPositionScenario
         {
             .name       = "Intermediate_position",
-            .inputs     = {false, 800, 600},
-            .expected   = {800, 600}
+            .inputs     = {false, world_constants::DEFAULT_WIDTH, world_constants::DEFAULT_HEIGHT},
+            .expected   = {world_constants::DEFAULT_WIDTH, world_constants::DEFAULT_HEIGHT}
         },
 
         SurvivorGetPositionScenario
         {
             .name       = "Maximal_position",
-            .inputs     = {false, 1920, 1080},
-            .expected   = {1920, 1080}
+            .inputs     = {false, world_constants::MAX_WIDTH, world_constants::MAX_HEIGHT},
+            .expected   = {world_constants::MAX_WIDTH, world_constants::MAX_HEIGHT}
         },
 
         SurvivorGetPositionScenario

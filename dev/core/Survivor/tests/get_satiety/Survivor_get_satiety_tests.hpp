@@ -5,8 +5,12 @@
 #include <cstdint>
 #include <string_view>
 
+#include "Survivor.hpp"
+
 namespace frontier::unit_test::survivor::test_data
 {
+    namespace constants = frontier::core::survivor::constants;
+
     struct SurvivorGetSatietyExpected
     {
         std::uint8_t expected_satiety;
@@ -23,7 +27,7 @@ namespace frontier::unit_test::survivor::test_data
         SurvivorGetSatietyScenario
         {
             .name       = "Initial_satiety",
-            .expected   = {100}
+            .expected   = {constants::INITIAL_SATIETY}
         },
     };
 }

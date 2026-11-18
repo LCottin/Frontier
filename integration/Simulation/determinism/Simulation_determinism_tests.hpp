@@ -11,6 +11,8 @@ namespace frontier::integration::simulation::test_data
 {
     using frontier::core::world::seed_t;
 
+    namespace world_constants = frontier::core::world::constants;
+
     struct SimulationDeterminismInputs
     {
         std::size_t   width;
@@ -33,9 +35,9 @@ namespace frontier::integration::simulation::test_data
             .name   = "Minimal_values",
             .inputs =
             {
-                .width        = 1,
-                .height       = 1,
-                .seed         = 0,
+                .width        = world_constants::MIN_WIDTH,
+                .height       = world_constants::MIN_HEIGHT,
+                .seed         = world_constants::DEFAULT_SEED,
                 .nb_survivors = 2,
                 .nb_ticks     = 0,
             }
@@ -59,8 +61,8 @@ namespace frontier::integration::simulation::test_data
             .name   = "Maximal_values",
             .inputs =
             {
-                .width        = 1920,
-                .height       = 1080,
+                .width        = world_constants::MAX_WIDTH,
+                .height       = world_constants::MAX_HEIGHT,
                 .seed         = UINT32_MAX,
                 .nb_survivors = UINT8_MAX,
                 .nb_ticks     = UINT16_MAX,

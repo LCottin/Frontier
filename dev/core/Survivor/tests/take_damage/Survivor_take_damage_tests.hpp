@@ -5,8 +5,12 @@
 #include <cstdint>
 #include <string_view>
 
+#include "Survivor.hpp"
+
 namespace frontier::unit_test::survivor::test_data
 {
+    namespace constants = frontier::core::survivor::constants;
+
     struct SurvivorTakeDamageInputs
     {
         std::uint8_t damage;
@@ -30,34 +34,34 @@ namespace frontier::unit_test::survivor::test_data
         {
             .name       = "Initial_health",
             .inputs     = {0},
-            .expected   = {100}
+            .expected   = {constants::INITIAL_HEALTH}
         },
 
         SurvivorTakeDamageScenario
         {
             .name       = "Take_minimal_damage",
             .inputs     = {1},
-            .expected   = {99}
+            .expected   = {constants::INITIAL_HEALTH - 1}
         },
 
         SurvivorTakeDamageScenario
         {
             .name       = "Take_half_life_damage",
-            .inputs     = {50},
-            .expected   = {50}
+            .inputs     = {constants::INITIAL_HEALTH / 2},
+            .expected   = {constants::INITIAL_HEALTH / 2}
         },
 
         SurvivorTakeDamageScenario
         {
             .name       = "Take_maximal_damage",
-            .inputs     = {100},
+            .inputs     = {constants::INITIAL_HEALTH},
             .expected   = {0}
         },
 
         SurvivorTakeDamageScenario
         {
             .name       = "Take_overkill_damage",
-            .inputs     = {101},
+            .inputs     = {constants::INITIAL_HEALTH + 1},
             .expected   = {0}
         },
     };

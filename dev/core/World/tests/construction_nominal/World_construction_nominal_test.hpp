@@ -5,8 +5,12 @@
 #include <cstdint>
 #include <string_view>
 
+#include "World.hpp"
+
 namespace frontier::unit_test::world::test_data
 {
+    namespace constants = frontier::core::world::constants;
+
     struct WorldConstructionNominalInputs
     {
         std::size_t   width;
@@ -36,16 +40,16 @@ namespace frontier::unit_test::world::test_data
             .name   = "In_range_minimal_inputs",
             .inputs =
             {
-                .width       = 1,
-                .height      = 1,
-                .seed        = 0,
+                .width       = constants::MIN_WIDTH,
+                .height      = constants::MIN_HEIGHT,
+                .seed        = constants::DEFAULT_SEED,
                 .use_default = false
             },
             .expected =
             {
-                .expected_width  = 1,
-                .expected_height = 1,
-                .expected_seed   = 0
+                .expected_width  = constants::MIN_WIDTH,
+                .expected_height = constants::MIN_HEIGHT,
+                .expected_seed   = constants::DEFAULT_SEED
             }
         },
 
@@ -54,15 +58,15 @@ namespace frontier::unit_test::world::test_data
             .name   = "In_range_standard_inputs",
             .inputs =
             {
-                .width       = 800,
-                .height      = 600,
+                .width       = constants::DEFAULT_WIDTH,
+                .height      = constants::DEFAULT_HEIGHT,
                 .seed        = 0xA5A5A5A5,
                 .use_default = false
             },
             .expected =
             {
-                .expected_width  = 800,
-                .expected_height = 600,
+                .expected_width  = constants::DEFAULT_WIDTH,
+                .expected_height = constants::DEFAULT_HEIGHT,
                 .expected_seed   = 0xA5A5A5A5
             }
         },
@@ -72,15 +76,15 @@ namespace frontier::unit_test::world::test_data
             .name   = "In_range_maximal_inputs",
             .inputs =
             {
-                .width       = 1920,
-                .height      = 1080,
+                .width       = constants::MAX_WIDTH,
+                .height      = constants::MAX_HEIGHT,
                 .seed        = UINT32_MAX,
                 .use_default = false
             },
             .expected =
             {
-                .expected_width  = 1920,
-                .expected_height = 1080,
+                .expected_width  = constants::MAX_WIDTH,
+                .expected_height = constants::MAX_HEIGHT,
                 .expected_seed   = UINT32_MAX
             }
         },
@@ -94,9 +98,9 @@ namespace frontier::unit_test::world::test_data
             },
             .expected =
             {
-                .expected_width  = 800,
-                .expected_height = 600,
-                .expected_seed   = 0
+                .expected_width  = constants::DEFAULT_WIDTH,
+                .expected_height = constants::DEFAULT_HEIGHT,
+                .expected_seed   = constants::DEFAULT_SEED
             }
         },
     };

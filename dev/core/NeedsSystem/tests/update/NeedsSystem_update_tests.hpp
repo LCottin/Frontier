@@ -7,8 +7,14 @@
 #include <vector>
 #include <string_view>
 
+#include "NeedsSystem.hpp"
+#include "Survivor.hpp"
+
 namespace frontier::unit_test::needs_system::test_data
 {
+    namespace needs_constants = frontier::core::needs_system::constants;
+    namespace survivor_constants = frontier::core::survivor::constants;
+
     struct NeedsSystemUpdateSurvivorInput
     {
         std::uint32_t   id;
@@ -50,11 +56,11 @@ namespace frontier::unit_test::needs_system::test_data
             .inputs =
             {
                 .updates   = 0,
-                .survivors = {{1, 100, 0}}
+                .survivors = {{1, survivor_constants::INITIAL_SATIETY, 0}}
             },
             .expected =
             {{
-                {0, 0, 100, 100}
+                {0, 0, survivor_constants::INITIAL_SATIETY, survivor_constants::INITIAL_HEALTH}
             }}
         },
 
@@ -63,15 +69,15 @@ namespace frontier::unit_test::needs_system::test_data
             .name   = "Consume_satiety",
             .inputs =
             {
-                .updates   = 200,
-                .survivors = {{1, 100, 0}}
+                .updates   = 2 * needs_constants::NEED_DECAY_INTERVAL,
+                .survivors = {{1, survivor_constants::INITIAL_SATIETY, 0}}
             },
             .expected =
             {{
-                {99,  0, 100, 100},
-                {100, 0, 99, 100},
-                {199, 0, 99, 100},
-                {200, 0, 98, 100}
+                {needs_constants::NEED_DECAY_INTERVAL - needs_constants::TIMER_STEP, 0, survivor_constants::INITIAL_SATIETY, survivor_constants::INITIAL_HEALTH},
+                {needs_constants::NEED_DECAY_INTERVAL, 0, static_cast<std::uint8_t>(survivor_constants::INITIAL_SATIETY - needs_constants::NEED_DECAY_AMOUNT), survivor_constants::INITIAL_HEALTH},
+                {2 * needs_constants::NEED_DECAY_INTERVAL - needs_constants::TIMER_STEP, 0, static_cast<std::uint8_t>(survivor_constants::INITIAL_SATIETY - needs_constants::NEED_DECAY_AMOUNT), survivor_constants::INITIAL_HEALTH},
+                {2 * needs_constants::NEED_DECAY_INTERVAL, 0, static_cast<std::uint8_t>(survivor_constants::INITIAL_SATIETY - 2 * needs_constants::NEED_DECAY_AMOUNT), survivor_constants::INITIAL_HEALTH}
             }}
         },
 
@@ -80,16 +86,16 @@ namespace frontier::unit_test::needs_system::test_data
             .name   = "Minimum_satiety",
             .inputs =
             {
-                .updates   = 300,
+                .updates   = 3 * needs_constants::NEED_DECAY_INTERVAL,
                 .survivors = {{1, 1, 0}}
             },
             .expected =
             {{
-                {99,  0, 1, 100},
-                {100, 0, 0, 100},
-                {199, 0, 0, 99},
-                {200, 0, 0, 99},
-                {300, 0, 0, 98}
+                {needs_constants::NEED_DECAY_INTERVAL - needs_constants::TIMER_STEP, 0, needs_constants::NEED_DECAY_AMOUNT, survivor_constants::INITIAL_HEALTH},
+                {needs_constants::NEED_DECAY_INTERVAL, 0, 0, survivor_constants::INITIAL_HEALTH},
+                {2 * needs_constants::NEED_DECAY_INTERVAL - needs_constants::TIMER_STEP, 0, 0, static_cast<std::uint8_t>(survivor_constants::INITIAL_HEALTH - needs_constants::NEED_DECAY_AMOUNT)},
+                {2 * needs_constants::NEED_DECAY_INTERVAL, 0, 0, static_cast<std::uint8_t>(survivor_constants::INITIAL_HEALTH - needs_constants::NEED_DECAY_AMOUNT)},
+                {3 * needs_constants::NEED_DECAY_INTERVAL, 0, 0, static_cast<std::uint8_t>(survivor_constants::INITIAL_HEALTH - 2 * needs_constants::NEED_DECAY_AMOUNT)}
             }}
         },
 
@@ -98,15 +104,15 @@ namespace frontier::unit_test::needs_system::test_data
             .name   = "Starvation_damage",
             .inputs =
             {
-                .updates   = 200,
+                .updates   = 2 * needs_constants::NEED_DECAY_INTERVAL,
                 .survivors = {{1, 0, 0}}
             },
             .expected =
             {{
-                {99,  0, 0, 100},
-                {100, 0, 0, 99},
-                {199, 0, 0, 99},
-                {200, 0, 0, 98},
+                {needs_constants::NEED_DECAY_INTERVAL - needs_constants::TIMER_STEP, 0, 0, survivor_constants::INITIAL_HEALTH},
+                {needs_constants::NEED_DECAY_INTERVAL, 0, 0, static_cast<std::uint8_t>(survivor_constants::INITIAL_HEALTH - needs_constants::NEED_DECAY_AMOUNT)},
+                {2 * needs_constants::NEED_DECAY_INTERVAL - needs_constants::TIMER_STEP, 0, 0, static_cast<std::uint8_t>(survivor_constants::INITIAL_HEALTH - needs_constants::NEED_DECAY_AMOUNT)},
+                {2 * needs_constants::NEED_DECAY_INTERVAL, 0, 0, static_cast<std::uint8_t>(survivor_constants::INITIAL_HEALTH - 2 * needs_constants::NEED_DECAY_AMOUNT)},
             }}
         },
 
@@ -115,23 +121,23 @@ namespace frontier::unit_test::needs_system::test_data
             .name   = "Independent_satiety_timers",
             .inputs =
             {
-                .updates   = 150,
+                .updates   = needs_constants::NEED_DECAY_INTERVAL + needs_constants::NEED_DECAY_INTERVAL / 2,
                 .survivors =
                 {
-                    {1, 100, 0},
-                    {2, 100, 50},
+                    {1, survivor_constants::INITIAL_SATIETY, 0},
+                    {2, survivor_constants::INITIAL_SATIETY, needs_constants::NEED_DECAY_INTERVAL / 2},
                 }
             },
             .expected =
             {{
-                {99,  0, 100, 100},
-                {99,  1, 100, 100},
-                {100, 0, 99, 100},
-                {100, 1, 100, 100},
-                {149, 0, 99, 100},
-                {149, 1, 100, 100},
-                {150, 0, 99, 100},
-                {150, 1, 99, 100}
+                {needs_constants::NEED_DECAY_INTERVAL - needs_constants::TIMER_STEP, 0, survivor_constants::INITIAL_SATIETY, survivor_constants::INITIAL_HEALTH},
+                {needs_constants::NEED_DECAY_INTERVAL - needs_constants::TIMER_STEP, 1, survivor_constants::INITIAL_SATIETY, survivor_constants::INITIAL_HEALTH},
+                {needs_constants::NEED_DECAY_INTERVAL, 0, static_cast<std::uint8_t>(survivor_constants::INITIAL_SATIETY - needs_constants::NEED_DECAY_AMOUNT), survivor_constants::INITIAL_HEALTH},
+                {needs_constants::NEED_DECAY_INTERVAL, 1, survivor_constants::INITIAL_SATIETY, survivor_constants::INITIAL_HEALTH},
+                {needs_constants::NEED_DECAY_INTERVAL + needs_constants::NEED_DECAY_INTERVAL / 2 - needs_constants::TIMER_STEP, 0, static_cast<std::uint8_t>(survivor_constants::INITIAL_SATIETY - needs_constants::NEED_DECAY_AMOUNT), survivor_constants::INITIAL_HEALTH},
+                {needs_constants::NEED_DECAY_INTERVAL + needs_constants::NEED_DECAY_INTERVAL / 2 - needs_constants::TIMER_STEP, 1, survivor_constants::INITIAL_SATIETY, survivor_constants::INITIAL_HEALTH},
+                {needs_constants::NEED_DECAY_INTERVAL + needs_constants::NEED_DECAY_INTERVAL / 2, 0, static_cast<std::uint8_t>(survivor_constants::INITIAL_SATIETY - needs_constants::NEED_DECAY_AMOUNT), survivor_constants::INITIAL_HEALTH},
+                {needs_constants::NEED_DECAY_INTERVAL + needs_constants::NEED_DECAY_INTERVAL / 2, 1, static_cast<std::uint8_t>(survivor_constants::INITIAL_SATIETY - needs_constants::NEED_DECAY_AMOUNT), survivor_constants::INITIAL_HEALTH}
             }}
         },
 
@@ -140,23 +146,23 @@ namespace frontier::unit_test::needs_system::test_data
             .name   = "Independent_starvation_timers",
             .inputs =
             {
-                .updates   = 150,
+                .updates   = needs_constants::NEED_DECAY_INTERVAL + needs_constants::NEED_DECAY_INTERVAL / 2,
                 .survivors =
                 {
                     {1, 0, 0},
-                    {2, 0, 50},
+                    {2, 0, needs_constants::NEED_DECAY_INTERVAL / 2},
                 }
             },
             .expected =
             {{
-                {99,  0, 0, 100},
-                {99,  1, 0, 100},
-                {100, 0, 0, 99},
-                {100, 1, 0, 100},
-                {149, 0, 0, 99},
-                {149, 1, 0, 100},
-                {150, 0, 0, 99},
-                {150, 1, 0, 99}
+                {needs_constants::NEED_DECAY_INTERVAL - needs_constants::TIMER_STEP, 0, 0, survivor_constants::INITIAL_HEALTH},
+                {needs_constants::NEED_DECAY_INTERVAL - needs_constants::TIMER_STEP, 1, 0, survivor_constants::INITIAL_HEALTH},
+                {needs_constants::NEED_DECAY_INTERVAL, 0, 0, static_cast<std::uint8_t>(survivor_constants::INITIAL_HEALTH - needs_constants::NEED_DECAY_AMOUNT)},
+                {needs_constants::NEED_DECAY_INTERVAL, 1, 0, survivor_constants::INITIAL_HEALTH},
+                {needs_constants::NEED_DECAY_INTERVAL + needs_constants::NEED_DECAY_INTERVAL / 2 - needs_constants::TIMER_STEP, 0, 0, static_cast<std::uint8_t>(survivor_constants::INITIAL_HEALTH - needs_constants::NEED_DECAY_AMOUNT)},
+                {needs_constants::NEED_DECAY_INTERVAL + needs_constants::NEED_DECAY_INTERVAL / 2 - needs_constants::TIMER_STEP, 1, 0, survivor_constants::INITIAL_HEALTH},
+                {needs_constants::NEED_DECAY_INTERVAL + needs_constants::NEED_DECAY_INTERVAL / 2, 0, 0, static_cast<std::uint8_t>(survivor_constants::INITIAL_HEALTH - needs_constants::NEED_DECAY_AMOUNT)},
+                {needs_constants::NEED_DECAY_INTERVAL + needs_constants::NEED_DECAY_INTERVAL / 2, 1, 0, static_cast<std::uint8_t>(survivor_constants::INITIAL_HEALTH - needs_constants::NEED_DECAY_AMOUNT)}
             }}
         },
     };

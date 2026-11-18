@@ -10,6 +10,8 @@ namespace frontier::unit_test::world::test_data
     using frontier::core::survivor::position_t;
     using frontier::core::terrain::Terrain;
 
+    namespace constants = frontier::core::world::constants;
+
     class WorldGetSeedTest:
         public ::testing::Test,
         public ::testing::WithParamInterface<test_data::WorldGetSeedScenario>
@@ -25,8 +27,8 @@ namespace frontier::unit_test::world::test_data
             if (scenario.inputs.use_default == false)
             {
                 return World{
-                        1,
-                        1,
+                        constants::MIN_WIDTH,
+                        constants::MIN_HEIGHT,
                         scenario.inputs.seed};
             }
 
