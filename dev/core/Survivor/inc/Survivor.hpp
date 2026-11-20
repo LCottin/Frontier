@@ -20,6 +20,15 @@ namespace frontier::core::survivor
         std::uint32_t y;
     } position_t;
 
+    typedef struct
+    {
+        std::uint8_t health;
+        std::uint8_t satiety;
+        survivorID_t id;
+        position_t   position;
+    } snapshot_t;
+
+
     class Survivor
     {
         public:
@@ -33,6 +42,7 @@ namespace frontier::core::survivor
             bool               isAlive(void)                                     const noexcept;
             void               moveTo(const position_t &position)                      noexcept;
             void               displayInfo(std::ostream& output)                 const noexcept;
+            snapshot_t         getSnapshot(void)                                 const noexcept;
 
         private:
             survivorID_t _ID;

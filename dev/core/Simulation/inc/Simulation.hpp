@@ -23,6 +23,12 @@ namespace frontier::core::simulation
     namespace needs_system    = frontier::core::needs_system ;
     namespace movement_system = frontier::core::movement_system;
 
+    typedef struct
+    {
+        time::tick_t                      tick;
+        std::vector<survivor::snapshot_t> survivors_snapshot;
+    } simulation_snapshot_t;
+
     class Simulation
     {
         public:
@@ -40,6 +46,8 @@ namespace frontier::core::simulation
             bool tryMoveSurvivor(
                     survivor::survivorID_t     id,
                     movement_system::Direction direction) noexcept;
+
+            simulation_snapshot_t getSnapshot(void) const noexcept;
 
         private:
             time::Time                        _Time;

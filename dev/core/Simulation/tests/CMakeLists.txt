@@ -1,5 +1,6 @@
 set(SIMULATION_TEST_NAME_LIST
     constructor
+    get_snapshot
     try_move_survivor
 )
 
