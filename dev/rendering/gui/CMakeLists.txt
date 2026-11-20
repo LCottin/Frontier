@@ -1,2 +1,2 @@
-# add_subdirectory(GodotGui)
+add_subdirectory(entry)
 add_subdirectory(SimulationController)
