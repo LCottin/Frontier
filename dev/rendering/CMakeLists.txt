@@ -1,1 +1,5 @@
-add_subdirectory(TerminalRenderer)
+if (BUILD_GODOT_RENDERING)
+    add_subdirectory(gui)
+else()
+    add_subdirectory(headless)
+endif()
