@@ -17,10 +17,17 @@ install_dependencies:
 	@$(SCRIPTS_DIR)/install.bash
 
 # Build the project
-.PHONY: build
-build: prepare
-	@echo "Building project..."
+.PHONY: build_headless
+build_headless: prepare
+	@echo "Building headless project..."
 	@cmake -S . -B $(BUILD_DIR)
+	@$(MAKE) -C $(BUILD_DIR) --no-print-directory
+
+# Build the project
+.PHONY: build_gui
+build_gui: prepare
+	@echo "Building headless project..."
+	@cmake -S . -B $(BUILD_DIR) -DBUILD_GODOT_RENDERING=ON
 	@$(MAKE) -C $(BUILD_DIR) --no-print-directory
 
 # Build the unit tests
@@ -38,7 +45,7 @@ build_integration_tests: prepare
 # Build all with unit and integration tests
 .PHONY: build_all
 build_all: prepare
-	@cmake -S . -B $(BUILD_DIR) -DBUILD_UNIT_TESTS=ON -DBUILD_INTEGRATION_TESTS=ON
+	@cmake -S . -B $(BUILD_DIR) -DBUILD_UNIT_TESTS=ON -DBUILD_INTEGRATION_TESTS=ON -DBUILD_GODOT_RENDERING=ON
 	@$(MAKE) -C $(BUILD_DIR) --no-print-directory
 
 # Clean the build artifacts
