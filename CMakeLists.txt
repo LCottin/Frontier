@@ -10,11 +10,6 @@ set(CMAKE_CXX_STANDARD_REQUIRED     ON)
 set(CMAKE_CXX_EXTENSIONS            OFF)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
-option(BUILD_UNIT_TESTS         "Build unit tests"        OFF)
-option(BUILD_INTEGRATION_TESTS  "Build integration tests" OFF)
-option(BUILD_GODOT_RENDERING    "Build godot rendering"   OFF)
-option(ENABLE_COVERAGE          "Enable code coverage"    OFF)
-
 if(CMAKE_SYSTEM_NAME STREQUAL "Windows")
     set(FRONTIER_PLATFORM windows)
 else()
@@ -23,10 +18,7 @@ endif()
 
 message(STATUS "Frontier platform: ${FRONTIER_PLATFORM}")
 
-add_library(frontier_options INTERFACE)
-
-target_compile_options(
-    frontier_options INTERFACE
+add_compile_options(
     -Wall
     -Wextra
     -Wpointer-arith
@@ -49,16 +41,14 @@ if(ENABLE_COVERAGE)
     if(FRONTIER_PLATFORM STREQUAL "windows")
         message(WARNING "Coverage is not supported for the Windows cross-build, ignoring")
     else()
-        target_compile_options(frontier_options INTERFACE
-            --coverage -fcondition-coverage -O0 -g)
-        target_link_options(frontier_options INTERFACE --coverage)
+        add_compile_options(--coverage -fcondition-coverage -O0 -g)
+        add_link_options(--coverage)
     endif()
 endif()
 
 # Static runtime on Windows so Godot doesn't need the MinGW DLLs
 if(FRONTIER_PLATFORM STREQUAL "windows")
-    target_link_options(frontier_options INTERFACE
-        -static-libgcc -static-libstdc++ -static)
+    add_link_options(-static-libgcc -static-libstdc++ -static)
 endif()
 
 set(BIN_DIR                        ${CMAKE_BINARY_DIR}/bin)

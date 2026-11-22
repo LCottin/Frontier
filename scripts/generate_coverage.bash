@@ -1,5 +1,5 @@
-
 #!/usr/bin/env bash
+set -euo pipefail
 
 # ---------------------------------------------------------------------------
 # Configuration
@@ -23,7 +23,7 @@ SOURCE_DIR="${ROOT_DIR}/dev"
 
 mkdir -p "${LCOV_DIR}" "${GCOVR_DIR}"
 
-echo "\nGenerating FRONTIER coverage report..."
+printf '\nGenerating FRONTIER coverage report...\n'
 
 # ---------------------------------------------------------------------------
 # LCOV report
@@ -57,15 +57,14 @@ gcovr \
     --object-directory "${BUILD_DIR}" \
     --filter "${SOURCE_DIR}/core" \
     --filter "${SOURCE_DIR}/rendering" \
-    --exclude '.*\/tests\/.*' \
-    --exclude '.*\/integration\/.*' \
-    --exclude '.*\/_deps\/.*' \
-    --txt-metric branch \
+    --exclude '.*/tests/.*' \
+    --exclude '.*/integration/.*' \
+    --exclude '.*/_deps/.*' \
     --exclude-throw-branches \
     --html-nested "${GCOVR_DIR}/index.html" \
     --html-title "${COVERAGE_TITLE}" \
     --gcov-executable gcov-14 \
-    --cobertura ${COVERAGE_DIR}/coverage.xml \
+    --cobertura "${COVERAGE_DIR}/coverage.xml" \
     --txt "${GCOVR_DIR}/coverage.txt" \
     --txt-metric branch
 

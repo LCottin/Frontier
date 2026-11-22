@@ -1,0 +1,312 @@
+{
+    "version": 6,
+    "configurePresets":
+    [
+        {
+            "name": "base",
+            "hidden": true,
+            "cacheVariables":
+            {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_FIND_ROOT_PATH_MODE_PROGRAM": "NEVER",
+                "CMAKE_SYSTEM_PROCESSOR": "x86_64"
+            }
+        },
+        {
+            "name": "headless",
+            "inherits": "base",
+            "binaryDir": "${sourceDir}/build/headless",
+            "toolchainFile": "${sourceDir}/CMakePresets/headless.cmake",
+            "cacheVariables":
+            {
+                "BUILD_APPLICATION":       "ON",
+                "BUILD_GODOT_RENDERING":   "OFF",
+                "BUILD_UNIT_TESTS":        "OFF",
+                "BUILD_INTEGRATION_TESTS": "OFF",
+                "ENABLE_COVERAGE":         "OFF"
+            }
+        },
+        {
+            "name": "gui_linux",
+            "inherits": "base",
+            "binaryDir": "${sourceDir}/build/gui_linux",
+            "toolchainFile": "${sourceDir}/CMakePresets/gui_linux.cmake",
+            "cacheVariables":
+            {
+                "GODOTCPP_TARGET":         "template_debug",
+                "BUILD_APPLICATION":       "OFF",
+                "BUILD_GODOT_RENDERING":   "ON",
+                "BUILD_UNIT_TESTS":        "OFF",
+                "BUILD_INTEGRATION_TESTS": "OFF",
+                "ENABLE_COVERAGE":         "OFF"
+            }
+        },
+        {
+            "name": "unit_tests",
+            "inherits": "base",
+            "binaryDir": "${sourceDir}/build/unit_tests",
+            "toolchainFile": "${sourceDir}/CMakePresets/unit_tests.cmake",
+            "cacheVariables":
+            {
+                "BUILD_APPLICATION":       "OFF",
+                "BUILD_GODOT_RENDERING":   "OFF",
+                "BUILD_UNIT_TESTS":        "ON",
+                "BUILD_INTEGRATION_TESTS": "OFF",
+                "ENABLE_COVERAGE":         "OFF"
+            }
+        },
+        {
+            "name": "integration_tests",
+            "inherits": "base",
+            "binaryDir": "${sourceDir}/build/integration_tests",
+            "toolchainFile": "${sourceDir}/CMakePresets/integration_tests.cmake",
+            "cacheVariables":
+            {
+                "BUILD_APPLICATION":       "OFF",
+                "BUILD_GODOT_RENDERING":   "OFF",
+                "BUILD_UNIT_TESTS":        "OFF",
+                "BUILD_INTEGRATION_TESTS": "ON",
+                "ENABLE_COVERAGE":         "OFF"
+            }
+        },
+        {
+            "name": "gui",
+            "inherits": "base",
+            "binaryDir": "${sourceDir}/build/gui",
+            "toolchainFile": "${sourceDir}/CMakePresets/gui.cmake",
+            "cacheVariables":
+            {
+                "BUILD_APPLICATION":       "OFF",
+                "BUILD_GODOT_RENDERING":   "ON",
+                "BUILD_UNIT_TESTS":        "OFF",
+                "BUILD_INTEGRATION_TESTS": "OFF",
+                "ENABLE_COVERAGE":         "OFF"
+            }
+        },
+        {
+            "name": "coverage",
+            "inherits": "base",
+            "binaryDir": "${sourceDir}/build/coverage",
+            "toolchainFile": "${sourceDir}/CMakePresets/coverage.cmake",
+            "cacheVariables":
+            {
+                "BUILD_APPLICATION":       "OFF",
+                "BUILD_GODOT_RENDERING":   "OFF",
+                "BUILD_UNIT_TESTS":        "ON",
+                "BUILD_INTEGRATION_TESTS": "ON",
+                "ENABLE_COVERAGE":         "ON"
+            }
+        },
+        {
+            "name": "all",
+            "inherits": "base",
+            "binaryDir": "${sourceDir}/build/all",
+            "toolchainFile": "${sourceDir}/CMakePresets/all.cmake",
+            "cacheVariables":
+            {
+                "BUILD_APPLICATION":       "ON",
+                "BUILD_GODOT_RENDERING":   "OFF",
+                "BUILD_UNIT_TESTS":        "ON",
+                "BUILD_INTEGRATION_TESTS": "ON",
+                "ENABLE_COVERAGE":         "OFF"
+            }
+        }
+    ],
+    "buildPresets":
+    [
+        {
+            "name": "base-build",
+            "hidden": true,
+            "jobs": 12,
+            "nativeToolOptions":
+            [
+                "--no-print-directory"
+            ]
+        },
+        {
+            "name": "headless",
+            "inherits": "base-build",
+            "configurePreset": "headless"
+        },
+        {
+            "name": "gui",
+            "inherits": "base-build",
+            "configurePreset": "gui"
+        },
+        {
+            "name": "gui_linux",
+            "inherits": "base-build",
+            "configurePreset": "gui_linux"
+        },
+        {
+            "name": "unit_tests",
+            "inherits": "base-build",
+            "configurePreset": "unit_tests"
+        },
+        {
+            "name": "integration_tests",
+            "inherits": "base-build",
+            "configurePreset": "integration_tests"
+        },
+        {
+            "name": "coverage",
+            "inherits": "base-build",
+            "configurePreset": "coverage"
+        },
+        {
+            "name": "all",
+            "inherits": "base-build",
+            "configurePreset": "all"
+        }
+    ],
+    "workflowPresets":
+    [
+        {
+            "name": "headless",
+            "steps":
+            [
+                {
+                    "type": "configure",
+                    "name": "headless"
+                },
+                {
+                    "type": "build",
+                    "name": "headless"
+                }
+            ]
+        },
+        {
+            "name": "gui",
+            "steps":
+            [
+                {
+                    "type": "configure",
+                    "name": "gui"
+                },
+                {
+                    "type": "build",
+                    "name": "gui"
+                }
+            ]
+        },
+        {
+            "name": "gui_linux",
+            "steps":
+            [
+                {
+                    "type": "configure",
+                    "name": "gui_linux"
+                },
+                {
+                    "type": "build",
+                    "name": "gui_linux"
+                }
+            ]
+        },
+        {
+            "name": "unit_tests",
+            "steps":
+            [
+                {
+                    "type": "configure",
+                    "name": "unit_tests"
+                },
+                {
+                    "type": "build",
+                    "name": "unit_tests"
+                }
+            ]
+        },
+        {
+            "name": "integration_tests",
+            "steps":
+            [
+                {
+                    "type": "configure",
+                    "name": "integration_tests"
+                },
+                {
+                    "type": "build",
+                    "name": "integration_tests"
+                }
+            ]
+        },
+        {
+            "name": "coverage",
+            "steps":
+            [
+                {
+                    "type": "configure",
+                    "name": "coverage"
+                },
+                {
+                    "type": "build",
+                    "name": "coverage"
+                }
+            ]
+        },
+        {
+            "name": "all",
+            "steps":
+            [
+                {
+                    "type": "configure",
+                    "name": "all"
+                },
+                {
+                    "type": "build",
+                    "name": "all"
+                }
+            ]
+        }
+    ],
+    "testPresets":
+    [
+        {
+            "name": "unit_tests",
+            "configurePreset": "unit_tests",
+            "filter":
+            {
+                "include":
+                {
+                    "label": "unit"
+                }
+            },
+            "output":
+            {
+                "outputOnFailure": true
+            }
+        },
+        {
+            "name": "integration_tests",
+            "configurePreset": "integration_tests",
+            "filter":
+            {
+                "include":
+                {
+                    "label": "integration"
+                }
+            },
+            "output":
+            {
+                "outputOnFailure": true
+            }
+        },
+        {
+            "name": "coverage",
+            "configurePreset": "coverage",
+            "output":
+            {
+                "outputOnFailure": true
+            }
+        },
+        {
+            "name": "all",
+            "configurePreset": "all",
+            "output":
+            {
+                "outputOnFailure": true
+            }
+        }
+    ]
+}

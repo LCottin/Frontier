@@ -13,5 +13,7 @@ if(BUILD_GODOT_RENDERING)
 
     FetchContent_MakeAvailable(godot_cpp)
 else()
-    add_subdirectory(applications)
+    if(BUILD_APPLICATION)
+        add_subdirectory(applications)
+    endif()
 endif()

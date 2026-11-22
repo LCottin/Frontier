@@ -13,7 +13,7 @@ set(CMP_INC
 
 # Create the library target
 add_library(${CMP_NAME}
-    STATIC
+    SHARED
         ${CMP_SRC}
 )
 
@@ -33,6 +33,6 @@ target_link_libraries(${CMP_NAME}
 # Build library for godot
 set_target_properties(${CMP_NAME} PROPERTIES
     OUTPUT_NAME "${CMP_NAME}_${FRONTIER_PLATFORM}"
-    LIBRARY_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/client/godot/bin"
-    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/client/godot/bin"
+    LIBRARY_OUTPUT_DIRECTORY "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/"
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/"
 )
