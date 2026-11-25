@@ -1,3 +1,4 @@
+add_subdirectory(Inventory)
 add_subdirectory(MovementSystem)
 add_subdirectory(NeedsSystem)
 add_subdirectory(Resource)
