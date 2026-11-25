@@ -1,5 +1,6 @@
 add_subdirectory(MovementSystem)
 add_subdirectory(NeedsSystem)
+add_subdirectory(Resource)
 add_subdirectory(Simulation)
 add_subdirectory(Survivor)
 add_subdirectory(Terrain)
