@@ -12,8 +12,8 @@ namespace frontier::core::world
         }
         else
         {
-            const terrain::Terrain cell = getCell(position);
-            canMove                     = _IsCellWalkable(cell);
+            const terrain::Terrain cellTerrain = getCell(position).getTerrain();
+            canMove                            = _IsCellWalkable(cellTerrain);
         }
 
         return canMove;
