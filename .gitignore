@@ -57,6 +57,7 @@ compile_commands.json
 *.swp
 *.continue
 *.vscode
+*.patch
 
 # vcpkg
 vcpkg_installed/

@@ -104,6 +104,6 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: frontier-coverage-${{ github.sha }}
-          path: build/coverage-report/
+          path: build/coverage/coverage-report/
           if-no-files-found: warn
           retention-days: 30

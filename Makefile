@@ -2,7 +2,8 @@
 ROOT_DIR          = $(shell pwd)
 BUILD_DIR         = $(ROOT_DIR)/build
 SCRIPTS_DIR       = $(ROOT_DIR)/scripts
-FRONTIER_EXE_NAME = "frontier"
+# Binary started by `make run`
+FRONTIER_BIN      ?= $(BUILD_DIR)/headless/bin/frontier
 
 # Configure the project
 .PHONY: prepare
@@ -58,14 +59,15 @@ clean:
 # Run the project
 .PHONY: run
 run:
-	@echo "Running project..."
-	@$(shell find $(BUILD_DIR) -iname $(FRONTIER_EXE_NAME) | head -n 1)
+	@test -x "$(FRONTIER_BIN)" || { echo "$(FRONTIER_BIN) not found, run 'make build_headless' first"; exit 1; }
+	@echo "Running $(FRONTIER_BIN)..."
+	@"$(FRONTIER_BIN)"
 
 # Install the project (optional)
 .PHONY: install
 install:
 	@echo "Installing project..."
-	$(SCRIPTS_DIR)/install.sh
+	$(SCRIPTS_DIR)/install.bash
 
 # Run unit tests
 .PHONY: run_unit_tests
@@ -94,7 +96,7 @@ run_failed_tests:
 # Run coverage analysis
 .PHONY: check_coverage
 check_coverage:
-	@$(MAKE) clean
+	@rm -rf $(BUILD_DIR)/coverage
 	@cmake --workflow --preset coverage
 	@ctest --preset coverage
 	@$(SCRIPTS_DIR)/generate_coverage.bash $(ROOT_DIR) $(BUILD_DIR)/coverage
@@ -115,7 +117,7 @@ help:
 	@echo "  build_integration_tests Build the integration tests"
 	@echo "  build_all               Build all targets with unit and integration tests"
 	@echo "  clean                   Clean build artifacts"
-	@echo "  run                     Run the project"
+	@echo "  run                     Run the project, override binary with FRONTIER_BIN=<path>"
 	@echo "  install                 Install the project"
 	@echo "  run_unit_tests          Run unit tests"
 	@echo "  run_integration_tests   Run integration tests"
