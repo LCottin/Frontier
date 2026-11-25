@@ -2,6 +2,8 @@ extends Node3D
 
 const PLATFORM_SIZE              := 12.0
 const SURVIVOR_HEIGHT_IN_CELLS   := 1.25
+const TREE_HEIGHT_IN_CELLS       := 1.35
+const TREE_DENSITY               := 0.30
 const TERRAIN_TEXTURES           := {
 	0: "res://assets/grass.png",  # Terrain::GRASS
 	1: "res://assets/water.png",  # Terrain::WATER
@@ -18,6 +20,7 @@ var info_label: Label
 var tick_label: Label
 var terrain_root: Node3D
 var survivor_texture: Texture2D
+var tree_texture: Texture2D
 
 
 func _ready() -> void:
@@ -30,6 +33,7 @@ func _ready() -> void:
 	world_size       = Vector2(snapshot["world_width"], snapshot["world_height"])
 	world_scale      = PLATFORM_SIZE / maxf(world_size.x, world_size.y)
 	survivor_texture = load("res://assets/survivor.png")
+	tree_texture     = load("res://assets/pine.png")
 
 	_create_lighting()
 	_create_terrain(snapshot)
@@ -39,22 +43,26 @@ func _ready() -> void:
 
 
 func _create_lighting() -> void:
-	var world_environment 				:= WorldEnvironment.new()
-	var environment 					:= Environment.new()
-	environment.background_mode 		 = Environment.BG_SKY
-	environment.sky 					 = Sky.new()
-	environment.sky.sky_material 		 = ProceduralSkyMaterial.new()
-	environment.ambient_light_source 	 = Environment.AMBIENT_SOURCE_COLOR
-	environment.ambient_light_color 	 = Color(0.72, 0.78, 0.83)
-	environment.ambient_light_energy 	 = 0.65
-	world_environment.environment 		 = environment
+	var world_environment           := WorldEnvironment.new()
+	var environment                 := Environment.new()
+	environment.background_mode      = Environment.BG_SKY
+	environment.sky                  = Sky.new()
+	environment.sky.sky_material     = ProceduralSkyMaterial.new()
+	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	environment.ambient_light_color  = Color(0.72, 0.78, 0.83)
+	environment.ambient_light_energy = 0.65
+	environment.tonemap_mode         = Environment.TONE_MAPPER_FILMIC
+	environment.tonemap_exposure     = 1.05
+	world_environment.environment    = environment
 	add_child(world_environment)
 
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees                = Vector3(-48.0, -32.0, 0.0)
 	sun.light_energy                    = 1.25
+	sun.light_color                     = Color(1.0, 0.91, 0.76)
 	sun.shadow_enabled                  = true
 	sun.directional_shadow_max_distance = 30.0
+	sun.directional_shadow_mode         = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	add_child(sun)
 
 
@@ -137,6 +145,23 @@ func _create_terrain(snapshot: Dictionary) -> void:
 		multi_mesh.set_instance_color(write_indices[terrain_id], Color(variation, variation, variation, 1.0))
 		write_indices[terrain_id] += 1
 
+		# Forest cells occasionally receive a small pine prop. The simulation
+		# still owns only the FOREST terrain type; this is purely presentation.
+		if terrain_id == 2 and float((cell_index * 13) % 100) / 100.0 < TREE_DENSITY:
+			_create_tree(Vector3(centered.x, TREE_HEIGHT_IN_CELLS / 3 * world_scale, centered.y), cell_index)
+
+
+func _create_tree(position: Vector3, cell_index: int) -> void:
+	var tree := Sprite3D.new()
+	tree.name           = "Pine_%d" % cell_index
+	tree.texture        = tree_texture
+	tree.pixel_size     = (world_scale * TREE_HEIGHT_IN_CELLS) / float(tree_texture.get_height())
+	tree.billboard      = BaseMaterial3D.BILLBOARD_ENABLED
+	tree.shaded         = true
+	tree.alpha_cut      = SpriteBase3D.ALPHA_CUT_DISCARD
+	tree.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
+	tree.position       = position
+	terrain_root.add_child(tree)
 
 
 func _create_ui() -> void:
