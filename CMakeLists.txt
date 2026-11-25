@@ -18,6 +18,31 @@ endif()
 
 message(STATUS "Frontier platform: ${FRONTIER_PLATFORM}")
 
+# Third-party code is fetched BEFORE the project warning flags are set.
+# add_compile_options() only affects directories added after it, so godot-cpp
+# is built with its own flags instead of our strict ones (-Wold-style-cast,
+# -Wconversion, ...) that it was never written to satisfy.
+if(BUILD_GODOT_RENDERING)
+    include(FetchContent)
+
+    # Keep exceptions enabled: the core (World, NeedsSystem) throws, and
+    # godot-cpp would otherwise propagate -fno-exceptions to our GUI targets.
+    set(GODOTCPP_DISABLE_EXCEPTIONS OFF CACHE BOOL "" FORCE)
+
+    # Treat godot-cpp headers as SYSTEM so their warnings don't hit our code
+    set(GODOTCPP_SYSTEM_HEADERS ON CACHE BOOL "" FORCE)
+
+    FetchContent_Declare(
+        godot_cpp
+        GIT_REPOSITORY https://github.com/godotengine/godot-cpp.git
+        GIT_TAG godot-4.5-stable
+        GIT_SHALLOW TRUE
+        SYSTEM
+    )
+
+    FetchContent_MakeAvailable(godot_cpp)
+endif()
+
 add_compile_options(
     -Wall
     -Wextra

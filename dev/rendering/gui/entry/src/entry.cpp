@@ -10,7 +10,7 @@ static void initialize_frontier_module(ModuleInitializationLevel level)
     if (level != MODULE_INITIALIZATION_LEVEL_SCENE)
         return;
 
-    ClassDB::register_class<frontier::rendering::gui::simulation_controller::SimulationController>();
+    GDREGISTER_RUNTIME_CLASS(frontier::rendering::gui::simulation_controller::SimulationController)
 }
 
 static void uninitialize_frontier_module(ModuleInitializationLevel level)

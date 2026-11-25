@@ -1,6 +1,10 @@
 #include "SimulationController.hpp"
 
+#include <cstdint>
+
+#include <godot_cpp/variant/array.hpp>
 #include <godot_cpp/variant/dictionary.hpp>
+#include <godot_cpp/variant/vector2.hpp>
 
 namespace frontier::rendering::gui::simulation_controller
 {
@@ -8,24 +12,31 @@ namespace frontier::rendering::gui::simulation_controller
     {
         godot::Dictionary godot_snapshot;
 
-        const simulation::simulation_snapshot_t snapshot = _Simulation.getSnapshot();
-        godot_snapshot["tick"]         = static_cast<std::int64_t>(snapshot.tick);
-        godot_snapshot["nb_survivors"] = static_cast<std::int64_t>(snapshot.survivors_snapshot.size());
-
-        for (std::size_t idx = 0; idx < snapshot.survivors_snapshot.size(); idx++)
+        if (_Simulation != nullptr)
         {
-            godot::Dictionary godot_survivor_snapshot;
+            const simulation::simulation_snapshot_t snapshot = _Simulation->getSnapshot();
 
-            const survivor::snapshot_t &survivor_snapshot = snapshot.survivors_snapshot[idx];
+            godot_snapshot["tick"]         = static_cast<std::int64_t>(snapshot.tick);
+            godot_snapshot["world_width"]  = static_cast<std::int64_t>(constants::WORLD_WIDTH);
+            godot_snapshot["world_height"] = static_cast<std::int64_t>(constants::WORLD_HEIGHT);
 
-            godot_survivor_snapshot["id"]         = survivor_snapshot.id;
-            godot_survivor_snapshot["health"]     = survivor_snapshot.health;
-            godot_survivor_snapshot["satiety"]    = survivor_snapshot.satiety;
-            godot_survivor_snapshot["position_x"] = godot::Vector2(
-                survivor_snapshot.position.x,
-                survivor_snapshot.position.y);
+            godot::Array godot_survivors;
 
-            godot_snapshot[idx] = godot_survivor_snapshot;
+            for (const survivor::snapshot_t &survivor_snapshot : snapshot.survivors_snapshot)
+            {
+                godot::Dictionary godot_survivor_snapshot;
+
+                godot_survivor_snapshot["id"]       = static_cast<std::int64_t>(survivor_snapshot.id);
+                godot_survivor_snapshot["health"]   = static_cast<std::int64_t>(survivor_snapshot.health);
+                godot_survivor_snapshot["satiety"]  = static_cast<std::int64_t>(survivor_snapshot.satiety);
+                godot_survivor_snapshot["position"] = godot::Vector2(
+                    static_cast<godot::real_t>(survivor_snapshot.position.x),
+                    static_cast<godot::real_t>(survivor_snapshot.position.y));
+
+                godot_survivors.push_back(godot_survivor_snapshot);
+            }
+
+            godot_snapshot["survivors"] = godot_survivors;
         }
 
         return godot_snapshot;

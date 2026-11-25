@@ -1,25 +1,38 @@
 extends Node3D
 
-const PLATFORM_SIZE := 12.0
+const PLATFORM_SIZE   := 12.0   # on-screen size of the longest world side
+const SURVIVOR_HEIGHT := 0.72
 
 @onready var simulation_controller = $SimulationController
 @onready var camera: Camera3D      = $Camera3D
 
 var survivor_nodes: Dictionary = {}
+var world_size:  Vector2 = Vector2.ONE   # in simulation cells
+var world_scale: float   = 1.0           # simulation cell -> scene units
 var info_label: Label
 var tick_label: Label
 
 func _ready() -> void:
-	_create_world()
+	var snapshot: Dictionary = simulation_controller.getSnapshot()
+
+	_create_world(snapshot)
 	_create_ui()
+
+	if snapshot.is_empty():
+		info_label.text = "Simulation unavailable (see the Godot output for the error)"
+		return
 
 	_refresh_view()
 
 
-func _create_world() -> void:
+func _create_world(snapshot: Dictionary) -> void:
+	if not snapshot.is_empty():
+		world_size = Vector2(snapshot["world_width"], snapshot["world_height"])
+	world_scale = PLATFORM_SIZE / maxf(world_size.x, world_size.y)
+
 	var platform := MeshInstance3D.new()
 	var plane    := PlaneMesh.new()
-	plane.size    = Vector2(PLATFORM_SIZE, PLATFORM_SIZE)
+	plane.size    = world_size * world_scale
 	platform.mesh = plane
 
 	var ground_material          := StandardMaterial3D.new()
@@ -29,7 +42,7 @@ func _create_world() -> void:
 	add_child(platform)
 
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
-	camera.size       = 13.0
+	camera.size       = PLATFORM_SIZE + 1.0
 	camera.position   = Vector3(8.5, 10.5, 12.0)
 	camera.look_at(Vector3.ZERO, Vector3.UP)
 
@@ -76,29 +89,41 @@ func _refresh_view() -> void:
 	var snapshot: Dictionary = simulation_controller.getSnapshot()
 	tick_label.text = "Simulation tick: %d" % int(snapshot["tick"])
 
-	var nb_survivors: int = int(snapshot["nb_survivors"])
-
 	var lines := PackedStringArray()
-	lines.append("ID   HEALTH   SATIETY   POSITION (X, Z)")
+	lines.append("ID   HEALTH   SATIETY   CELL (X, Y)")
 
-	for idx in range(nb_survivors):
-		var survivor: Dictionary = snapshot[idx]
-		var survivor_id: int     = survivor["id"]
-		var pos:      Vector2    = survivor["position_x"]
+	var alive_ids := {}
 
-		lines.append("%d    %5.1f      %5.1f       (%.1f, %.1f)" % [
+	for survivor: Dictionary in snapshot["survivors"]:
+		var survivor_id: int = survivor["id"]
+		var cell: Vector2    = survivor["position"]
+
+		lines.append("%d    %5.1f      %5.1f       (%d, %d)" % [
 			survivor_id,
 			survivor["health"],
 			survivor["satiety"],
-			pos.x,
-			pos.y
+			int(cell.x),
+			int(cell.y)
 		])
-		_update_survivor_visual(survivor_id, pos)
+		alive_ids[survivor_id] = true
+		_update_survivor_visual(survivor_id, cell)
+
+	# Survivors that died are no longer in the snapshot: drop their visuals
+	for survivor_id: int in survivor_nodes.keys():
+		if not alive_ids.has(survivor_id):
+			survivor_nodes[survivor_id].queue_free()
+			survivor_nodes.erase(survivor_id)
 
 	info_label.text = "\n".join(lines)
 
 
-func _update_survivor_visual(survivor_id: int, world_position: Vector2) -> void:
+func _cell_to_scene(cell: Vector2) -> Vector3:
+	# Centre of the cell, with the world centred on the platform
+	var centred := (cell + Vector2(0.5, 0.5) - world_size * 0.5) * world_scale
+	return Vector3(centred.x, SURVIVOR_HEIGHT, centred.y)
+
+
+func _update_survivor_visual(survivor_id: int, cell: Vector2) -> void:
 	if not survivor_nodes.has(survivor_id):
 		var body    := MeshInstance3D.new()
 		var capsule := CapsuleMesh.new()
@@ -114,7 +139,7 @@ func _update_survivor_visual(survivor_id: int, world_position: Vector2) -> void:
 		survivor_nodes[survivor_id] = body
 
 	var visual: MeshInstance3D = survivor_nodes[survivor_id]
-	visual.position = Vector3(world_position.x, 0.72, world_position.y)
+	visual.position = _cell_to_scene(cell)
 
 
 func _survivor_color(survivor_id: int) -> Color:
