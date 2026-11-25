@@ -3,6 +3,8 @@ set(CMP_PATH ${CMAKE_CURRENT_SOURCE_DIR})
 
 # Source files of the library
 set(CMP_SRC
+    ${CMP_PATH}/src/TerminalRenderer_ground_line.cpp
+    ${CMP_PATH}/src/TerminalRenderer_inventory_line.cpp
     ${CMP_PATH}/src/TerminalRenderer_map.cpp
     ${CMP_PATH}/src/TerminalRenderer_render.cpp
 )

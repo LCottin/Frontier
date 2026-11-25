@@ -52,6 +52,15 @@ namespace frontier::rendering::terminal_renderer
                 << info.name << '\n';
         }
 
+        /* Print resource legend */
+        output << "\nResources:\n";
+        for (const auto& info : frontier::core::resource::resource_info)
+        {
+            output << "  "
+                << info.symbol << " : "
+                << info.name << " (max stack: " << info.maxStack << ")\n";
+        }
+
         /* Print survivors information */
         if (survivors.empty() == false)
         {
@@ -61,6 +70,9 @@ namespace frontier::rendering::terminal_renderer
                 output << "\033[2K  ";
                 survivor.displayInfo(output);
                 output << '\n';
+
+                output << "\033[2K    " << _InventoryLine(survivor) << '\n';
+                output << "\033[2K    " << _AvailableResourcesLine(survivor, world) << "\n\n";
             }
         }
 
