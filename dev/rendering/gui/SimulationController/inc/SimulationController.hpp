@@ -19,8 +19,8 @@ namespace frontier::rendering::gui::simulation_controller
 
     namespace constants
     {
-        inline constexpr std::size_t   WORLD_WIDTH  = world::constants::DEFAULT_WIDTH;
-        inline constexpr std::size_t   WORLD_HEIGHT = world::constants::DEFAULT_HEIGHT;
+        inline constexpr std::size_t   WORLD_WIDTH  = 64U;
+        inline constexpr std::size_t   WORLD_HEIGHT = 64U;
         inline constexpr world::seed_t WORLD_SEED   = world::constants::DEFAULT_SEED;
         inline constexpr std::size_t   SURVIVOR_NB  = 1U;
     }
