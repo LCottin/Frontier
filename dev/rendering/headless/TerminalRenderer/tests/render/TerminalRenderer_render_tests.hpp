@@ -25,11 +25,14 @@ namespace frontier::unit_test::terminal_render::test_data
         std::string_view tag_world_size;
         std::string_view tag_world_seed;
         std::string_view tag_world_legend;
+        std::string_view tag_world_resources;
         std::string_view tag_world_survivors;
         std::string_view tag_world_S;
         std::string_view tag_world_ID;
         std::string_view tag_world_health;
         std::string_view tag_world_satiety;
+        std::string_view tag_survivor_inventory;
+        std::string_view tag_survivor_resources;
     };
 
     struct TerminalRendererScenario
@@ -55,11 +58,14 @@ namespace frontier::unit_test::terminal_render::test_data
                 .tag_world_size      = "World:",
                 .tag_world_seed      = "Seed:",
                 .tag_world_legend    = "Legend:",
+                .tag_world_resources = "Resources:",
                 .tag_world_survivors = "Survivors:",
                 .tag_world_S         = "S",
                 .tag_world_ID        = "ID:",
                 .tag_world_health    = "Health:",
                 .tag_world_satiety   = "Satiety:",
+                .tag_survivor_inventory = "Inventory:",
+                .tag_survivor_resources = "Available resources:",
             }
         },
         TerminalRendererScenario
@@ -76,11 +82,14 @@ namespace frontier::unit_test::terminal_render::test_data
                 .tag_world_size      = "World:",
                 .tag_world_seed      = "Seed:",
                 .tag_world_legend    = "Legend:",
+                .tag_world_resources = "Resources:",
                 .tag_world_survivors = "Survivors:",
                 .tag_world_S         = "S",
                 .tag_world_ID        = "ID:",
                 .tag_world_health    = "Health:",
                 .tag_world_satiety   = "Satiety:",
+                .tag_survivor_inventory = "Inventory:",
+                .tag_survivor_resources = "Available resources:",
             }
         },
         TerminalRendererScenario
@@ -97,11 +106,14 @@ namespace frontier::unit_test::terminal_render::test_data
                 .tag_world_size      = "World:",
                 .tag_world_seed      = "Seed:",
                 .tag_world_legend    = "Legend:",
+                .tag_world_resources = "Resources:",
                 .tag_world_survivors = "Survivors:",
                 .tag_world_S         = "S",
                 .tag_world_ID        = "ID:",
                 .tag_world_health    = "Health:",
                 .tag_world_satiety   = "Satiety:",
+                .tag_survivor_inventory = "Inventory:",
+                .tag_survivor_resources = "Available resources:",
             }
         }
     };

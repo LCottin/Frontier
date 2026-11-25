@@ -27,7 +27,7 @@ namespace frontier::unit_test::world
             {
                 const bool can_move = world.canMoveTo({x, y});
 
-                if (world.getCell({x, y}) == Terrain::WATER)
+                if (world.getCell({x, y}).getTerrain() == Terrain::WATER)
                 {
                     found_water = true;
                     EXPECT_FALSE(can_move);

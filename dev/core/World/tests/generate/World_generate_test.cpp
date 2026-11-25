@@ -25,7 +25,7 @@ namespace frontier::unit_test::world::test_data
             for (std::size_t w = 0; w < world.getWidth(); w++)
             {
                 EXPECT_LT(
-                    static_cast<std::uint8_t>(world.getCell(w, h)),
+                    static_cast<std::uint8_t>(world.getCell(w, h).getTerrain()),
                     static_cast<std::uint8_t>(Terrain::COUNT));
             }
         }

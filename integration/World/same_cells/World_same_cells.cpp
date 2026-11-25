@@ -32,9 +32,21 @@ namespace frontier::integration::world::test_data
         {
             for (std::size_t w = 0; w < world1.getWidth(); w++)
             {
+                const auto &cell1 = world1.getCell(w, h);
+                const auto &cell2 = world2.getCell(w, h);
+
                 EXPECT_EQ(
-                    static_cast<uint8_t>(world1.getCell(w, h)),
-                    static_cast<uint8_t>(world2.getCell(w, h)));
+                    static_cast<uint8_t>(cell1.getTerrain()),
+                    static_cast<uint8_t>(cell2.getTerrain()));
+
+                for (std::size_t i = 0; i < frontier::core::resource::constants::RESOURCE_COUNT; i++)
+                {
+                    const auto resource = static_cast<frontier::core::resource::Resource>(i);
+
+                    EXPECT_EQ(
+                        cell1.getResourceQuantity(resource),
+                        cell2.getResourceQuantity(resource));
+                }
             }
         }
     }
