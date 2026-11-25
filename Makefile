@@ -98,3 +98,28 @@ check_coverage:
 	@cmake --workflow --preset coverage
 	@ctest --preset coverage
 	@$(SCRIPTS_DIR)/generate_coverage.bash $(ROOT_DIR) $(BUILD_DIR)/coverage
+
+# Show available build targets
+.PHONY: help
+help:
+	@echo "Usage:"
+	@echo "  make <target>"
+	@echo ""
+	@echo "Targets:"
+	@echo "  prepare                 Configure the project build directory"
+	@echo "  install_dependencies    Install project dependencies"
+	@echo "  build_headless          Build the headless project"
+	@echo "  build_gui               Build the GUI project"
+	@echo "  build_gui_linux         Build the GUI project (Linux)"
+	@echo "  build_unit_tests        Build the unit tests"
+	@echo "  build_integration_tests Build the integration tests"
+	@echo "  build_all               Build all targets with unit and integration tests"
+	@echo "  clean                   Clean build artifacts"
+	@echo "  run                     Run the project"
+	@echo "  install                 Install the project"
+	@echo "  run_unit_tests          Run unit tests"
+	@echo "  run_integration_tests   Run integration tests"
+	@echo "  run_all_tests           Run all tests"
+	@echo "  run_failed_tests        Rerun failed tests"
+	@echo "  check_coverage          Run coverage analysis"
+	@echo "  help                    Show this help message"
