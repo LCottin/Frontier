@@ -6,6 +6,7 @@ set(CMP_SRC
     ${CMP_PATH}/src/Survivor_display_info.cpp
     ${CMP_PATH}/src/Survivor_get_health.cpp
     ${CMP_PATH}/src/Survivor_get_id.cpp
+    ${CMP_PATH}/src/Survivor_get_inventory.cpp
     ${CMP_PATH}/src/Survivor_get_position.cpp
     ${CMP_PATH}/src/Survivor_get_satiety.cpp
     ${CMP_PATH}/src/Survivor_get_snapshot.cpp
@@ -31,6 +32,12 @@ add_library(${CMP_NAME}
 target_include_directories(${CMP_NAME}
     PUBLIC
         ${CMP_INC}
+)
+
+# Link libraries for the library target
+target_link_libraries(${CMP_NAME}
+    PUBLIC
+        Inventory
 )
 
 if (BUILD_UNIT_TESTS)

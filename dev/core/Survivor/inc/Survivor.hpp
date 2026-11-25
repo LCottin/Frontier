@@ -4,6 +4,8 @@
 #include <cstdint>
 #include <ostream>
 
+#include "Inventory.hpp"
+
 namespace frontier::core::survivor
 {
     namespace constants
@@ -11,6 +13,8 @@ namespace frontier::core::survivor
         inline constexpr std::uint8_t INITIAL_SATIETY = 100U;
         inline constexpr std::uint8_t INITIAL_HEALTH  = 100U;
     }
+
+    namespace inventory = frontier::core::inventory;
 
     using survivorID_t = std::uint32_t;
 
@@ -37,6 +41,8 @@ namespace frontier::core::survivor
             const position_t  &getPosition(void)                                 const noexcept;
             std::uint8_t       getSatiety(void)                                  const noexcept;
             std::uint8_t       getHealth(void)                                   const noexcept;
+            inventory::Inventory       &getInventory(void)                             noexcept;
+            const inventory::Inventory &getInventory(void)                       const noexcept;
             void               takeDamage(const std::uint8_t damage)                   noexcept;
             void               reduceSatiety(const std::uint8_t amount)                noexcept;
             bool               isAlive(void)                                     const noexcept;
@@ -45,10 +51,11 @@ namespace frontier::core::survivor
             snapshot_t         getSnapshot(void)                                 const noexcept;
 
         private:
-            survivorID_t _ID;
-            position_t   _Position;
-            std::uint8_t _Satiety;
-            std::uint8_t _Health;
+            survivorID_t         _ID;
+            position_t           _Position;
+            std::uint8_t         _Satiety;
+            std::uint8_t         _Health;
+            inventory::Inventory _Inventory;
     };
 }
 
