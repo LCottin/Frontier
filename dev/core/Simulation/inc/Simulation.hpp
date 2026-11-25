@@ -9,6 +9,8 @@
 #include "Survivor.hpp"
 #include "NeedsSystem.hpp"
 #include "MovementSystem.hpp"
+#include "Resource.hpp"
+#include "ResourceSystem.hpp"
 
 namespace frontier::core::simulation
 {
@@ -22,6 +24,8 @@ namespace frontier::core::simulation
     namespace survivor        = frontier::core::survivor;
     namespace needs_system    = frontier::core::needs_system ;
     namespace movement_system = frontier::core::movement_system;
+    namespace resource        = frontier::core::resource;
+    namespace resource_system = frontier::core::resource_system;
 
     typedef struct
     {
@@ -49,14 +53,26 @@ namespace frontier::core::simulation
 
             simulation_snapshot_t getSnapshot(void) const noexcept;
 
+            resource::quantity_t tryGatherResource(
+                    survivor::survivorID_t id,
+                    resource::Resource     resource,
+                    resource::quantity_t   quantity) noexcept;
+
+            resource::quantity_t tryDropResource(
+                    survivor::survivorID_t id,
+                    resource::Resource     resource,
+                    resource::quantity_t   quantity) noexcept;
+
         private:
-            time::Time                        _Time;
+            time::Time                      _Time;
             world::World                    _World;
             std::vector<survivor::Survivor> _Survivors;
             needs_system::NeedsSystem       _NeedsSystem;
             movement_system::MovementSystem _MovementSystem;
+            resource_system::ResourceSystem _ResourceSystem;
 
-            void removeDeadSurvivors(void) noexcept;
+            void                _RemoveDeadSurvivors(void)               noexcept;
+            survivor::Survivor *_FindSurvivor(survivor::survivorID_t id) noexcept;
     };
 }
 

@@ -6,6 +6,6 @@ namespace frontier::core::simulation
     {
         _Time.update();
         _NeedsSystem.update(_Survivors);
-        removeDeadSurvivors();
+        _RemoveDeadSurvivors();
     }
 }

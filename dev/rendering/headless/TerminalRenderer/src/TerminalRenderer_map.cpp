@@ -24,7 +24,7 @@ namespace frontier::rendering::terminal_renderer
         {
             for (size_t x = 0; x < world.getWidth(); x++)
             {
-                map[y][x] = getTerrainInfo(world.getCell(x, y)).symbol;
+                map[y][x] = getTerrainInfo(world.getCell(x, y).getTerrain()).symbol;
             }
         }
 

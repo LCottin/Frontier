@@ -34,6 +34,7 @@ target_include_directories(${CMP_NAME}
 # Link with libraries if needed
 target_link_libraries(${CMP_NAME}
     PUBLIC
+        Cell
         Terrain
         Survivor
 )

@@ -1,0 +1,40 @@
+set(CMP_NAME "Inventory")
+set(CMP_PATH ${CMAKE_CURRENT_SOURCE_DIR})
+
+# Source files of the library
+set(CMP_SRC
+    ${CMP_PATH}/src/Inventory_add.cpp
+    ${CMP_PATH}/src/Inventory_contains.cpp
+    ${CMP_PATH}/src/Inventory_count.cpp
+    ${CMP_PATH}/src/Inventory_get_free_space_for.cpp
+    ${CMP_PATH}/src/Inventory_get_slots.cpp
+    ${CMP_PATH}/src/Inventory_is_empty.cpp
+    ${CMP_PATH}/src/Inventory_remove.cpp
+)
+
+# Include directories of the library
+set(CMP_INC
+    ${CMP_PATH}/inc
+)
+
+# Create the library target
+add_library(${CMP_NAME}
+    STATIC
+        ${CMP_SRC}
+)
+
+# Specify include directories for the library target
+target_include_directories(${CMP_NAME}
+    PUBLIC
+        ${CMP_INC}
+)
+
+# Link libraries for the library target
+target_link_libraries(${CMP_NAME}
+    PUBLIC
+        Resource
+)
+
+if (BUILD_UNIT_TESTS)
+    add_subdirectory(tests)
+endif()

@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <vector>
 
+#include "Cell.hpp"
 #include "Terrain.hpp"
 #include "Survivor.hpp"
 
@@ -20,6 +21,7 @@ namespace frontier::core::world
         inline constexpr std::size_t   MAX_HEIGHT     = 1080U;
     }
 
+    namespace cell     = frontier::core::cell;
     namespace terrain  = frontier::core::terrain;
     namespace survivor = frontier::core::survivor;
 
@@ -37,16 +39,20 @@ namespace frontier::core::world
             std::size_t     getHeight(void)                                        const noexcept;
             seed_t          getSeed(void)                                          const noexcept;
             bool            canMoveTo(const survivor::position_t &position)        const noexcept;
-            terrain::Terrain         getCell(const survivor::position_t &position) const;
-            terrain::Terrain         getCell(
+            const cell::Cell &getCell(const survivor::position_t &position) const;
+            const cell::Cell &getCell(
                                 const std::size_t row,
-                                const std::size_t line) const;
+                                const std::size_t line)             const;
+            cell::Cell       &getCell(const survivor::position_t &position);
+            cell::Cell       &getCell(
+                                const std::size_t row,
+                                const std::size_t line);
 
         private:
             std::size_t          _Width;
             std::size_t          _Height;
             seed_t               _Seed;
-            std::vector<terrain::Terrain> _Cells;
+            std::vector<cell::Cell> _Cells;
 
             void _Generate(void)                                               noexcept;
             bool _IsPositionInside(const survivor::position_t &position) const noexcept;
