@@ -15,7 +15,6 @@ namespace frontier::unit_test::survivor::test_data
 
     namespace survivor_constants = frontier::core::survivor::constants;
 
-    inline constexpr position_t INITIAL_POSITION{};
     inline constexpr position_t MAXIMUM_POSITION
     {
         std::numeric_limits<std::uint32_t>::max(),
@@ -59,10 +58,10 @@ namespace frontier::unit_test::survivor::test_data
             .inputs =
             {
                 .id                      = 0,
-                .initial_position        = {0, 0},
+                .initial_position        = survivor_constants::INITIAL_POSITION,
                 .damage                  = 0,
                 .satiety_reduction       = 0,
-                .position                = {0, 0},
+                .position                = survivor_constants::INITIAL_POSITION,
                 .position_after_snapshot = {1, 2}
             },
             .expected =
@@ -70,7 +69,7 @@ namespace frontier::unit_test::survivor::test_data
                 .id       = 0,
                 .health   = 100,
                 .satiety  = 100,
-                .position = {0, 0}
+                .position = survivor_constants::INITIAL_POSITION
             }
         },
         SurvivorGetSnapshotScenario

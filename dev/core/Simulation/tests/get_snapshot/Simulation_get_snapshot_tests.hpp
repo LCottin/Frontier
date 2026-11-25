@@ -17,6 +17,7 @@ namespace frontier::unit_test::simulation::test_data
     using frontier::core::world::constants::DEFAULT_SEED;
     using frontier::core::world::constants::DEFAULT_WIDTH;
     using frontier::core::survivor::constants::INITIAL_HEALTH;
+    using frontier::core::survivor::constants::INITIAL_POSITION;
     using frontier::core::survivor::constants::INITIAL_SATIETY;
     using frontier::core::survivor::position_t;
     using frontier::core::simulation::constants::DEFAULT_SURVIVOR_COUNT;
@@ -65,7 +66,7 @@ namespace frontier::unit_test::simulation::test_data
                 .nb_survivors = 0,
                 .health       = INITIAL_HEALTH,
                 .satiety      = INITIAL_SATIETY,
-                .position     = {0, 0}
+                .position     = INITIAL_POSITION
             }
         },
         SimulationGetSnapshotScenario
@@ -85,7 +86,7 @@ namespace frontier::unit_test::simulation::test_data
                 .nb_survivors = DEFAULT_SURVIVOR_COUNT,
                 .health       = INITIAL_HEALTH,
                 .satiety      = INITIAL_SATIETY,
-                .position     = {0, 0}
+                .position     = INITIAL_POSITION
             }
         }
     };
