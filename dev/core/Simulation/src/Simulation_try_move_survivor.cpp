@@ -1,7 +1,5 @@
 #include "Simulation.hpp"
 
-#include <algorithm>
-
 namespace frontier::core::simulation
 {
     using survivor::Survivor;
@@ -12,24 +10,12 @@ namespace frontier::core::simulation
         survivorID_t id,
         Direction    direction) noexcept
     {
-        bool canMove;
+        bool      canMove  = false;
+        Survivor *survivor = _FindSurvivor(id);
 
-        auto it = std::find_if(
-                    _Survivors.begin(),
-                    _Survivors.end(),
-                    [id](Survivor &survivor)
-                    {
-                        return survivor.getID() == id;
-                    });
-
-        if (it != _Survivors.end())
+        if (survivor != nullptr)
         {
-            Survivor &survivor = *it;
-            canMove            = _MovementSystem.tryMove(survivor, direction, _World);
-        }
-        else
-        {
-            canMove = false;
+            canMove = _MovementSystem.tryMove(*survivor, direction, _World);
         }
 
         return canMove;

@@ -2,7 +2,7 @@
 
 namespace frontier::core::simulation
 {
-    void Simulation::removeDeadSurvivors(void) noexcept
+    void Simulation::_RemoveDeadSurvivors(void) noexcept
     {
         for (const survivor::Survivor& survivor : _Survivors)
         {
