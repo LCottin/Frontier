@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://xr3kucmdq7aq"]
+
+[ext_resource type="Script" uid="uid://dlch8ftabwk2q" path="res://scripts/Main.gd" id="1"]
+
+[node name="Main" type="Node3D" unique_id=967958951]
+script = ExtResource("1")
+
+[node name="SimulationController" type="SimulationController" parent="." unique_id=1251005767]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1121791122]
+current = true

@@ -67,3 +67,7 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+.godot
+
+# Godot library copied by the build
+dev/rendering/gui/godot/bin/

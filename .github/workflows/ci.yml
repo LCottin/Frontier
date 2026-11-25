@@ -24,8 +24,11 @@ jobs:
     runs-on: ubuntu-24.04
 
     env:
-      CC: gcc-14
-      CXX: g++-14
+      # godot-cpp is ~1000 files to compile: cache it (and everything else)
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_MAXSIZE: 750M
+      CMAKE_C_COMPILER_LAUNCHER: ccache
+      CMAKE_CXX_COMPILER_LAUNCHER: ccache
 
     steps:
       - name: Checkout repository
@@ -38,19 +41,53 @@ jobs:
           sudo apt-get update
           sudo make install_dependencies
 
+      - name: Restore ccache
+        uses: actions/cache@v4
+        with:
+          path: .ccache
+          key: ccache-${{ runner.os }}-${{ github.sha }}
+          restore-keys: |
+            ccache-${{ runner.os }}-
+
       - name: Configure project
         run: |
           make clean
           make prepare
 
-      - name: Compile Frontier
-        run: make build -j4
+      - name: Compile Frontier headless
+        run: make build_headless
+
+      - name: Compile Frontier gui (windows)
+        run: make build_gui
+
+      - name: Upload Frontier gui library (windows)
+        uses: actions/upload-artifact@v6
+        with:
+          name: frontier-gui-windows-${{ github.sha }}
+          path: build/gui/bin/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Compile Frontier gui (linux)
+        run: make build_gui_linux
+
+      - name: Upload Frontier gui library (linux)
+        uses: actions/upload-artifact@v6
+        with:
+          name: frontier-gui-linux-${{ github.sha }}
+          path: build/gui_linux/bin/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: ccache statistics
+        if: always()
+        run: ccache -s
 
       - name: Compile unit tests
-        run: make build_unit_tests -j4
+        run: make build_unit_tests
 
       - name: Compile integration tests
-        run: make build_integration_tests -j4
+        run: make build_integration_tests
 
       - name: Run unit tests
         run: make run_unit_tests

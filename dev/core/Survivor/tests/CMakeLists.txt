@@ -3,6 +3,7 @@ set(SURVIVOR_TEST_NAME_LIST
     get_health
     get_id
     get_position
+    get_snapshot
     get_satiety
     is_alive
     move_to
