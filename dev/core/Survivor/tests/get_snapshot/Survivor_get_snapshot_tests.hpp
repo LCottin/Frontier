@@ -20,9 +20,11 @@ namespace frontier::unit_test::survivor::test_data
         std::numeric_limits<std::uint32_t>::max(),
         std::numeric_limits<std::uint32_t>::max()
     };
+
     inline constexpr survivorID_t MAXIMUM_SURVIVOR_ID =
         std::numeric_limits<survivorID_t>::max();
-    inline constexpr std::uint8_t SNAPSHOT_TEST_DAMAGE = 17U;
+
+    inline constexpr std::uint8_t SNAPSHOT_TEST_DAMAGE            = 17U;
     inline constexpr std::uint8_t SNAPSHOT_TEST_SATIETY_REDUCTION = 29U;
 
     struct SurvivorGetSnapshotInputs
