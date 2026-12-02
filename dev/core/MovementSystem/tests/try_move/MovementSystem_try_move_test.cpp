@@ -19,7 +19,7 @@ namespace frontier::unit_test::movement_system
     {
         const auto& scenario = GetParam();
 
-        const World world(5, 5, 12345);
+        const World world(5, 5, 1234);
 
         Survivor survivor(1, scenario.inputs.position);
 

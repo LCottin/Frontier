@@ -38,13 +38,13 @@ namespace frontier::unit_test::movement_system::test_data
             .name   = "Move_north",
             .inputs =
             {
-                .position  = {2, 3},
+                .position  = {2, 2},
                 .direction = Direction::NORTH,
             },
             .expected =
             {
                 .success  = true,
-                .position = {2, 2}
+                .position = {2, 1}
             }
         },
 
@@ -53,13 +53,13 @@ namespace frontier::unit_test::movement_system::test_data
             .name   = "Move_south",
             .inputs =
             {
-                .position  = {2, 3},
+                .position  = {2, 2},
                 .direction = Direction::SOUTH,
             },
             .expected =
             {
                 .success  = true,
-                .position = {2, 4}
+                .position = {2, 3}
             }
         },
 
@@ -68,13 +68,13 @@ namespace frontier::unit_test::movement_system::test_data
             .name   = "Move_east",
             .inputs =
             {
-                .position  = {2, 3},
+                .position  = {2, 2},
                 .direction = Direction::EAST,
             },
             .expected =
             {
                 .success  = true,
-                .position = {3, 3}
+                .position = {3, 2}
             }
         },
 
@@ -83,13 +83,13 @@ namespace frontier::unit_test::movement_system::test_data
             .name   = "Move_west",
             .inputs =
             {
-                .position  = {2, 3},
+                .position  = {2, 2},
                 .direction = Direction::WEST,
             },
             .expected =
             {
                 .success  = true,
-                .position = {1, 3}
+                .position = {1, 2}
             }
         },
 
