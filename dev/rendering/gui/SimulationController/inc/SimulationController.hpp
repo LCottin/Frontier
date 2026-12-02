@@ -6,6 +6,8 @@
 
 #include <godot_cpp/classes/node.hpp>
 #include <godot_cpp/variant/dictionary.hpp>
+#include <godot_cpp/variant/packed_byte_array.hpp>
+#include <godot_cpp/variant/packed_string_array.hpp>
 
 #include "Simulation.hpp"
 #include "World.hpp"
@@ -32,7 +34,10 @@ namespace frontier::rendering::gui::simulation_controller
         public:
             SimulationController(void);
             void update(void);
-            godot::Dictionary getSnapshot() const;
+
+            godot::Dictionary        getSnapshot(void)     const;
+            godot::PackedByteArray   getTerrainMap(void)   const;
+            godot::PackedStringArray getTerrainNames(void) const;
 
         protected:
             static void _bind_methods(void);

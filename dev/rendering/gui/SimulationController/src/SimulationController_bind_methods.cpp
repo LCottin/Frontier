@@ -13,5 +13,13 @@ namespace frontier::rendering::gui::simulation_controller
         godot::ClassDB::bind_method(
             godot::D_METHOD("getSnapshot"),
             &SimulationController::getSnapshot);
+
+        godot::ClassDB::bind_method(
+            godot::D_METHOD("getTerrainMap"),
+            &SimulationController::getTerrainMap);
+
+        godot::ClassDB::bind_method(
+            godot::D_METHOD("getTerrainNames"),
+            &SimulationController::getTerrainNames);
     }
 }
