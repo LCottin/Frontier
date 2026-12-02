@@ -20,6 +20,20 @@ namespace frontier::rendering::gui::simulation_controller
             godot_snapshot["world_width"]  = static_cast<std::int64_t>(constants::WORLD_WIDTH);
             godot_snapshot["world_height"] = static_cast<std::int64_t>(constants::WORLD_HEIGHT);
 
+            godot::Array godot_terrain;
+            const world::World &simulation_world = _Simulation->getWorld();
+
+            for (std::size_t y = 0; y < simulation_world.getHeight(); ++y)
+            {
+                for (std::size_t x = 0; x < simulation_world.getWidth(); ++x)
+                {
+                    const auto terrain = simulation_world.getCell(x, y).getTerrain();
+                    godot_terrain.push_back(static_cast<std::int64_t>(terrain));
+                }
+            }
+
+            godot_snapshot["terrain"] = godot_terrain;
+
             godot::Array godot_survivors;
 
             for (const survivor::snapshot_t &survivor_snapshot : snapshot.survivors_snapshot)

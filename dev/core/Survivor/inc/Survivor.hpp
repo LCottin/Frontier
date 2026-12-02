@@ -8,12 +8,6 @@
 
 namespace frontier::core::survivor
 {
-    namespace constants
-    {
-        inline constexpr std::uint8_t INITIAL_SATIETY = 100U;
-        inline constexpr std::uint8_t INITIAL_HEALTH  = 100U;
-    }
-
     namespace inventory = frontier::core::inventory;
 
     using survivorID_t = std::uint32_t;
@@ -23,6 +17,13 @@ namespace frontier::core::survivor
         std::uint32_t x;
         std::uint32_t y;
     } position_t;
+
+    namespace constants
+    {
+        inline constexpr std::uint8_t INITIAL_SATIETY  = 100U;
+        inline constexpr std::uint8_t INITIAL_HEALTH   = 100U;
+        inline constexpr position_t   INITIAL_POSITION = {0U, 0U};
+    }
 
     typedef struct
     {
@@ -36,7 +37,9 @@ namespace frontier::core::survivor
     class Survivor
     {
         public:
-            Survivor(const survivorID_t id, const position_t &position = {0, 0})       noexcept;
+            Survivor(
+                const survivorID_t id,
+                const position_t &position = constants::INITIAL_POSITION)              noexcept;
             survivorID_t       getID(void)                                       const noexcept;
             const position_t  &getPosition(void)                                 const noexcept;
             std::uint8_t       getSatiety(void)                                  const noexcept;

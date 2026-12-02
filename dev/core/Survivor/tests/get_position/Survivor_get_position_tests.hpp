@@ -10,6 +10,7 @@
 
 namespace frontier::unit_test::survivor::test_data
 {
+    using frontier::core::survivor::constants::INITIAL_POSITION;
     using frontier::core::survivor::position_t;
 
     namespace world_constants = frontier::core::world::constants;
@@ -58,8 +59,8 @@ namespace frontier::unit_test::survivor::test_data
         SurvivorGetPositionScenario
         {
             .name       = "Default_position",
-            .inputs     = {true, {0, 0}},
-            .expected   = {{0, 0}}
+            .inputs     = {true, INITIAL_POSITION},
+            .expected   = {INITIAL_POSITION}
         },
     };
 }
