@@ -35,15 +35,17 @@ namespace frontier::rendering::gui::simulation_controller
             SimulationController(void);
             void update(void);
 
-            godot::Dictionary        getSnapshot(void)     const;
-            godot::PackedByteArray   getTerrainMap(void)   const;
-            godot::PackedStringArray getTerrainNames(void) const;
+            godot::Dictionary   getSnapshot(void)              const;
+            godot::Dictionary   getWorldConfiguration(void)    const;
 
         protected:
             static void _bind_methods(void);
 
         private:
             std::unique_ptr<simulation::Simulation> _Simulation;
+
+            godot::PackedByteArray   _GetTerrainMap(void)   const;
+            godot::PackedStringArray _GetTerrainNames(void) const;
     };
 }
 

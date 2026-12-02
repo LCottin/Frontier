@@ -5,7 +5,7 @@
 
 namespace frontier::rendering::gui::simulation_controller
 {
-    godot::PackedByteArray SimulationController::getTerrainMap(void) const
+    godot::PackedByteArray SimulationController::_GetTerrainMap(void) const
     {
         godot::PackedByteArray terrain_map;
 

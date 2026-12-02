@@ -15,20 +15,24 @@ const BASE_COLOR             := Color(0.16, 0.20, 0.13)
 
 ## terrain_map:   one terrain id per cell, row by row (index = y * width + x)
 ## terrain_names: terrain name for each id (index = id)
-func build(layout: WorldLayout, terrain_map: PackedByteArray, terrain_names: PackedStringArray) -> void:
+func build(
+	layout: WorldLayout,
+	world_config: Dictionary) -> void:
+
 	_create_base(layout)
 
 	var cells_by_terrain: Array = []
-	for _id in terrain_names.size():
+	for terrain_name: String in world_config["terrain_names"]:
 		cells_by_terrain.append(PackedInt32Array())
 
+	var terrain_map: PackedByteArray = world_config["terrain_map"]
 	for cell_index in terrain_map.size():
 		var terrain_id: int = terrain_map[cell_index]
 		if terrain_id < cells_by_terrain.size():
 			cells_by_terrain[terrain_id].append(cell_index)
 
-	for terrain_id in terrain_names.size():
-		var terrain_name: String = terrain_names[terrain_id]
+	for terrain_id:int in world_config["terrain_names"].size():
+		var terrain_name: String = world_config["terrain_names"][terrain_id]
 		var cells: PackedInt32Array = cells_by_terrain[terrain_id]
 		_create_ground(layout, terrain_name, cells)
 		_create_props(layout, terrain_name, cells)

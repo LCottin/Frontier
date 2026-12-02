@@ -8,7 +8,7 @@ namespace frontier::rendering::gui::simulation_controller
 {
     using namespace frontier::core::terrain;
 
-    godot::PackedStringArray SimulationController::getTerrainNames(void) const
+    godot::PackedStringArray SimulationController::_GetTerrainNames(void) const
     {
         godot::PackedStringArray names;
 

@@ -21,30 +21,30 @@ var tick_label: Label
 
 
 func _ready() -> void:
-	var snapshot: Dictionary = simulation_controller.getSnapshot()
+	var snapshot:     Dictionary = simulation_controller.getSnapshot()
+	var world_config: Dictionary = simulation_controller.getWorldConfiguration()
 	if snapshot.is_empty():
 		_create_ui()
 		info_label.text = "Simulation unavailable (see Godot output)"
 		return
 
-	layout = WorldLayout.new(Vector2(snapshot["world_width"], snapshot["world_height"]))
+	layout = WorldLayout.new(Vector2(world_config["world_width"], world_config["world_height"]))
 
 	add_child(LightingRig.new())
-	_create_terrain()
+	_create_terrain(world_config)
 	_create_camera()
 	_create_ui()
 	_refresh_view()
 
 
-func _create_terrain() -> void:
+func _create_terrain(world_config: Dictionary) -> void:
 	# The terrain does not change: it is read once.
 	var terrain_view := TerrainView.new()
 	terrain_view.name = "Terrain"
 	add_child(terrain_view)
 	terrain_view.build(
 		layout,
-		simulation_controller.getTerrainMap(),
-		simulation_controller.getTerrainNames())
+		world_config)
 
 
 func _create_camera() -> void:

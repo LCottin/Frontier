@@ -14,13 +14,10 @@ namespace frontier::rendering::gui::simulation_controller
 
         if (_Simulation != nullptr)
         {
+            godot::Array godot_survivors;
             const simulation::simulation_snapshot_t snapshot = _Simulation->getSnapshot();
 
-            godot_snapshot["tick"]         = static_cast<std::int64_t>(snapshot.tick);
-            godot_snapshot["world_width"]  = static_cast<std::int64_t>(constants::WORLD_WIDTH);
-            godot_snapshot["world_height"] = static_cast<std::int64_t>(constants::WORLD_HEIGHT);
-
-            godot::Array godot_survivors;
+            godot_snapshot["tick"] = static_cast<std::int64_t>(snapshot.tick);
 
             for (const survivor::snapshot_t &survivor_snapshot : snapshot.survivors_snapshot)
             {

@@ -7,6 +7,7 @@ set(CMP_SRC
     ${CMP_PATH}/src/SimulationController_get_snapshot.cpp
     ${CMP_PATH}/src/SimulationController_get_terrain_map.cpp
     ${CMP_PATH}/src/SimulationController_get_terrain_names.cpp
+    ${CMP_PATH}/src/SimulationController_get_world_configuration.cpp
     ${CMP_PATH}/src/SimulationController_update.cpp
     ${CMP_PATH}/src/SimulationController.cpp
 )
