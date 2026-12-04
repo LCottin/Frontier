@@ -36,6 +36,17 @@ func _ready() -> void:
 	_create_ui()
 	_refresh_view()
 
+func _process(delta: float) -> void:
+	if Input.is_action_pressed("move_down"):
+		simulation_controller.moveSurvivorDown()
+	if Input.is_action_pressed("move_up"):
+		simulation_controller.moveSurvivorUp()
+	if Input.is_action_pressed("move_left"):
+		simulation_controller.moveSurvivorLeft()
+	if Input.is_action_pressed("move_right"):
+		simulation_controller.moveSurvivorRight()
+	_refresh_view()
+
 
 func _create_terrain(world_config: Dictionary) -> void:
 	# The terrain does not change: it is read once.

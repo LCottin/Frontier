@@ -8,6 +8,10 @@ set(CMP_SRC
     ${CMP_PATH}/src/SimulationController_get_terrain_map.cpp
     ${CMP_PATH}/src/SimulationController_get_terrain_names.cpp
     ${CMP_PATH}/src/SimulationController_get_world_configuration.cpp
+    ${CMP_PATH}/src/SimulationController_move_survivor_down.cpp
+    ${CMP_PATH}/src/SimulationController_move_survivor_left.cpp
+    ${CMP_PATH}/src/SimulationController_move_survivor_right.cpp
+    ${CMP_PATH}/src/SimulationController_move_survivor_up.cpp
     ${CMP_PATH}/src/SimulationController_update.cpp
     ${CMP_PATH}/src/SimulationController.cpp
 )

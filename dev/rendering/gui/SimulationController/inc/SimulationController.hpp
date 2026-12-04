@@ -38,6 +38,11 @@ namespace frontier::rendering::gui::simulation_controller
             godot::Dictionary   getSnapshot(void)              const;
             godot::Dictionary   getWorldConfiguration(void)    const;
 
+            void moveSurvivorDown(void)     const noexcept;
+            void moveSurvivorUp(void)       const noexcept;
+            void moveSurvivorLeft(void)     const noexcept;
+            void moveSurvivorRight(void)    const noexcept;
+
         protected:
             static void _bind_methods(void);
 
