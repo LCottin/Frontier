@@ -12,6 +12,7 @@ const WorldLayout       := preload("res://scripts/rendering/WorldLayout.gd")
 const TerrainView       := preload("res://scripts/rendering/TerrainView.gd")
 const SurvivorView      := preload("res://scripts/rendering/SurvivorView.gd")
 const LightingRig       := preload("res://scripts/rendering/LightingRig.gd")
+const SurvivorPanel     := preload("res://scripts/rendering/SurvivorPanel.gd")
 const SelectionManager  := preload("res://scripts/interaction/SelectionManager.gd")
 const SurvivorPicker    := preload("res://scripts/interaction/SurvivorPicker.gd")
 
@@ -21,15 +22,16 @@ const SurvivorPicker    := preload("res://scripts/interaction/SurvivorPicker.gd"
 var layout:            WorldLayout
 var survivor_picker:   SurvivorPicker
 var selection_manager: SelectionManager
+var survivor_panel:    SurvivorPanel
 var survivor_views:    Dictionary = {}
 var info_label:        Label
 var tick_label:        Label
 var latest_snapshot:   Dictionary
 
 func _ready() -> void:
-	var snapshot:     Dictionary = simulation_controller.getSnapshot()
+	update_snapshot()
 	var world_config: Dictionary = simulation_controller.getWorldConfiguration()
-	if snapshot.is_empty():
+	if latest_snapshot.is_empty():
 		_create_ui()
 		info_label.text = "Simulation unavailable (see Godot output)"
 		return
@@ -92,6 +94,10 @@ func _create_ui() -> void:
 	panel.custom_minimum_size = Vector2(310, 150)
 	layer.add_child(panel)
 
+	survivor_panel = SurvivorPanel.new()
+	survivor_panel.set_selection(selection_manager)
+	layer.add_child(survivor_panel)
+
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 8)
 	panel.add_child(column)
@@ -114,6 +120,8 @@ func _create_ui() -> void:
 	advance_button.pressed.connect(_on_advance_pressed)
 	column.add_child(advance_button)
 
+func update_snapshot() -> void:
+	latest_snapshot = simulation_controller.getSnapshot()
 
 func _on_advance_pressed() -> void:
 	simulation_controller.update()
@@ -121,25 +129,18 @@ func _on_advance_pressed() -> void:
 
 
 func _refresh_view() -> void:
-	var snapshot: Dictionary   = simulation_controller.getSnapshot()
-	latest_snapshot            = snapshot
-	tick_label.text            = "FRONTIER  ·  DAY %d" % int(snapshot["tick"])
+	update_snapshot()
+	survivor_panel.refresh(latest_snapshot["survivors"])
+	tick_label.text = "FRONTIER  ·  DAY %d" % int(latest_snapshot["tick"])
 
 	var lines := PackedStringArray()
 	lines.append("SETTLERS")
 	lines.append("")
 
 	var alive_ids: Dictionary = {}
-	for survivor: Dictionary in snapshot["survivors"]:
+	for survivor: Dictionary in latest_snapshot["survivors"]:
 		var survivor_id: int = survivor["id"]
 		var cell: Vector2    = survivor["position"]
-		lines.append("Settler %d    Health %d    Food %d    Position (%d, %d)" % [
-			survivor_id,
-			survivor["health"],
-			survivor["satiety"],
-			int(cell.x),
-			int(cell.y)
-		])
 		alive_ids[survivor_id] = true
 		_update_survivor_visual(survivor_id, cell)
 
