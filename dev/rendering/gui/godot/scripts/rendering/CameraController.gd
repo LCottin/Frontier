@@ -1,6 +1,6 @@
 extends Camera3D
 
-const TILT_DEG := 90.0                    # 90 = straight down. North is always up on screen.
+const TILT_DEG := 60.0                    # 90 = straight down. North is always up on screen.
 
 @export var zoom_min_cells   := 8.0       # most zoomed in: cells visible from top to bottom
 @export var follow_cells     := 16.0      # zoom used when following a target

@@ -14,6 +14,7 @@ const SurvivorView      := preload("res://scripts/rendering/SurvivorView.gd")
 const LightingRig       := preload("res://scripts/rendering/LightingRig.gd")
 const SurvivorPanel     := preload("res://scripts/rendering/SurvivorPanel.gd")
 const CameraController  := preload("res://scripts/rendering/CameraController.gd")
+const SurvivorList      := preload("res://scripts/rendering/SurvivorList.gd")
 
 const SelectionManager  := preload("res://scripts/interaction/SelectionManager.gd")
 const SurvivorPicker    := preload("res://scripts/interaction/SurvivorPicker.gd")
@@ -24,6 +25,7 @@ var layout:            WorldLayout
 var survivor_picker:   SurvivorPicker
 var selection_manager: SelectionManager
 var survivor_panel:    SurvivorPanel
+var survivor_list:     SurvivorList
 var survivor_views:    Dictionary = {}
 var info_label:        Label
 var tick_label:        Label
@@ -119,6 +121,10 @@ func _create_ui() -> void:
 	info_label.add_theme_font_size_override("font_size", 14)
 	column.add_child(info_label)
 
+	survivor_list = SurvivorList.new()
+	survivor_list.survivor_chosen.connect(selection_manager.select)
+	column.add_child(survivor_list)
+
 	var advance_button := Button.new()
 	advance_button.text = "Advance one day"
 	advance_button.pressed.connect(_on_advance_pressed)
@@ -137,6 +143,7 @@ func _on_advance_pressed() -> void:
 func _refresh_view() -> void:
 	update_snapshot()
 	survivor_panel.refresh(latest_snapshot["survivors"])
+	survivor_list.refresh(latest_snapshot["survivors"], selection_manager.selected_id)
 	tick_label.text = "FRONTIER  ·  DAY %d" % int(latest_snapshot["tick"])
 
 	var lines := PackedStringArray()
