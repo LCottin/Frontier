@@ -1,24 +1,30 @@
 extends Node3D
 ## Glue between the simulation and the views. Contains no visual details:
-##   WorldLayout   cell <-> scene units
-##   TerrainTheme  what each terrain looks like (data)
-##   TerrainView   ground and props
-##   SurvivorView  one survivor
-##   LightingRig   sky and sun
+##   WorldLayout      cell <-> scene units
+##   TerrainTheme     what each terrain looks like (data)
+##   TerrainView      ground and props
+##   SurvivorView     one survivor
+##   LightingRig      sky and sun
+##   SelectionManager which survivor is selected
+##   SurvivorPicker   which survivor is under the mouse
 
-const WorldLayout  := preload("res://scripts/rendering/WorldLayout.gd")
-const TerrainView  := preload("res://scripts/rendering/TerrainView.gd")
-const SurvivorView := preload("res://scripts/rendering/SurvivorView.gd")
-const LightingRig  := preload("res://scripts/rendering/LightingRig.gd")
+const WorldLayout       := preload("res://scripts/rendering/WorldLayout.gd")
+const TerrainView       := preload("res://scripts/rendering/TerrainView.gd")
+const SurvivorView      := preload("res://scripts/rendering/SurvivorView.gd")
+const LightingRig       := preload("res://scripts/rendering/LightingRig.gd")
+const SelectionManager  := preload("res://scripts/interaction/SelectionManager.gd")
+const SurvivorPicker    := preload("res://scripts/interaction/SurvivorPicker.gd")
 
 @onready var simulation_controller = $SimulationController
 @onready var camera: Camera3D      = $Camera3D
 
-var layout: WorldLayout
-var survivor_views: Dictionary = {}   # survivor id -> SurvivorView
-var info_label: Label
-var tick_label: Label
-
+var layout:            WorldLayout
+var survivor_picker:   SurvivorPicker
+var selection_manager: SelectionManager
+var survivor_views:    Dictionary = {}
+var info_label:        Label
+var tick_label:        Label
+var latest_snapshot:   Dictionary
 
 func _ready() -> void:
 	var snapshot:     Dictionary = simulation_controller.getSnapshot()
@@ -28,13 +34,25 @@ func _ready() -> void:
 		info_label.text = "Simulation unavailable (see Godot output)"
 		return
 
-	layout = WorldLayout.new(Vector2(world_config["world_width"], world_config["world_height"]))
+	layout            = WorldLayout.new(Vector2(world_config["world_width"], world_config["world_height"]))
+	survivor_picker   = SurvivorPicker.new()
+	selection_manager = SelectionManager.new()
 
 	add_child(LightingRig.new())
 	_create_terrain(world_config)
 	_create_camera()
 	_create_ui()
 	_refresh_view()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		var id := survivor_picker.pick(camera, layout,  event.position, latest_snapshot["survivors"])
+		if id == SelectionManager.NO_SELECTION:
+			selection_manager.clear()
+		else:
+			selection_manager.select(id)
+
 
 func _process(delta: float) -> void:
 	if Input.is_action_pressed("move_down"):
@@ -104,6 +122,7 @@ func _on_advance_pressed() -> void:
 
 func _refresh_view() -> void:
 	var snapshot: Dictionary   = simulation_controller.getSnapshot()
+	latest_snapshot            = snapshot
 	tick_label.text            = "FRONTIER  ·  DAY %d" % int(snapshot["tick"])
 
 	var lines := PackedStringArray()
