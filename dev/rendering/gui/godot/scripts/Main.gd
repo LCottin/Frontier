@@ -18,6 +18,7 @@ const SurvivorList      := preload("res://scripts/rendering/SurvivorList.gd")
 
 const SelectionManager  := preload("res://scripts/interaction/SelectionManager.gd")
 const SurvivorPicker    := preload("res://scripts/interaction/SurvivorPicker.gd")
+const MovementInput     := preload("res://scripts/interaction/MovementInput.gd")
 
 @onready var simulation_controller = $SimulationController
 
@@ -31,6 +32,7 @@ var info_label:        Label
 var tick_label:        Label
 var latest_snapshot:   Dictionary
 var camera:            CameraController
+var movement_input:    MovementInput
 
 func _ready() -> void:
 	update_snapshot()
@@ -47,6 +49,7 @@ func _ready() -> void:
 	survivor_picker   = SurvivorPicker.new()
 	selection_manager = SelectionManager.new()
 	camera            = CameraController.new()
+	movement_input    = MovementInput.new(simulation_controller, selection_manager)
 
 	add_child(camera)
 	camera.configure(layout.get_world_rect(), layout.cell_size)
@@ -70,14 +73,7 @@ func _on_selection_changed(survivor_id: int) -> void:
 
 
 func _process(delta: float) -> void:
-	if Input.is_action_pressed("move_down"):
-		simulation_controller.moveSurvivorDown()
-	if Input.is_action_pressed("move_up"):
-		simulation_controller.moveSurvivorUp()
-	if Input.is_action_pressed("move_left"):
-		simulation_controller.moveSurvivorLeft()
-	if Input.is_action_pressed("move_right"):
-		simulation_controller.moveSurvivorRight()
+	movement_input.process(delta)
 	_refresh_view()
 
 

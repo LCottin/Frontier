@@ -16,7 +16,7 @@ namespace frontier::rendering::gui::simulation_controller
                             constants::WORLD_WIDTH,
                             constants::WORLD_HEIGHT,
                             constants::WORLD_SEED,
-                            constants::SURVIVOR_NB);
+                            2);
         }
         catch (const std::exception &error)
         {

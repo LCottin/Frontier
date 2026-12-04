@@ -19,19 +19,19 @@ namespace frontier::rendering::gui::simulation_controller
             &SimulationController::getWorldConfiguration);
 
         godot::ClassDB::bind_method(
-            godot::D_METHOD("moveSurvivorDown"),
+            godot::D_METHOD("moveSurvivorDown", "survivor_id"),
             &SimulationController::moveSurvivorDown);
 
         godot::ClassDB::bind_method(
-            godot::D_METHOD("moveSurvivorUp"),
+            godot::D_METHOD("moveSurvivorUp", "survivor_id"),
             &SimulationController::moveSurvivorUp);
 
         godot::ClassDB::bind_method(
-            godot::D_METHOD("moveSurvivorLeft"),
+            godot::D_METHOD("moveSurvivorLeft", "survivor_id"),
             &SimulationController::moveSurvivorLeft);
 
         godot::ClassDB::bind_method(
-            godot::D_METHOD("moveSurvivorRight"),
+            godot::D_METHOD("moveSurvivorRight", "survivor_id"),
             &SimulationController::moveSurvivorRight);
     }
 }

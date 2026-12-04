@@ -11,7 +11,13 @@ const HEIGHT_IN_CELLS  := 1.25
 const GROUND_OFFSET    := 0.015   # in cells, keeps the shadow above the ground quads
 const SHADOW_COLOR     := Color(0.035, 0.045, 0.025, 0.32)
 
+## Glide speed in cells per second. Keep it a bit above 1 / STEP_INTERVAL
+## so the visual never lags behind the core.
+@export var speed_cells_per_second := 10.0
+
 var _layout: WorldLayout
+var _goal:   Vector3
+var _placed := false
 
 
 func setup(layout: WorldLayout, survivor_id: int) -> void:
@@ -21,9 +27,17 @@ func setup(layout: WorldLayout, survivor_id: int) -> void:
 	_create_sprite()
 
 
-## Moves the survivor to the centre of `cell` (simulation coordinates).
+## Called with the cell the simulation reports. First call snaps, next ones glide.
 func show_at(cell: Vector2) -> void:
-	position = _layout.cell_position(cell, GROUND_OFFSET)
+	_goal = _layout.cell_position(cell, GROUND_OFFSET)
+	if not _placed:
+		position = _goal
+		_placed  = true
+
+
+func _process(delta: float) -> void:
+	if _placed:
+		position = position.move_toward(_goal, speed_cells_per_second * _layout.cell_size * delta)
 
 
 # Soft contact shadow: keeps the character visually attached to the ground.

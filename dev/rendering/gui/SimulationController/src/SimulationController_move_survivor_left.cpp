@@ -4,11 +4,11 @@ namespace frontier::rendering::gui::simulation_controller
 {
     using Direction = frontier::core::movement_system::Direction;
 
-    void SimulationController::moveSurvivorLeft(void) const noexcept
+    void SimulationController::moveSurvivorLeft(const survivor::survivorID_t survivor_id) const noexcept
     {
         if (_Simulation != nullptr)
         {
-            _Simulation->tryMoveSurvivor(0, Direction::WEST);
+            _Simulation->tryMoveSurvivor(survivor_id, Direction::WEST);
         }
     }
 }
