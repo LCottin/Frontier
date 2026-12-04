@@ -68,10 +68,10 @@ func _unhandled_input(e: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-func _on_selection_changed(id: int) -> void:
-	visible = id >= 0
+func _on_selection_changed(survivor_id: int) -> void:
+	visible = survivor_id >= 0
 	if visible:
-		_title.text = "Survivor #%d" % id
+		_title.text = "Survivor #%d" % survivor_id
 
 
 # Called by Main every frame

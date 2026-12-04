@@ -13,11 +13,12 @@ const TerrainView       := preload("res://scripts/rendering/TerrainView.gd")
 const SurvivorView      := preload("res://scripts/rendering/SurvivorView.gd")
 const LightingRig       := preload("res://scripts/rendering/LightingRig.gd")
 const SurvivorPanel     := preload("res://scripts/rendering/SurvivorPanel.gd")
+const CameraController  := preload("res://scripts/rendering/CameraController.gd")
+
 const SelectionManager  := preload("res://scripts/interaction/SelectionManager.gd")
 const SurvivorPicker    := preload("res://scripts/interaction/SurvivorPicker.gd")
 
 @onready var simulation_controller = $SimulationController
-@onready var camera: Camera3D      = $Camera3D
 
 var layout:            WorldLayout
 var survivor_picker:   SurvivorPicker
@@ -27,33 +28,43 @@ var survivor_views:    Dictionary = {}
 var info_label:        Label
 var tick_label:        Label
 var latest_snapshot:   Dictionary
+var camera:            CameraController
 
 func _ready() -> void:
 	update_snapshot()
 	var world_config: Dictionary = simulation_controller.getWorldConfiguration()
 	if latest_snapshot.is_empty():
+		selection_manager = SelectionManager.new()
 		_create_ui()
 		info_label.text = "Simulation unavailable (see Godot output)"
+		set_process(false)
+		set_process_unhandled_input(false)
 		return
 
 	layout            = WorldLayout.new(Vector2(world_config["world_width"], world_config["world_height"]))
 	survivor_picker   = SurvivorPicker.new()
 	selection_manager = SelectionManager.new()
+	camera            = CameraController.new()
+
+	add_child(camera)
+	camera.configure(layout.get_world_rect(), layout.cell_size)
+	selection_manager.selection_changed.connect(_on_selection_changed)
 
 	add_child(LightingRig.new())
 	_create_terrain(world_config)
-	_create_camera()
 	_create_ui()
 	_refresh_view()
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		var id := survivor_picker.pick(camera, layout,  event.position, latest_snapshot["survivors"])
-		if id == SelectionManager.NO_SELECTION:
-			selection_manager.clear()
-		else:
-			selection_manager.select(id)
+		var id := survivor_picker.pick(camera, layout, event.position, latest_snapshot["survivors"])
+		selection_manager.select(id)
+
+
+## The one place where selection and camera meet.
+func _on_selection_changed(survivor_id: int) -> void:
+	camera.follow(survivor_views.get(survivor_id))
 
 
 func _process(delta: float) -> void:
@@ -76,13 +87,6 @@ func _create_terrain(world_config: Dictionary) -> void:
 	terrain_view.build(
 		layout,
 		world_config)
-
-
-func _create_camera() -> void:
-	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
-	camera.size       = WorldLayout.PLATFORM_SIZE + 1.0
-	camera.position   = Vector3(8.5, 10.5, 12.0)
-	camera.look_at(Vector3.ZERO, Vector3.UP)
 
 
 func _create_ui() -> void:
@@ -120,8 +124,10 @@ func _create_ui() -> void:
 	advance_button.pressed.connect(_on_advance_pressed)
 	column.add_child(advance_button)
 
+
 func update_snapshot() -> void:
 	latest_snapshot = simulation_controller.getSnapshot()
+
 
 func _on_advance_pressed() -> void:
 	simulation_controller.update()
