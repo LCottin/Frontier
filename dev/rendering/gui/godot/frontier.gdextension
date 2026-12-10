@@ -1,10 +1,10 @@
 [configuration]
-entry_symbol = "frontier_gui_entry"
+entry_symbol = "Binding_entry"
 compatibility_minimum = "4.5"
 reloadable = true
 
 [libraries]
-windows.debug.x86_64   = "res://bin/debug/libentry_windows.dll"
-windows.release.x86_64 = "res://bin/release/libentry_windows.dll"
-linux.debug.x86_64     = "res://bin/debug/libentry_linux.so"
-linux.release.x86_64   = "res://bin/release/libentry_linux.so"
+windows.debug.x86_64   = "res://bin/debug/libBinding_windows.dll"
+windows.release.x86_64 = "res://bin/release/libBinding_windows.dll"
+linux.debug.x86_64     = "res://bin/debug/libBinding_linux.so"
+linux.release.x86_64   = "res://bin/release/libBinding_linux.so"

@@ -5,7 +5,7 @@
 
 using namespace godot;
 
-static void initialize_frontier_module(ModuleInitializationLevel level)
+static void Binding_initializeFrontierModule(ModuleInitializationLevel level)
 {
     if (level != MODULE_INITIALIZATION_LEVEL_SCENE)
         return;
@@ -13,7 +13,7 @@ static void initialize_frontier_module(ModuleInitializationLevel level)
     GDREGISTER_RUNTIME_CLASS(frontier::rendering::gui::simulation_controller::SimulationController)
 }
 
-static void uninitialize_frontier_module(ModuleInitializationLevel level)
+static void Binding_uninitializeFrontierModule(ModuleInitializationLevel level)
 {
     if (level != MODULE_INITIALIZATION_LEVEL_SCENE)
         return;
@@ -21,7 +21,7 @@ static void uninitialize_frontier_module(ModuleInitializationLevel level)
 
 extern "C"
 {
-    GDExtensionBool GDE_EXPORT frontier_gui_entry(
+    GDExtensionBool GDE_EXPORT Binding_entry(
         GDExtensionInterfaceGetProcAddress   get_proc_address,
         const GDExtensionClassLibraryPtr     library,
         GDExtensionInitialization           *initialization)
@@ -31,8 +31,8 @@ extern "C"
             library,
             initialization);
 
-        init_object.register_initializer(initialize_frontier_module);
-        init_object.register_terminator(uninitialize_frontier_module);
+        init_object.register_initializer(Binding_initializeFrontierModule);
+        init_object.register_terminator(Binding_uninitializeFrontierModule);
         init_object.set_minimum_library_initialization_level(
             MODULE_INITIALIZATION_LEVEL_SCENE);
 
