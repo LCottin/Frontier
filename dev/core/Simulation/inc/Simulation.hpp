@@ -53,6 +53,9 @@ namespace frontier::core::simulation
 
             simulation_snapshot_t getSnapshot(void) const noexcept;
 
+            survivor::Survivor *findSurvivorById(const survivor::survivorID_t id)             noexcept;
+            const survivor::Survivor *findSurvivorById(const survivor::survivorID_t id) const noexcept;
+
             resource::quantity_t tryGatherResource(
                     survivor::survivorID_t id,
                     resource::Resource     resource,
@@ -71,8 +74,7 @@ namespace frontier::core::simulation
             movement_system::MovementSystem _MovementSystem;
             resource_system::ResourceSystem _ResourceSystem;
 
-            void                _RemoveDeadSurvivors(void)               noexcept;
-            survivor::Survivor *_FindSurvivor(survivor::survivorID_t id) noexcept;
+            void _RemoveDeadSurvivors(void) noexcept;
     };
 }
 

@@ -11,7 +11,7 @@ namespace frontier::core::simulation
         Direction    direction) noexcept
     {
         bool      canMove  = false;
-        Survivor *survivor = _FindSurvivor(id);
+        Survivor *survivor = findSurvivorById(id);
 
         if (survivor != nullptr)
         {
