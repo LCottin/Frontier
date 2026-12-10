@@ -5,6 +5,8 @@ set(CMP_PATH ${CMAKE_CURRENT_SOURCE_DIR})
 set(CMP_SRC
     ${CMP_PATH}/src/Simulation_find_survivor_by_id.cpp
     ${CMP_PATH}/src/Simulation_get_snapshot.cpp
+    ${CMP_PATH}/src/Simulation_get_survivor_inventory.cpp
+    ${CMP_PATH}/src/Simulation_get_survivor_tile_resources.cpp
     ${CMP_PATH}/src/Simulation_get_survivors.cpp
     ${CMP_PATH}/src/Simulation_get_world.cpp
     ${CMP_PATH}/src/Simulation_remove_dead_survivors.cpp

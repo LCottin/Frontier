@@ -53,6 +53,9 @@ namespace frontier::core::simulation
 
             simulation_snapshot_t getSnapshot(void) const noexcept;
 
+            const resource::ResourceStacks  getSurvivorTileResources(const survivor::survivorID_t id) const;
+            const inventory::Inventory     &getSurvivorInventory(const survivor::survivorID_t id)     const;
+
             survivor::Survivor *findSurvivorById(const survivor::survivorID_t id)             noexcept;
             const survivor::Survivor *findSurvivorById(const survivor::survivorID_t id) const noexcept;
 
