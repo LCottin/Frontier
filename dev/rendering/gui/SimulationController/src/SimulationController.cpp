@@ -17,6 +17,8 @@ namespace frontier::rendering::gui::simulation_controller
                             constants::WORLD_HEIGHT,
                             constants::WORLD_SEED,
                             2);
+
+            _CommandSystem = std::make_unique<command_system::CommandSystem>(*_Simulation);
         }
         catch (const std::exception &error)
         {

@@ -4,7 +4,12 @@ set(CMP_PATH ${CMAKE_CURRENT_SOURCE_DIR})
 # Source files of the library
 set(CMP_SRC
     ${CMP_PATH}/src/SimulationController_bind_methods.cpp
+    ${CMP_PATH}/src/SimulationController_drop_resource.cpp
+    ${CMP_PATH}/src/SimulationController_execute_transfer.cpp
+    ${CMP_PATH}/src/SimulationController_gather_resource.cpp
     ${CMP_PATH}/src/SimulationController_get_snapshot.cpp
+    ${CMP_PATH}/src/SimulationController_get_survivor_inventory.cpp
+    ${CMP_PATH}/src/SimulationController_get_survivor_tile_resources.cpp
     ${CMP_PATH}/src/SimulationController_get_terrain_map.cpp
     ${CMP_PATH}/src/SimulationController_get_terrain_names.cpp
     ${CMP_PATH}/src/SimulationController_get_world_configuration.cpp
@@ -39,5 +44,8 @@ target_link_libraries(${CMP_NAME}
         Simulation
         World
         Survivor
+        CommandSystem
+        Resource
+        Binding
         godot::cpp
 )

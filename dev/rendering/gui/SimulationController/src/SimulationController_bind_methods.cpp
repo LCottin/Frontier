@@ -33,5 +33,21 @@ namespace frontier::rendering::gui::simulation_controller
         godot::ClassDB::bind_method(
             godot::D_METHOD("moveSurvivorRight", "survivor_id"),
             &SimulationController::moveSurvivorRight);
+
+        godot::ClassDB::bind_method(
+            godot::D_METHOD("getSurvivorInventory", "survivor_id"),
+            &SimulationController::getSurvivorInventory);
+
+        godot::ClassDB::bind_method(
+            godot::D_METHOD("getSurvivorTileResources", "survivor_id"),
+            &SimulationController::getSurvivorTileResources);
+
+        godot::ClassDB::bind_method(
+            godot::D_METHOD("gatherResource", "survivor_id", "resource_id", "quantity"),
+            &SimulationController::gatherResource);
+
+        godot::ClassDB::bind_method(
+            godot::D_METHOD("dropResource", "survivor_id", "resource_id", "quantity"),
+            &SimulationController::dropResource);
     }
 }
