@@ -58,6 +58,7 @@ compile_commands.json
 *.continue
 *.vscode
 *.patch
+*.DS_store
 
 # vcpkg
 vcpkg_installed/
