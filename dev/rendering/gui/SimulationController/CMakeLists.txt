@@ -46,6 +46,6 @@ target_link_libraries(${CMP_NAME}
         Survivor
         CommandSystem
         Resource
-        Binding
+        BindingHeaders
         godot::cpp
 )
