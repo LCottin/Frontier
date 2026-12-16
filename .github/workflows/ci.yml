@@ -2,13 +2,9 @@ name: FRONTIER CI
 
 on:
   push:
-    branches:
-      - main
-
+    branches: [main]
   pull_request:
-    branches:
-      - main
-
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -18,17 +14,22 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
-jobs:
-  build_and_test:
-    name: Build, test and coverage
-    runs-on: ubuntu-24.04
+env:
+  CCACHE_MAXSIZE: 750M
+  CMAKE_C_COMPILER_LAUNCHER: ccache
+  CMAKE_CXX_COMPILER_LAUNCHER: ccache
 
+jobs:
+  # ---------------------------------------------------------------
+  # Headless build + unit/integration tests + coverage
+  # ---------------------------------------------------------------
+  tests:
+    name: Tests and coverage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
     env:
-      # godot-cpp is ~1000 files to compile: cache it (and everything else)
       CCACHE_DIR: ${{ github.workspace }}/.ccache
-      CCACHE_MAXSIZE: 750M
-      CMAKE_C_COMPILER_LAUNCHER: ccache
-      CMAKE_CXX_COMPILER_LAUNCHER: ccache
+      CACHE_PREFIX: ccache-tests
 
     steps:
       - name: Checkout repository
@@ -41,53 +42,51 @@ jobs:
           sudo apt-get update
           sudo make install_dependencies
 
+      # A miss is fine: everything is simply rebuilt from scratch.
       - name: Restore ccache
-        uses: actions/cache@v6
+        id: ccache-restore
+        uses: actions/cache/restore@v6
         with:
           path: .ccache
-          key: ccache-${{ runner.os }}-${{ github.sha }}
+          key: ${{ env.CACHE_PREFIX }}-${{ hashFiles('**/CMakeLists.txt', 'CMakePresets.json', '.gitmodules') }}-${{ github.sha }}
           restore-keys: |
-            ccache-${{ runner.os }}-
+            ${{ env.CACHE_PREFIX }}-${{ hashFiles('**/CMakeLists.txt', 'CMakePresets.json', '.gitmodules') }}-
+            ${{ env.CACHE_PREFIX }}-
+
+      - name: Reset ccache statistics
+        run: ccache -z
 
       - name: Configure project
-        run: |
-          make clean
-          make prepare
+        run: make prepare
 
       - name: Compile Frontier headless
         run: make build_headless
-
-      - name: Compile Frontier gui (windows)
-        run: make build_gui
-
-      - name: Upload Frontier gui library (windows)
-        uses: actions/upload-artifact@v6
-        with:
-          name: frontier-gui-windows-${{ github.sha }}
-          path: build/gui/bin/
-          if-no-files-found: error
-          retention-days: 30
-
-      - name: Compile Frontier gui (linux)
-        run: make build_gui_linux
-
-      - name: Upload Frontier gui library (linux)
-        uses: actions/upload-artifact@v6
-        with:
-          name: frontier-gui-linux-${{ github.sha }}
-          path: build/gui_linux/bin/
-          if-no-files-found: error
-          retention-days: 30
-
-      - name: ccache statistics
-        if: always()
-        run: ccache -s
 
       - name: Compile unit tests
         run: make build_unit_tests
 
       - name: Compile integration tests
         run: make build_integration_tests
+
+      - name: ccache statistics
+        if: always()
+        run: |
+          ccache -s
+          {
+            echo "### ccache (tests)"
+            echo '```'
+            ccache -s
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # Save right after compilation so a failing test never loses the cache.
+      - name: Save ccache
+        if: always() && github.ref == 'refs/heads/main' && steps.ccache-restore.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: .ccache
+          key: ${{ env.CACHE_PREFIX }}-${{ hashFiles('**/CMakeLists.txt', 'CMakePresets.json', '.gitmodules') }}-${{ github.sha }}
 
       - name: Run unit tests
         run: make run_unit_tests
@@ -101,9 +100,95 @@ jobs:
 
       - name: Upload coverage reports
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v6
         with:
           name: frontier-coverage-${{ github.sha }}
           path: build/coverage/coverage-report/
           if-no-files-found: warn
-          retention-days: 30
+          retention-days: 7
+          compression-level: 9
+
+  # ---------------------------------------------------------------
+  # Godot GUI library, one job per target platform
+  # ---------------------------------------------------------------
+  gui:
+    name: GUI (${{ matrix.target }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: windows
+            make_target: build_gui
+            output_dir: build/gui/bin/
+          - target: linux
+            make_target: build_gui_linux
+            output_dir: build/gui_linux/bin/
+    env:
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CACHE_PREFIX: ccache-gui-${{ matrix.target }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          submodules: recursive
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo make install_dependencies
+
+      # godot-cpp is ~1000 files: this cache is the one that matters most.
+      - name: Restore ccache
+        id: ccache-restore
+        uses: actions/cache/restore@v6
+        with:
+          path: .ccache
+          key: ${{ env.CACHE_PREFIX }}-${{ hashFiles('**/CMakeLists.txt', 'CMakePresets.json', '.gitmodules') }}-${{ github.sha }}
+          restore-keys: |
+            ${{ env.CACHE_PREFIX }}-${{ hashFiles('**/CMakeLists.txt', 'CMakePresets.json', '.gitmodules') }}-
+            ${{ env.CACHE_PREFIX }}-
+
+      - name: Reset ccache statistics
+        run: ccache -z
+
+      - name: Configure project
+        run: make prepare
+
+      - name: Compile Frontier gui (${{ matrix.target }})
+        run: make ${{ matrix.make_target }}
+
+      - name: ccache statistics
+        if: always()
+        run: |
+          ccache -s
+          {
+            echo "### ccache (gui ${{ matrix.target }})"
+            echo '```'
+            ccache -s
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save ccache
+        if: always() && github.ref == 'refs/heads/main' && steps.ccache-restore.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: .ccache
+          key: ${{ env.CACHE_PREFIX }}-${{ hashFiles('**/CMakeLists.txt', 'CMakePresets.json', '.gitmodules') }}-${{ github.sha }}
+
+      # Binaries are only uploaded on main (and manual runs), never on PRs.
+      # Quota problems never fail the job.
+      - name: Upload Frontier gui library (${{ matrix.target }})
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        uses: actions/upload-artifact@v6
+        with:
+          name: frontier-gui-${{ matrix.target }}-${{ github.sha }}
+          path: ${{ matrix.output_dir }}
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 9
