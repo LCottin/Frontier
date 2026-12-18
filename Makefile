@@ -101,6 +101,14 @@ check_coverage:
 	@ctest --preset coverage
 	@$(SCRIPTS_DIR)/generate_coverage.bash $(ROOT_DIR) $(BUILD_DIR)/coverage
 
+# Run lint analysis
+.PHONY: lint
+lint:
+	@echo "Running lint analysis..."
+	@cmake --preset lint
+	@python3 $(SCRIPTS_DIR)/generate_clang_tidy_config.py
+	@$(SCRIPTS_DIR)/lint.bash
+
 # Show available build targets
 .PHONY: help
 help:
@@ -124,4 +132,5 @@ help:
 	@echo "  run_all_tests           Run all tests"
 	@echo "  run_failed_tests        Rerun failed tests"
 	@echo "  check_coverage          Run coverage analysis"
+	@echo "  lint                    Run lint analysis"
 	@echo "  help                    Show this help message"

@@ -1,0 +1,45 @@
+# Check list generated from scripts/clang-tidy-checks.json.
+Checks: >
+  -*,
+  clang-analyzer-core.*,
+  clang-analyzer-cplusplus.*,
+  clang-analyzer-unix.*,
+  bugprone-assignment-in-if-condition,
+  bugprone-easily-swappable-parameters,
+  bugprone-inaccurate-erase,
+  bugprone-macro-parentheses,
+  bugprone-macro-repeated-side-effects,
+  bugprone-narrowing-conversions,
+  bugprone-suspicious-memset-usage,
+  bugprone-suspicious-string-compare,
+  bugprone-use-after-move,
+  bugprone-virtual-near-miss,
+  performance-for-range-copy,
+  performance-inefficient-algorithm,
+  performance-inefficient-string-concatenation,
+  performance-move-const-arg,
+  performance-unnecessary-copy-initialization,
+  performance-unnecessary-value-param,
+  modernize-make-unique,
+  modernize-use-emplace,
+  modernize-use-equals-default,
+  modernize-use-equals-delete,
+  modernize-use-nullptr,
+  modernize-use-override,
+  readability-container-size-empty,
+  readability-inconsistent-declaration-parameter-name,
+  readability-redundant-control-flow,
+  readability-uniqueptr-delete-release,
+  misc-redundant-expression,
+  misc-throw-by-value-catch-by-reference,
+  misc-uniqueptr-reset-release,
+  misc-unused-using-decls,
+  cppcoreguidelines-pro-type-member-init,
+  cppcoreguidelines-slicing,
+  cppcoreguidelines-virtual-class-destructor
+
+WarningsAsErrors: '*'
+
+# Report project source, test, and integration headers, but not third-party headers.
+HeaderFilterRegex: '.*/(dev|integration)/.*'
+FormatStyle: file
