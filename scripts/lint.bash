@@ -23,4 +23,33 @@ TIDY_ARGS=(-p "$BUILD_DIR" -quiet
 [[ $FIX -eq 1 ]] && TIDY_ARGS+=(-fix)
 
 # The regex only matches project files present in compile_commands.json.
-run-clang-tidy-18 "${TIDY_ARGS[@]}" '(dev|integration)/.*\.cpp$'
+OUTPUT_FILE="$(mktemp)"
+trap 'rm -f "$OUTPUT_FILE"' EXIT
+
+if run-clang-tidy-18 "${TIDY_ARGS[@]}" '(dev|integration)/.*\.cpp$' >"$OUTPUT_FILE" 2>&1; then
+  exit 0
+fi
+
+if ! awk '
+  /^.*:[0-9]+:[0-9]+: (fatal )?error:/ {
+    show = 1
+    found = 1
+    print
+    next
+  }
+  show && /^.*:[0-9]+:[0-9]+: warning:/ {
+    show = 0
+    next
+  }
+  show && (/^[0-9]+ warnings? generated\.?$/ || /^clang-tidy-[0-9]+ /) {
+    show = 0
+    next
+  }
+  show { print }
+  END { if (!found) exit 1 }
+' "$OUTPUT_FILE" >&2; then
+  echo "clang-tidy failed without source diagnostics; full runner output follows:" >&2
+  cat "$OUTPUT_FILE" >&2
+fi
+
+exit 1
