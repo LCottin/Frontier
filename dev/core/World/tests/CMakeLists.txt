@@ -4,6 +4,7 @@ set(WORLD_TEST_NAME_LIST
     construction_nominal
     generate
     generate_resources
+    get_cell
     get_height
     get_seed
     get_terrain_info

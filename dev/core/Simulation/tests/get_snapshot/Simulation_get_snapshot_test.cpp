@@ -6,6 +6,7 @@
 namespace frontier::unit_test::simulation
 {
     using frontier::core::simulation::Simulation;
+    using frontier::core::world::WorldConfig;
 
     class SimulationGetSnapshotTest:
         public ::testing::Test,
@@ -18,9 +19,11 @@ namespace frontier::unit_test::simulation
         const auto& scenario = GetParam();
 
         Simulation simulation(
-            scenario.inputs.world_width,
-            scenario.inputs.world_height,
-            scenario.inputs.world_seed,
+            WorldConfig{
+                .width = scenario.inputs.world_width,
+                .height = scenario.inputs.world_height,
+                .seed = scenario.inputs.world_seed
+            },
             scenario.inputs.nb_survivors);
 
         for (frontier::core::time::tick_t tick = 0; tick < scenario.inputs.nb_updates; tick++)

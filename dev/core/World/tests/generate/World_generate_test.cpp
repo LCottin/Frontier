@@ -8,6 +8,7 @@
 namespace frontier::unit_test::world::test_data
 {
     using frontier::core::world::World;
+    using frontier::core::world::WorldConfig;
     using frontier::core::terrain::Terrain;
 
     class WorldGenerateTest:
@@ -19,14 +20,10 @@ namespace frontier::unit_test::world::test_data
     TEST_P(WorldGenerateTest, )
     {
         const World world(
-            frontier::core::world::constants::DEFAULT_WIDTH,
-            frontier::core::world::constants::DEFAULT_HEIGHT,
-            frontier::core::world::constants::DEFAULT_SEED);
+            WorldConfig{});
 
         const World repeated(
-            frontier::core::world::constants::DEFAULT_WIDTH,
-            frontier::core::world::constants::DEFAULT_HEIGHT,
-            frontier::core::world::constants::DEFAULT_SEED);
+            WorldConfig{});
 
         std::array<std::size_t, static_cast<std::size_t>(Terrain::COUNT)> terrain_counts{};
         std::size_t matching_neighbors = 0U;

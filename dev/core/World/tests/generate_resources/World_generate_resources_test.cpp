@@ -5,6 +5,7 @@
 namespace frontier::unit_test::world
 {
     using frontier::core::world::World;
+    using frontier::core::world::WorldConfig;
     using frontier::core::resource::Resource;
     using frontier::core::resource::quantity_t;
     using frontier::core::terrain::Terrain;
@@ -14,7 +15,7 @@ namespace frontier::unit_test::world
 
     TEST(WorldGenerateResourcesTest, WaterCellsHoldNoResources)
     {
-        const World world;
+        const World world{WorldConfig{}};
 
         for (std::size_t y = 0; y < world.getHeight(); y++)
         {
@@ -32,7 +33,7 @@ namespace frontier::unit_test::world
 
     TEST(WorldGenerateResourcesTest, QuantitiesNeverExceedTheCellCapacity)
     {
-        const World world;
+        const World world{WorldConfig{}};
 
         for (std::size_t y = 0; y < world.getHeight(); y++)
         {
@@ -50,7 +51,7 @@ namespace frontier::unit_test::world
 
     TEST(WorldGenerateResourcesTest, ForestsOnlyProvideWoodAndBerries)
     {
-        const World world;
+        const World world{WorldConfig{}};
 
         std::size_t woodCells = 0;
 
@@ -82,7 +83,7 @@ namespace frontier::unit_test::world
 
     TEST(WorldGenerateResourcesTest, GrassNeverProvidesWood)
     {
-        const World world;
+        const World world{WorldConfig{}};
 
         std::size_t fiberCells = 0;
 

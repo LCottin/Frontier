@@ -7,8 +7,8 @@
 namespace frontier::unit_test::world::test_data
 {
     using frontier::core::world::World;
+    using frontier::core::world::WorldConfig;
     using frontier::core::survivor::position_t;
-    using frontier::core::terrain::Terrain;
 
     namespace constants = frontier::core::world::constants;
 
@@ -27,12 +27,14 @@ namespace frontier::unit_test::world::test_data
             if (scenario.inputs.use_default == false)
             {
                 return World{
-                        constants::MIN_WIDTH,
-                        constants::MIN_HEIGHT,
-                        scenario.inputs.seed};
+                    WorldConfig{
+                        .width = constants::MIN_WIDTH,
+                        .height = constants::MIN_HEIGHT,
+                        .seed = scenario.inputs.seed
+                    }};
             }
 
-            return World{};
+            return World{WorldConfig{}};
         }();
 
         EXPECT_EQ(

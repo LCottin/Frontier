@@ -15,6 +15,7 @@ namespace frontier::unit_test::resource_system::test_data
     using frontier::core::resource::Resource;
     using frontier::core::resource::quantity_t;
     using frontier::core::world::World;
+    using frontier::core::world::WorldConfig;
     using frontier::core::world::seed_t;
 
     inline constexpr quantity_t CELL_MAX = frontier::core::cell::constants::MAX_QUANTITY_PER_RESOURCE;
@@ -24,7 +25,7 @@ namespace frontier::unit_test::resource_system::test_data
     {
         for (seed_t seed = 0U; seed < 1000U; seed++)
         {
-            World world(1U, 1U, seed);
+            World world{WorldConfig{.width = 1U, .height = 1U, .seed = seed}};
 
             if (world.canMoveTo({0U, 0U}))
             {
@@ -45,7 +46,7 @@ namespace frontier::unit_test::resource_system::test_data
     {
         for (seed_t seed = 0U; seed < 1000U; seed++)
         {
-            World world(1U, 1U, seed);
+            World world{WorldConfig{.width = 1U, .height = 1U, .seed = seed}};
 
             if (world.getCell(0U, 0U).getTerrain() == frontier::core::terrain::Terrain::WATER)
             {

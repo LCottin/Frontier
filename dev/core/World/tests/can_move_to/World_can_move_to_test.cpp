@@ -6,6 +6,7 @@
 namespace frontier::unit_test::world
 {
     using frontier::core::world::World;
+    using frontier::core::world::WorldConfig;
     using frontier::core::survivor::position_t;
     using frontier::core::terrain::Terrain;
 
@@ -17,7 +18,7 @@ namespace frontier::unit_test::world
 
     TEST_P(WorldCanMoveToTest, )
     {
-        const World world;
+        const World world{WorldConfig{}};
         bool found_walkable = false;
         bool found_water    = false;
 

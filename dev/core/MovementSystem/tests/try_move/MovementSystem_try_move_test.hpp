@@ -15,6 +15,7 @@ namespace frontier::unit_test::movement_system::test_data
     {
         position_t position;
         Direction  direction;
+        bool       destination_is_water = false;
     };
 
     struct MovementSystemTryMoveExpected
@@ -99,7 +100,8 @@ namespace frontier::unit_test::movement_system::test_data
             .inputs =
             {
                 .position  = {0, 0},
-                .direction = Direction::SOUTH
+                .direction = Direction::SOUTH,
+                .destination_is_water = true
             },
             .expected =
             {

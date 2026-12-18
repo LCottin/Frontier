@@ -7,8 +7,8 @@
 namespace frontier::unit_test::world::test_data
 {
     using frontier::core::world::World;
+    using frontier::core::world::WorldConfig;
     using frontier::core::survivor::position_t;
-    using frontier::core::terrain::Terrain;
 
     class WorldConstructionNominalTest:
         public ::testing::Test,
@@ -24,13 +24,15 @@ namespace frontier::unit_test::world::test_data
         {
             EXPECT_NO_THROW(
                 World world(
-                    scenario.inputs.width,
-                    scenario.inputs.height,
-                    scenario.inputs.seed));
+                    WorldConfig{
+                        .width = scenario.inputs.width,
+                        .height = scenario.inputs.height,
+                        .seed = scenario.inputs.seed
+                    }));
         }
         else
         {
-            EXPECT_NO_THROW(World world{});
+            EXPECT_NO_THROW(World world{WorldConfig{}});
         }
     }
 

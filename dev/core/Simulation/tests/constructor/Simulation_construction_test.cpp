@@ -10,6 +10,7 @@ namespace frontier::unit_test::simulation
 {
     using frontier::core::simulation::Simulation;
     using frontier::core::world::World;
+    using frontier::core::world::WorldConfig;
     using frontier::core::survivor::Survivor;
     using frontier::core::survivor::survivorID_t;
 
@@ -24,9 +25,11 @@ namespace frontier::unit_test::simulation
         const auto& scenario = GetParam();
 
         const Simulation simulation(
-            scenario.inputs.world_width,
-            scenario.inputs.world_height,
-            scenario.inputs.world_seed,
+            WorldConfig{
+                .width = scenario.inputs.world_width,
+                .height = scenario.inputs.world_height,
+                .seed = scenario.inputs.world_seed
+            },
             scenario.inputs.nb_survivors);
 
         const World& world    = simulation.getWorld();

@@ -7,10 +7,8 @@ namespace frontier::integration::simulation::test_data
 {
     using frontier::core::simulation::Simulation;
     using frontier::core::time::tick_t;
-    using frontier::core::survivor::Survivor;
     using frontier::core::survivor::survivorID_t;
-    using frontier::core::movement_system::Direction;
-    using frontier::core::world::World;
+    using frontier::core::world::WorldConfig;
 
     class SimulationDeterminismTest:
         public ::testing::Test,
@@ -23,16 +21,20 @@ namespace frontier::integration::simulation::test_data
         const auto& scenario = GetParam();
 
         Simulation first(
-                scenario.inputs.width,
-                scenario.inputs.height,
-                scenario.inputs.seed,
-                scenario.inputs.nb_survivors);
+            WorldConfig{
+                .width = scenario.inputs.width,
+                .height = scenario.inputs.height,
+                .seed = scenario.inputs.seed
+            },
+            scenario.inputs.nb_survivors);
 
         Simulation second(
-                scenario.inputs.width,
-                scenario.inputs.height,
-                scenario.inputs.seed,
-                scenario.inputs.nb_survivors);
+            WorldConfig{
+                .width = scenario.inputs.width,
+                .height = scenario.inputs.height,
+                .seed = scenario.inputs.seed
+            },
+            scenario.inputs.nb_survivors);
 
         for (tick_t tick = 0; tick < scenario.inputs.nb_ticks; tick++)
         {

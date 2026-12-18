@@ -7,7 +7,10 @@ namespace frontier::unit_test::movement_system
 {
     using frontier::core::movement_system::MovementSystem;
     using frontier::core::world::World;
+    using frontier::core::world::WorldConfig;
     using frontier::core::survivor::Survivor;
+    using frontier::core::cell::Cell;
+    using frontier::core::terrain::Terrain;
 
     class MovementSystemTryMoveTest:
         public ::testing::Test,
@@ -19,7 +22,12 @@ namespace frontier::unit_test::movement_system
     {
         const auto& scenario = GetParam();
 
-        const World world(5, 5, 1234);
+        World world{WorldConfig{.width = 5U, .height = 5U, .seed = 1234U}};
+
+        if (scenario.inputs.destination_is_water)
+        {
+            world.getCell(0U, 1U) = Cell(Terrain::WATER);
+        }
 
         Survivor survivor(1, scenario.inputs.position);
 

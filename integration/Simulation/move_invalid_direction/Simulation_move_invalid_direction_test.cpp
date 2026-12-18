@@ -7,10 +7,8 @@ namespace frontier::integration::simulation::test_data
 {
     using frontier::core::simulation::Simulation;
     using frontier::core::time::tick_t;
-    using frontier::core::survivor::Survivor;
     using frontier::core::survivor::survivorID_t;
     using frontier::core::movement_system::Direction;
-    using frontier::core::world::World;
 
     class SimulationMoveInvalidDirectionTest:
         public ::testing::Test,

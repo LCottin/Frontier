@@ -18,7 +18,9 @@ namespace frontier::integration::command_system
         const auto spot = findResourceSpot();
         ASSERT_TRUE(spot.has_value());
 
-        Simulation simulation(1U, 1U, spot->seed, 1U);
+        Simulation simulation(
+            frontier::core::world::WorldConfig{.width = 1U, .height = 1U, .seed = spot->seed},
+            1U);
         const auto survivorID = simulation.getSurvivors().front().getID();
         CommandSystem commandSystem(simulation);
 
