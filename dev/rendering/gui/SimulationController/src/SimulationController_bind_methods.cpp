@@ -19,6 +19,14 @@ namespace frontier::rendering::gui::simulation_controller
             &SimulationController::getWorldConfiguration);
 
         godot::ClassDB::bind_method(
+            godot::D_METHOD("startMoveSurvivor", "survivor_id", "direction"),
+            &SimulationController::startMoveSurvivor);
+
+        godot::ClassDB::bind_method(
+            godot::D_METHOD("stopMoveSurvivor", "survivor_id"),
+            &SimulationController::stopMoveSurvivor);
+
+        godot::ClassDB::bind_method(
             godot::D_METHOD("moveSurvivorDown", "survivor_id"),
             &SimulationController::moveSurvivorDown);
 
