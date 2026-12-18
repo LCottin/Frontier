@@ -11,7 +11,7 @@ namespace frontier::core::simulation
             if (survivor != nullptr)
             {
                 /* A blocked step is not an error: the intent stays until it is cleared */
-                static_cast<void>(_MovementSystem.tryMove(*survivor, direction, _World));
+                static_cast<void>(_MovementSystem.advance(*survivor, direction, _World));
             }
         }
     }

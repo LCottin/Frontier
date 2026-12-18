@@ -13,7 +13,7 @@ func pick(camera: Camera3D, layout: WorldLayout, mouse_pos: Vector2, survivors: 
 	var best_dist := INF
 
 	for survivor: Dictionary in survivors:
-		var cell: Vector2  = survivor["position"]
+		var cell: Vector2  = survivor["precise_position"]
 		var centre        := layout.cell_position(cell, SurvivorView.HEIGHT_IN_CELLS * 0.5)
 
 		if camera.is_position_behind(centre):

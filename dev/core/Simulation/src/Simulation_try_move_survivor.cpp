@@ -15,7 +15,7 @@ namespace frontier::core::simulation
 
         if (survivor != nullptr)
         {
-            canMove = _MovementSystem.tryMove(*survivor, direction, _World);
+            canMove = _MovementSystem.advance(*survivor, direction, _World);
         }
 
         return canMove;

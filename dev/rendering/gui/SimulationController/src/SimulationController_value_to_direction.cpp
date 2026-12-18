@@ -22,6 +22,18 @@ namespace frontier::rendering::gui::simulation_controller
             case 3:
                 direction = Direction::WEST;
                 return true;
+            case 4:
+                direction = Direction::NORTH_EAST;
+                return true;
+            case 5:
+                direction = Direction::NORTH_WEST;
+                return true;
+            case 6:
+                direction = Direction::SOUTH_EAST;
+                return true;
+            case 7:
+                direction = Direction::SOUTH_WEST;
+                return true;
             default:
                 return false;
         }

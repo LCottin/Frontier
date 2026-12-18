@@ -28,8 +28,17 @@ namespace frontier::unit_test::movement_system
         {
             world.getCell(0U, 1U) = Cell(Terrain::WATER);
         }
+        else if (
+            (scenario.inputs.direction == test_data::Direction::NORTH_EAST)
+            || (scenario.inputs.direction == test_data::Direction::NORTH_WEST)
+            || (scenario.inputs.direction == test_data::Direction::SOUTH_EAST)
+            || (scenario.inputs.direction == test_data::Direction::SOUTH_WEST))
+        {
+            world.getCell(scenario.expected.position) = Cell(Terrain::GRASS);
+        }
 
         Survivor survivor(1, scenario.inputs.position);
+        survivor.moveTo(scenario.inputs.position);
 
         const MovementSystem movement_system;
 

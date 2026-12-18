@@ -96,6 +96,66 @@ namespace frontier::unit_test::movement_system::test_data
 
         MovementSystemTryMoveScenario
         {
+            .name   = "Move_north_east",
+            .inputs =
+            {
+                .position  = {2, 2},
+                .direction = Direction::NORTH_EAST,
+            },
+            .expected =
+            {
+                .success  = true,
+                .position = {3, 1}
+            }
+        },
+
+        MovementSystemTryMoveScenario
+        {
+            .name   = "Move_north_west",
+            .inputs =
+            {
+                .position  = {2, 2},
+                .direction = Direction::NORTH_WEST,
+            },
+            .expected =
+            {
+                .success  = true,
+                .position = {1, 1}
+            }
+        },
+
+        MovementSystemTryMoveScenario
+        {
+            .name   = "Move_south_east",
+            .inputs =
+            {
+                .position  = {2, 2},
+                .direction = Direction::SOUTH_EAST,
+            },
+            .expected =
+            {
+                .success  = true,
+                .position = {3, 3}
+            }
+        },
+
+        MovementSystemTryMoveScenario
+        {
+            .name   = "Move_south_west",
+            .inputs =
+            {
+                .position  = {2, 2},
+                .direction = Direction::SOUTH_WEST,
+            },
+            .expected =
+            {
+                .success  = true,
+                .position = {1, 3}
+            }
+        },
+
+        MovementSystemTryMoveScenario
+        {
             .name   = "Move_water",
             .inputs =
             {
