@@ -4,6 +4,6 @@ namespace frontier::core::world
 {
     seed_t World::getSeed(void) const noexcept
     {
-        return _Seed;
+        return _WorldConfig.seed;
     }
 }

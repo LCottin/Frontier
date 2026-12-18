@@ -86,9 +86,11 @@ int main(void)
     cout << "\033[2J\033[H" << endl;
 
     Simulation simulation(
-        frontier::applications::constants::WORLD_WIDTH,
-        frontier::applications::constants::WORLD_HEIGHT,
-        frontier::applications::constants::WORLD_SEED,
+        {
+            frontier::applications::constants::WORLD_WIDTH,
+            frontier::applications::constants::WORLD_HEIGHT,
+            frontier::applications::constants::WORLD_SEED
+        },
         frontier::applications::constants::SURVIVOR_COUNT);
 
     TerminalRenderer  terminalRenderer;

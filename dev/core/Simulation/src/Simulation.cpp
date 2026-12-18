@@ -5,15 +5,14 @@ namespace frontier::core::simulation
     using namespace std;
     using survivor::survivorID_t;
     using world::seed_t;
+    using world::WorldConfig;
 
     static survivorID_t G_survivor_id = 0;
 
     Simulation::Simulation(
-        const size_t width,
-        const size_t height,
-        const seed_t seed,
-        const size_t survivors)
-        : _World(width, height, seed)
+        const WorldConfig &config,
+        const size_t       survivors) :
+            _World(config)
     {
         _Survivors.reserve(survivors);
 

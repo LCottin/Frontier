@@ -1,5 +1,6 @@
 #include "World.hpp"
 
+#include <algorithm>
 #include <array>
 #include <cmath>
 #include <cstdint>
@@ -12,20 +13,40 @@ namespace frontier::core::world
 
     namespace
     {
-        using frontier::core::resource::Resource;
-        using frontier::core::resource::quantity_t;
+        namespace resource = frontier::core::resource;
+
+        using resource::Resource;
+        using resource::quantity_t;
 
         inline constexpr uint32_t PERCENT_RANGE = 100U;
 
         struct ResourceSpawnRule
         {
-            Resource   resource;
-            uint32_t   chancePercent;
-            quantity_t minQuantity;
-            quantity_t maxQuantity;
+            Resource        resource;
+            uint32_t        chancePercent;
+            quantity_t      minQuantity;
+            quantity_t      maxQuantity;
         };
 
-        constexpr array<ResourceSpawnRule, static_cast<uint32_t>(Resource::COUNT)> grass_rules
+        struct NoisePoint
+        {
+            float x;
+            float y;
+        };
+
+        struct LatticePoint
+        {
+            int32_t x;
+            int32_t y;
+        };
+
+        struct FloatRange
+        {
+            float start;
+            float end;
+        };
+
+        constexpr array<ResourceSpawnRule, resource::constants::RESOURCE_COUNT> grass_rules
         {{
             {Resource::FIBER,   50U, 2U, 10U},
             {Resource::STONE,   15U, 1U,  5U},
@@ -33,7 +54,7 @@ namespace frontier::core::world
             {Resource::WOOD,    0U,  0U,  0U}
         }};
 
-        constexpr array<ResourceSpawnRule, static_cast<uint32_t>(Resource::COUNT)> forest_rules
+        constexpr array<ResourceSpawnRule, resource::constants::RESOURCE_COUNT> forest_rules
         {{
             {Resource::WOOD,    80U, 5U, 20U},
             {Resource::BERRIES, 30U, 1U, 10U},
@@ -56,11 +77,11 @@ namespace frontier::core::world
             }
         }
 
-        uint32_t hashLattice(const int32_t x, const int32_t y, const seed_t seed) noexcept
+        uint32_t hashLattice(const seed_t seed, const LatticePoint point) noexcept
         {
             uint32_t value = seed;
-            value ^= static_cast<uint32_t>(x) * 0x8DA6B343U;
-            value ^= static_cast<uint32_t>(y) * 0xD8163841U;
+            value ^= static_cast<uint32_t>(point.x) * 0x8DA6B343U;
+            value ^= static_cast<uint32_t>(point.y) * 0xD8163841U;
             value ^= value >> 16U;
             value *= 0x7FEB352DU;
             value ^= value >> 15U;
@@ -70,9 +91,9 @@ namespace frontier::core::world
         }
 
         /*  Linearly interpolates between two values */
-        float lerp(const float a, const float b, const float t) noexcept
+        float lerp(const FloatRange values, const float amount) noexcept
         {
-            return a + ((b - a) * t);
+            return values.start + ((values.end - values.start) * amount);
         }
 
         /* Smooths interpolation so transitions do not have hard linear corners */
@@ -82,57 +103,82 @@ namespace frontier::core::world
         }
 
         /* Converts a hashed lattice point into the range from zero to one.*/
-        float latticeValue(const int32_t x, const int32_t y, const seed_t seed) noexcept
+        float latticeValue(const seed_t seed, const LatticePoint point) noexcept
         {
             constexpr float UINT32_MAX_AS_FLOAT = 4294967295.0F;
-            return static_cast<float>(hashLattice(x, y, seed)) / UINT32_MAX_AS_FLOAT;
+            return static_cast<float>(hashLattice(seed, point)) / UINT32_MAX_AS_FLOAT;
         }
 
         /* Creates smooth value noise by interpolating four nearby lattice points. */
-        float valueNoise(const float x, const float y, const int32_t scale, const seed_t seed) noexcept
+        float valueNoise(
+            const seed_t     seed,
+            const NoisePoint point,
+            const size_t     scale) noexcept
         {
-            const float   gridX = x / static_cast<float>(scale);
-            const float   gridY = y / static_cast<float>(scale);
-            const int32_t x0    = static_cast<int32_t>(floor(gridX));
-            const int32_t y0    = static_cast<int32_t>(floor(gridY));
-            const float   tx    = smoothStep(gridX - static_cast<float>(x0));
-            const float   ty    = smoothStep(gridY - static_cast<float>(y0));
+            const float      scaleAsFloat = static_cast<float>(scale);
+            const NoisePoint gridPoint
+            {
+                point.x / scaleAsFloat,
+                point.y / scaleAsFloat
+            };
+
+            const LatticePoint lower
+            {
+                static_cast<int32_t>(floor(gridPoint.x)),
+                static_cast<int32_t>(floor(gridPoint.y))
+            };
+
+            const LatticePoint upper
+            {
+                lower.x + 1,
+                lower.y + 1
+            };
+
+            const float amountX = smoothStep(gridPoint.x - static_cast<float>(lower.x));
+            const float amountY = smoothStep(gridPoint.y - static_cast<float>(lower.y));
 
             const float top = lerp(
-                latticeValue(x0, y0, seed),
-                latticeValue(x0 + 1, y0, seed),
-                tx);
+                {
+                    latticeValue(seed, {lower.x, lower.y}),
+                    latticeValue(seed, {upper.x, lower.y})
+                },
+                amountX);
             const float bottom = lerp(
-                latticeValue(x0, y0 + 1, seed),
-                latticeValue(x0 + 1, y0 + 1, seed),
-                tx);
+                {
+                    latticeValue(seed, {lower.x, upper.y}),
+                    latticeValue(seed, {upper.x, upper.y})
+                },
+                amountX);
 
-            return lerp(top, bottom, ty);
+            return lerp({top, bottom}, amountY);
         }
     }
 
     void World::_Generate(void) noexcept
     {
-        mt19937 rng(_Seed);
+        mt19937 rng(static_cast<mt19937::result_type>(_WorldConfig.seed));
         uniform_int_distribution<uint32_t> chance(0U, PERCENT_RANGE - 1U);
 
-        const int32_t broadScale  = static_cast<int32_t>(max(_Width, _Height) / 7U);
-        const int32_t detailScale = max(3, broadScale / 3);
+        const size_t broadScale  = max(static_cast<size_t>(4U), max(_WorldConfig.width, _WorldConfig.height) / 7U);
+        const size_t detailScale = max(static_cast<size_t>(3U), broadScale / 3U);
 
-        for (size_t y = 0; y < _Height; y++)
+        for (size_t y = 0; y < _WorldConfig.height; y++)
         {
-            for (size_t x = 0; x < _Width; x++)
+            for (size_t x = 0; x < _WorldConfig.width; x++)
             {
-                const float worldX = static_cast<float>(x);
-                const float worldY = static_cast<float>(y);
+                const NoisePoint point
+                {
+                    static_cast<float>(x),
+                    static_cast<float>(y)
+                };
 
                 const float landField =
-                    (valueNoise(worldX, worldY, max(4, broadScale),  _Seed) * 0.75F) +
-                    (valueNoise(worldX, worldY, max(3, detailScale), _Seed ^ 0xA511E9B3U) * 0.25F);
+                    (valueNoise(_WorldConfig.seed, point, broadScale) * 0.75F) +
+                    (valueNoise(_WorldConfig.seed, point, detailScale) * 0.25F);
 
                 const float forestField =
-                    (valueNoise(worldX, worldY, max(3, detailScale), _Seed ^ 0x63D83595U) * 0.7F) +
-                    (valueNoise(worldX, worldY, 3,                   _Seed ^ 0xB5297A4DU) * 0.3F);
+                    (valueNoise(_WorldConfig.seed, point, detailScale) * 0.7F) +
+                    (valueNoise(_WorldConfig.seed, point, 3U) * 0.3F);
 
                 terrain::Terrain kind = terrain::Terrain::GRASS;
                 if (landField < 0.34F)
@@ -144,7 +190,7 @@ namespace frontier::core::world
                     kind = terrain::Terrain::FOREST;
                 }
 
-                _Cells[y * _Width + x] = cell::Cell(kind);
+                _Cells[y * _WorldConfig.width + x] = cell::Cell(kind);
             }
         }
 

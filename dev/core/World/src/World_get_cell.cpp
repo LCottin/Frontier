@@ -14,7 +14,7 @@ namespace frontier::core::world
             throw std::out_of_range("World coordinate out of range");
         }
 
-        return _Cells[line * _Width + row];
+        return _Cells[line * _WorldConfig.width + row];
     }
 
 
