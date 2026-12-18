@@ -37,10 +37,8 @@ namespace frontier::core::simulation
     {
         public:
             explicit Simulation(
-                        const std::size_t   width     = world::constants::DEFAULT_WIDTH,
-                        const std::size_t   height    = world::constants::DEFAULT_HEIGHT,
-                        const world::seed_t seed      = world::constants::DEFAULT_SEED,
-                        const std::size_t   survivors = constants::DEFAULT_SURVIVOR_COUNT);
+                        const world::WorldConfig &config    = world::WorldConfig(),
+                        const std::size_t         survivors = constants::DEFAULT_SURVIVOR_COUNT);
 
             void update(void);
 

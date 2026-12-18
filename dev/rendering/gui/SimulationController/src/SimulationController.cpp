@@ -1,4 +1,5 @@
 #include "SimulationController.hpp"
+#include "World.hpp"
 
 #include <exception>
 #include <memory>
@@ -8,14 +9,19 @@
 
 namespace frontier::rendering::gui::simulation_controller
 {
+    namespace world = frontier::core::world;
+
     SimulationController::SimulationController(void)
     {
         try
         {
             _Simulation = std::make_unique<simulation::Simulation>(
-                            constants::WORLD_WIDTH,
-                            constants::WORLD_HEIGHT,
-                            constants::WORLD_SEED,
+                            world::WorldConfig
+                            {
+                                constants::WORLD_WIDTH,
+                                constants::WORLD_HEIGHT,
+                                constants::WORLD_SEED,
+                            },
                             2);
 
             _CommandSystem = std::make_unique<command_system::CommandSystem>(*_Simulation);

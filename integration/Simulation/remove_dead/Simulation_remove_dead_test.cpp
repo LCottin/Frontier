@@ -9,8 +9,6 @@ namespace frontier::integration::simulation::test_data
     using frontier::core::time::tick_t;
     using frontier::core::survivor::Survivor;
     using frontier::core::survivor::survivorID_t;
-    using frontier::core::movement_system::Direction;
-    using frontier::core::world::World;
 
     class SimulationRemoveDeadTest:
         public ::testing::Test,

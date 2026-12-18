@@ -6,7 +6,7 @@ namespace frontier::core::world
         const std::size_t row,
         const std::size_t line) const noexcept
     {
-        return ((row < _Width) && (line < _Height));
+        return ((row < _WorldConfig.width) && (line < _WorldConfig.height));
     }
 
 

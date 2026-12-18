@@ -40,6 +40,7 @@ namespace frontier::core::survivor
             Survivor(
                 const survivorID_t id,
                 const position_t &position = constants::INITIAL_POSITION)              noexcept;
+
             survivorID_t       getID(void)                                       const noexcept;
             const position_t  &getPosition(void)                                 const noexcept;
             std::uint8_t       getSatiety(void)                                  const noexcept;

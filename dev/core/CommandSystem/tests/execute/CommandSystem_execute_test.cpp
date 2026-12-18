@@ -24,11 +24,15 @@ namespace frontier::unit_test::command_system
     {
         const auto& scenario = GetParam();
 
-        Simulation simulation(1U, 1U, 0U, 1U);
+        Simulation simulation(
+            world::WorldConfig{.width = 1U, .height = 1U, .seed = 0U},
+            1U);
 
         for (world::seed_t seed = 0U; seed < 1000U; seed++)
         {
-            simulation = Simulation(1U, 1U, seed, 1U);
+            simulation = Simulation(
+                world::WorldConfig{.width = 1U, .height = 1U, .seed = seed},
+                1U);
             if (simulation.getWorld().canMoveTo({0U, 0U}))
             {
                 break;

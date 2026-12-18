@@ -6,13 +6,14 @@
 namespace frontier::unit_test::world
 {
     using frontier::core::world::World;
+    using frontier::core::world::WorldConfig;
     using frontier::core::survivor::position_t;
     using frontier::core::terrain::Terrain;
     using frontier::core::resource::Resource;
 
     TEST(WorldGetCellTest, IdenticalAndInRangeCells)
     {
-        const World world;
+        const World world{WorldConfig{}};
 
         for (std::uint32_t y = 0; y < world.getHeight(); ++y)
         {
@@ -33,7 +34,7 @@ namespace frontier::unit_test::world
 
     TEST(WorldGetCellTest, NonConstAccessModifiesTheWorldCell)
     {
-        World world;
+        World world{WorldConfig{}};
 
         const position_t position{1, 1};
 
@@ -53,7 +54,7 @@ namespace frontier::unit_test::world
 
     TEST(WorldGetCellTest, ThrowsForCoordinatesOutsideWorld)
     {
-        const World world;
+        const World world{WorldConfig{}};
 
         EXPECT_THROW(
             world.getCell(world.getWidth(), 0),
@@ -74,7 +75,7 @@ namespace frontier::unit_test::world
 
     TEST(WorldGetCellTest, NonConstAccessThrowsForCoordinatesOutsideWorld)
     {
-        World world;
+        World world{WorldConfig{}};
 
         EXPECT_THROW(
             world.getCell(world.getWidth(), 0),

@@ -10,6 +10,7 @@ namespace frontier::integration::command_system::test_utils
     using frontier::core::resource::Resource;
     using frontier::core::resource::quantity_t;
     using frontier::core::simulation::Simulation;
+    using frontier::core::world::WorldConfig;
     using frontier::core::world::seed_t;
 
     struct ResourceSpot
@@ -23,7 +24,9 @@ namespace frontier::integration::command_system::test_utils
     {
         for (seed_t seed = 0U; seed < 1000U; seed++)
         {
-            const Simulation simulation(1U, 1U, seed, 1U);
+            const Simulation simulation(
+                WorldConfig{.width = 1U, .height = 1U, .seed = seed},
+                1U);
 
             if (simulation.getWorld().canMoveTo({0U, 0U}) == false)
             {

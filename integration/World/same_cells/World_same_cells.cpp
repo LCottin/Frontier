@@ -7,6 +7,7 @@
 namespace frontier::integration::world::test_data
 {
     using frontier::core::world::World;
+    using frontier::core::world::WorldConfig;
 
     class WorldSameCellsTest:
         public ::testing::Test,
@@ -19,14 +20,18 @@ namespace frontier::integration::world::test_data
         const auto& scenario = GetParam();
 
         World world1(
-            scenario.inputs.width,
-            scenario.inputs.height,
-            scenario.inputs.seed);
+            WorldConfig{
+                .width = scenario.inputs.width,
+                .height = scenario.inputs.height,
+                .seed = scenario.inputs.seed
+            });
 
         World world2(
-            scenario.inputs.width,
-            scenario.inputs.height,
-            scenario.inputs.seed);
+            WorldConfig{
+                .width = scenario.inputs.width,
+                .height = scenario.inputs.height,
+                .seed = scenario.inputs.seed
+            });
 
         for (std::size_t h = 0; h < world1.getHeight(); h++)
         {

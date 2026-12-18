@@ -10,6 +10,7 @@ namespace frontier::integration::simulation
     using frontier::core::resource::Resource;
     using frontier::core::resource::quantity_t;
     using frontier::core::world::seed_t;
+    using frontier::core::world::WorldConfig;
 
     namespace resource_constants = frontier::core::resource::constants;
 
@@ -25,7 +26,9 @@ namespace frontier::integration::simulation
     {
         for (seed_t seed = 0U; seed < 1000U; seed++)
         {
-            const Simulation simulation(1U, 1U, seed, 1U);
+            const Simulation simulation(
+                WorldConfig{.width = 1U, .height = 1U, .seed = seed},
+                1U);
             const auto      &cell = simulation.getWorld().getCell(0U, 0U);
 
             if (simulation.getWorld().canMoveTo({0U, 0U}))
@@ -50,7 +53,9 @@ namespace frontier::integration::simulation
         const auto spot = findResourceSpot();
         ASSERT_TRUE(spot.has_value());
 
-        Simulation simulation(1U, 1U, spot->seed, 1U);
+        Simulation simulation(
+            WorldConfig{.width = 1U, .height = 1U, .seed = spot->seed},
+            1U);
         const auto id = simulation.getSurvivors().front().getID();
 
         EXPECT_EQ(simulation.tryGatherResource(id, spot->resource, UINT32_MAX), spot->quantity);
@@ -64,7 +69,9 @@ namespace frontier::integration::simulation
         const auto spot = findResourceSpot();
         ASSERT_TRUE(spot.has_value());
 
-        Simulation simulation(1U, 1U, spot->seed, 1U);
+        Simulation simulation(
+            WorldConfig{.width = 1U, .height = 1U, .seed = spot->seed},
+            1U);
         const auto id = simulation.getSurvivors().front().getID();
 
         ASSERT_EQ(simulation.tryGatherResource(id, spot->resource, UINT32_MAX), spot->quantity);
@@ -80,7 +87,9 @@ namespace frontier::integration::simulation
         const auto spot = findResourceSpot();
         ASSERT_TRUE(spot.has_value());
 
-        Simulation simulation(1U, 1U, spot->seed, 1U);
+        Simulation simulation(
+            WorldConfig{.width = 1U, .height = 1U, .seed = spot->seed},
+            1U);
 
         EXPECT_EQ(simulation.tryGatherResource(UINT32_MAX, spot->resource, 1U), 0U);
         EXPECT_EQ(simulation.tryDropResource(UINT32_MAX, spot->resource, 1U), 0U);
@@ -93,7 +102,9 @@ namespace frontier::integration::simulation
         const auto spot = findResourceSpot();
         ASSERT_TRUE(spot.has_value());
 
-        Simulation simulation(1U, 1U, spot->seed, 1U);
+        Simulation simulation(
+            WorldConfig{.width = 1U, .height = 1U, .seed = spot->seed},
+            1U);
         const auto id = simulation.getSurvivors().front().getID();
 
         ASSERT_EQ(simulation.tryGatherResource(id, spot->resource, UINT32_MAX), spot->quantity);
@@ -112,8 +123,12 @@ namespace frontier::integration::simulation
         const auto spot = findResourceSpot();
         ASSERT_TRUE(spot.has_value());
 
-        Simulation first(1U, 1U, spot->seed, 1U);
-        Simulation second(1U, 1U, spot->seed, 1U);
+        Simulation first(
+            WorldConfig{.width = 1U, .height = 1U, .seed = spot->seed},
+            1U);
+        Simulation second(
+            WorldConfig{.width = 1U, .height = 1U, .seed = spot->seed},
+            1U);
 
         EXPECT_EQ(
             first.tryGatherResource(first.getSurvivors().front().getID(), spot->resource, 3U),

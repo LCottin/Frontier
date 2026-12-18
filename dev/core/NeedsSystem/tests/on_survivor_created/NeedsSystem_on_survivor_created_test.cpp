@@ -7,7 +7,6 @@
 namespace frontier::unit_test::needs_system::test_data
 {
     using frontier::core::needs_system::NeedsSystem;
-    using frontier::core::survivor::Survivor;
 
     class NeedsSystemOnSurvivorCreatedTest:
         public ::testing::Test,

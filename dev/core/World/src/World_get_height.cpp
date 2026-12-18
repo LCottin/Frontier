@@ -4,6 +4,6 @@ namespace frontier::core::world
 {
     std::size_t World::getHeight(void) const noexcept
     {
-        return _Height;
+        return _WorldConfig.height;
     }
 }

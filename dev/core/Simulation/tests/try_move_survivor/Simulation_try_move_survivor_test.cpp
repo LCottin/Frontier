@@ -9,8 +9,6 @@ using namespace std;
 namespace frontier::unit_test::simulation
 {
     using frontier::core::simulation::Simulation;
-    using frontier::core::world::World;
-    using frontier::core::survivor::Survivor;
     using frontier::core::survivor::survivorID_t;
 
     class SimulationTryMoveSurvivorTest:

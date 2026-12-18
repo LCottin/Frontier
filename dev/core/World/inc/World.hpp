@@ -27,13 +27,17 @@ namespace frontier::core::world
 
     using seed_t = std::uint32_t;
 
+    struct WorldConfig
+    {
+        std::size_t width  = constants::DEFAULT_WIDTH;
+        std::size_t height = constants::DEFAULT_HEIGHT;
+        seed_t      seed   = constants::DEFAULT_SEED;
+    };
+
     class World
     {
         public:
-            explicit World(
-                        const std::size_t width  = constants::DEFAULT_WIDTH,
-                        const std::size_t height = constants::DEFAULT_HEIGHT,
-                        const seed_t      seed   = constants::DEFAULT_SEED);
+            explicit World(const WorldConfig &config);
 
             std::size_t     getWidth(void)                                         const noexcept;
             std::size_t     getHeight(void)                                        const noexcept;
@@ -49,9 +53,7 @@ namespace frontier::core::world
                                 const std::size_t line);
 
         private:
-            std::size_t          _Width;
-            std::size_t          _Height;
-            seed_t               _Seed;
+            WorldConfig             _WorldConfig;
             std::vector<cell::Cell> _Cells;
 
             void _Generate(void)                                               noexcept;

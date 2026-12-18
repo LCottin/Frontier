@@ -27,9 +27,11 @@ namespace frontier::unit_test::terminal_render
         const auto& scenario = GetParam();
 
         const Simulation simulation(
-            scenario.inputs.world_width,
-            scenario.inputs.world_height,
-            scenario.inputs.world_seed);
+            frontier::core::world::WorldConfig{
+                .width = scenario.inputs.world_width,
+                .height = scenario.inputs.world_height,
+                .seed = scenario.inputs.world_seed
+            });
 
         const TerminalRenderer renderer;
         ostringstream output;
@@ -86,7 +88,9 @@ namespace frontier::unit_test::terminal_render
         std::uint32_t seed = 0U;
         for (; seed < 1000U; seed++)
         {
-            const Simulation candidate(1U, 1U, seed, 0U);
+            const Simulation candidate(
+                frontier::core::world::WorldConfig{.width = 1U, .height = 1U, .seed = seed},
+                0U);
             if (candidate.getWorld().getCell(0U, 0U).hasResources() == true)
             {
                 break;
@@ -94,7 +98,9 @@ namespace frontier::unit_test::terminal_render
         }
         ASSERT_LT(seed, 1000U);
 
-        const Simulation simulation(1U, 1U, seed, 1U);
+        const Simulation simulation(
+            frontier::core::world::WorldConfig{.width = 1U, .height = 1U, .seed = seed},
+            1U);
         const auto& survivor = simulation.getSurvivors().front();
         const auto& cell = simulation.getWorld().getCell(survivor.getPosition());
 

@@ -67,7 +67,7 @@ namespace frontier::rendering::gui::simulation_controller
             static void _bind_methods(void);
 
         private:
-            std::unique_ptr<simulation::Simulation> _Simulation;
+            std::unique_ptr<simulation::Simulation>        _Simulation;
             std::unique_ptr<command_system::CommandSystem> _CommandSystem;
 
             godot::PackedByteArray   _GetTerrainMap(void)   const;

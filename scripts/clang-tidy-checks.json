@@ -1,0 +1,187 @@
+{
+    "schema_version": 1,
+    "disable_default_checks": true,
+    "checks":
+    [
+        {
+        "name": "clang-analyzer-core.*",
+        "category": "clang-analyzer",
+        "purpose": "Detect core memory-safety and control-flow defects."
+        },
+        {
+        "name": "clang-analyzer-cplusplus.*",
+        "category": "clang-analyzer",
+        "purpose": "Detect C++ lifetime, allocation, and object-usage defects."
+        },
+        {
+        "name": "clang-analyzer-unix.*",
+        "category": "clang-analyzer",
+        "purpose": "Detect defects in common Unix and POSIX API usage."
+        },
+        {
+        "name": "bugprone-assignment-in-if-condition",
+        "category": "bugprone",
+        "purpose": "Detect accidental assignment in a condition."
+        },
+        {
+        "name": "bugprone-easily-swappable-parameters",
+        "category": "bugprone",
+        "purpose": "Flag adjacent parameters of interchangeable types."
+        },
+        {
+        "name": "bugprone-inaccurate-erase",
+        "category": "bugprone",
+        "purpose": "Detect incorrect erase/remove idiom usage."
+        },
+        {
+        "name": "bugprone-macro-parentheses",
+        "category": "bugprone",
+        "purpose": "Find macro parameters or expressions missing parentheses."
+        },
+        {
+        "name": "bugprone-macro-repeated-side-effects",
+        "category": "bugprone",
+        "purpose": "Detect macros that evaluate arguments multiple times."
+        },
+        {
+        "name": "bugprone-narrowing-conversions",
+        "category": "bugprone",
+        "purpose": "Find implicit conversions that may lose value or precision."
+        },
+        {
+        "name": "bugprone-suspicious-memset-usage",
+        "category": "bugprone",
+        "purpose": "Find likely incorrect memset sizes or argument order."
+        },
+        {
+        "name": "bugprone-suspicious-string-compare",
+        "category": "bugprone",
+        "purpose": "Detect string comparisons used as though they return bool."
+        },
+        {
+        "name": "bugprone-use-after-move",
+        "category": "bugprone",
+        "purpose": "Detect use of an object after it has been moved from."
+        },
+        {
+        "name": "bugprone-virtual-near-miss",
+        "category": "bugprone",
+        "purpose": "Find likely misspelled virtual overrides."
+        },
+        {
+        "name": "performance-for-range-copy",
+        "category": "performance",
+        "purpose": "Find range-for loops that copy elements unnecessarily."
+        },
+        {
+        "name": "performance-inefficient-algorithm",
+        "category": "performance",
+        "purpose": "Suggest more efficient standard algorithm alternatives."
+        },
+        {
+        "name": "performance-inefficient-string-concatenation",
+        "category": "performance",
+        "purpose": "Detect repeated string concatenation costs."
+        },
+        {
+        "name": "performance-move-const-arg",
+        "category": "performance",
+        "purpose": "Find std::move calls that cannot move because the value is const."
+        },
+        {
+        "name": "performance-unnecessary-copy-initialization",
+        "category": "performance",
+        "purpose": "Find local copies that can safely be references."
+        },
+        {
+        "name": "performance-unnecessary-value-param",
+        "category": "performance",
+        "purpose": "Find value parameters that can be passed by const reference."
+        },
+        {
+        "name": "modernize-make-unique",
+        "category": "modernize",
+        "purpose": "Prefer std::make_unique for creating unique_ptr objects."
+        },
+        {
+        "name": "modernize-use-emplace",
+        "category": "modernize",
+        "purpose": "Prefer emplacement when it avoids a temporary object."
+        },
+        {
+        "name": "modernize-use-equals-default",
+        "category": "modernize",
+        "purpose": "Prefer = default for compiler-generated special members."
+        },
+        {
+        "name": "modernize-use-equals-delete",
+        "category": "modernize",
+        "purpose": "Prefer = delete to make unsupported operations explicit."
+        },
+        {
+        "name": "modernize-use-nullptr",
+        "category": "modernize",
+        "purpose": "Prefer nullptr over legacy null pointer constants."
+        },
+        {
+        "name": "modernize-use-override",
+        "category": "modernize",
+        "purpose": "Mark virtual overrides explicitly with override."
+        },
+        {
+        "name": "readability-container-size-empty",
+        "category": "readability",
+        "purpose": "Prefer empty() over comparing size() with zero."
+        },
+        {
+        "name": "readability-inconsistent-declaration-parameter-name",
+        "category": "readability",
+        "purpose": "Find parameter names that differ across declarations."
+        },
+        {
+        "name": "readability-redundant-control-flow",
+        "category": "readability",
+        "purpose": "Detect unnecessary control-flow statements."
+        },
+        {
+        "name": "readability-uniqueptr-delete-release",
+        "category": "readability",
+        "purpose": "Detect unsafe delete of a pointer released from unique_ptr."
+        },
+        {
+        "name": "misc-redundant-expression",
+        "category": "misc",
+        "purpose": "Find expressions whose repeated operands suggest a logic error."
+        },
+        {
+        "name": "misc-throw-by-value-catch-by-reference",
+        "category": "misc",
+        "purpose": "Encourage throwing by value and catching exceptions by reference."
+        },
+        {
+        "name": "misc-uniqueptr-reset-release",
+        "category": "misc",
+        "purpose": "Detect unsafe unique_ptr reset/release usage."
+        },
+        {
+        "name": "misc-unused-using-decls",
+        "category": "misc",
+        "purpose": "Find unused using declarations."
+        },
+        {
+        "name": "cppcoreguidelines-pro-type-member-init",
+        "category": "cppcoreguidelines",
+        "purpose": "Detect class members that may be left uninitialized."
+        },
+        {
+        "name": "cppcoreguidelines-slicing",
+        "category": "cppcoreguidelines",
+        "purpose": "Detect unintended slicing when copying derived objects as base objects."
+        },
+        {
+        "name": "cppcoreguidelines-virtual-class-destructor",
+        "category": "cppcoreguidelines",
+        "purpose": "Require an appropriate destructor for polymorphic classes."
+        }
+    ]
+}
