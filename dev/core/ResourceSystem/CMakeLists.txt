@@ -3,6 +3,7 @@ set(CMP_PATH ${CMAKE_CURRENT_SOURCE_DIR})
 
 # Source files of the library
 set(CMP_SRC
+    ${CMP_PATH}/src/ResourceSystem_find_quantity.cpp
     ${CMP_PATH}/src/ResourceSystem_try_drop.cpp
     ${CMP_PATH}/src/ResourceSystem_try_gather.cpp
 )

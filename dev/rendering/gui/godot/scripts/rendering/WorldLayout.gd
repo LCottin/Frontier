@@ -21,6 +21,12 @@ func cell_center(cell: Vector2) -> Vector2:
 	return (cell + Vector2(0.5, 0.5) - world_size * 0.5) * cell_size
 
 
+## Ground rectangle covered by the world on the XZ plane (x -> x, y -> z).
+func get_world_rect() -> Rect2:
+	var size := world_size * cell_size
+	return Rect2(-size * 0.5, size)
+
+
 ## Same point as a 3D position; `height_in_cells` raises it above the ground.
 func cell_position(cell: Vector2, height_in_cells: float = 0.0) -> Vector3:
 	var centre := cell_center(cell)

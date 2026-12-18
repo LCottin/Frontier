@@ -1,4 +1,5 @@
 set(INTEGRATION_TEST_NAME_LIST
+    CommandSystem
     Simulation
     World
 )

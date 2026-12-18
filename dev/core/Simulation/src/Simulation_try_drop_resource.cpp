@@ -8,7 +8,7 @@ namespace frontier::core::simulation
         resource::quantity_t   quantity) noexcept
     {
         resource::quantity_t  dropped  = 0U;
-        survivor::Survivor   *survivor = _FindSurvivor(id);
+        survivor::Survivor   *survivor = findSurvivorById(id);
 
         if (survivor != nullptr)
         {

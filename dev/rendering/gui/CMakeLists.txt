@@ -1,2 +1,2 @@
-add_subdirectory(entry)
+add_subdirectory(Binding)
 add_subdirectory(SimulationController)

@@ -1,9 +1,9 @@
-set(CMP_NAME "entry")
+set(CMP_NAME "Binding")
 set(CMP_PATH ${CMAKE_CURRENT_SOURCE_DIR})
 
 # Source files of the library
 set(CMP_SRC
-    ${CMP_PATH}/src/entry.cpp
+    ${CMP_PATH}/src/Binding_entry.cpp
 )
 
 # Include directories of the library
@@ -11,19 +11,25 @@ set(CMP_INC
     ${CMP_PATH}/inc
 )
 
-# Create the library target
+# Binding helpers are header-only and are also used by SimulationController.
+add_library(BindingHeaders INTERFACE)
+target_include_directories(BindingHeaders
+    INTERFACE
+        ${CMP_INC}
+)
+target_link_libraries(BindingHeaders
+    INTERFACE
+        CommandSystem
+        ResourceSystem
+        godot::cpp
+)
+
+# Create the Godot extension target
 add_library(${CMP_NAME}
     SHARED
         ${CMP_SRC}
 )
 
-# Specify include directories for the library target
-target_include_directories(${CMP_NAME}
-    PRIVATE
-        ${CMP_INC}
-)
-
-# Link with libraries if needed
 target_link_libraries(${CMP_NAME}
     PRIVATE
         SimulationController

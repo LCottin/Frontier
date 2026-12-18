@@ -5,6 +5,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <string_view>
+#include <vector>
 
 namespace frontier::core::resource
 {
@@ -39,6 +40,8 @@ namespace frontier::core::resource
         Resource   resource;
         quantity_t quantity;
     };
+
+    using ResourceStacks = std::vector<ResourceStack>;
 
     inline constexpr std::array<ResourceInfo, constants::RESOURCE_COUNT> resource_info =
     {{

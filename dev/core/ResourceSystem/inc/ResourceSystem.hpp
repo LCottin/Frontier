@@ -25,6 +25,10 @@ namespace frontier::core::resource_system
                 const resource::Resource    resource,
                 const resource::quantity_t  quantity,
                 world::World               &world)    const noexcept;
+
+            resource::quantity_t findQuantity(
+                const resource::ResourceStacks &stacks,
+                const resource::Resource        resourceType) const noexcept;
     };
 }
 

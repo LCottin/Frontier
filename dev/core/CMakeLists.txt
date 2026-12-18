@@ -1,4 +1,5 @@
 add_subdirectory(Cell)
+add_subdirectory(CommandSystem)
 add_subdirectory(Inventory)
 add_subdirectory(MovementSystem)
 add_subdirectory(NeedsSystem)
