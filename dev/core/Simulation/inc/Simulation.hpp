@@ -2,15 +2,16 @@
 #define __SIMULATION_HPP__
 
 #include <cstdint>
+#include <map>
 #include <vector>
 
-#include "Time.hpp"
-#include "World.hpp"
-#include "Survivor.hpp"
-#include "NeedsSystem.hpp"
 #include "MovementSystem.hpp"
+#include "NeedsSystem.hpp"
 #include "Resource.hpp"
 #include "ResourceSystem.hpp"
+#include "Survivor.hpp"
+#include "Time.hpp"
+#include "World.hpp"
 
 namespace frontier::core::simulation
 {
@@ -46,8 +47,14 @@ namespace frontier::core::simulation
             const std::vector<survivor::Survivor> &getSurvivors(void) const noexcept;
 
             bool tryMoveSurvivor(
-                    survivor::survivorID_t     id,
-                    movement_system::Direction direction) noexcept;
+                    const survivor::survivorID_t     id,
+                    const movement_system::Direction direction) noexcept;
+
+            bool setMoveIntent(
+                    const survivor::survivorID_t     id,
+                    const movement_system::Direction direction);
+
+            void clearMoveIntent(const survivor::survivorID_t id) noexcept;
 
             simulation_snapshot_t getSnapshot(void) const noexcept;
 
@@ -75,6 +82,11 @@ namespace frontier::core::simulation
             movement_system::MovementSystem _MovementSystem;
             resource_system::ResourceSystem _ResourceSystem;
 
+            /* Per simulation (not global), ordered by id so updates are deterministic */
+            survivor::survivorID_t                                       _NextSurvivorId = 0U;
+            std::map<survivor::survivorID_t, movement_system::Direction> _MoveIntents;
+
+            void _ApplyMoveIntents(void) noexcept;
             void _RemoveDeadSurvivors(void) noexcept;
     };
 }
