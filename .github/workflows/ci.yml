@@ -68,6 +68,9 @@ jobs:
       - name: Compile integration tests
         run: make build_integration_tests
 
+      - name: Run clang-tidy
+        run: make lint
+
       - name: ccache statistics
         if: always()
         run: |
