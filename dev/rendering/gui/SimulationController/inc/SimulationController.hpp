@@ -48,11 +48,6 @@ namespace frontier::rendering::gui::simulation_controller
             bool startMoveSurvivor(const std::int64_t survivor_Id, const std::int64_t direction);
             void stopMoveSurvivor(const std::int64_t survivor_Id);
 
-            [[deprecated]] void moveSurvivorDown(const survivor::survivorID_t survivor_Id)     const noexcept;
-            [[deprecated]] void moveSurvivorUp(const survivor::survivorID_t survivor_Id)       const noexcept;
-            [[deprecated]] void moveSurvivorLeft(const survivor::survivorID_t survivor_Id)     const noexcept;
-            [[deprecated]] void moveSurvivorRight(const survivor::survivorID_t survivor_Id)    const noexcept;
-
             godot::Dictionary gatherResource(
                 const std::int64_t           survivor_Id,
                 const std::int64_t           resourceId,
