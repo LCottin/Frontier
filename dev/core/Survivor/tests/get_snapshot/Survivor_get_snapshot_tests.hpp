@@ -11,6 +11,7 @@
 namespace frontier::unit_test::survivor::test_data
 {
     using frontier::core::survivor::position_t;
+    using frontier::core::survivor::precise_position_t;
     using frontier::core::survivor::survivorID_t;
 
     namespace survivor_constants = frontier::core::survivor::constants;
@@ -43,6 +44,7 @@ namespace frontier::unit_test::survivor::test_data
         std::uint8_t health;
         std::uint8_t satiety;
         position_t   position;
+        precise_position_t precise_position;
     };
 
     struct SurvivorGetSnapshotScenario
@@ -71,7 +73,8 @@ namespace frontier::unit_test::survivor::test_data
                 .id       = 0,
                 .health   = 100,
                 .satiety  = 100,
-                .position = survivor_constants::INITIAL_POSITION
+                .position = survivor_constants::INITIAL_POSITION,
+                .precise_position = {50500, 50500}
             }
         },
         SurvivorGetSnapshotScenario
@@ -91,7 +94,8 @@ namespace frontier::unit_test::survivor::test_data
                 .id       = 42,
                 .health   = 83,
                 .satiety  = 71,
-                .position = {7, 11}
+                .position = {7, 11},
+                .precise_position = {7500, 11500}
             }
         }
     };

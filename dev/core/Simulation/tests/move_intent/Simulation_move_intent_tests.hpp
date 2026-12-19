@@ -16,8 +16,9 @@ namespace frontier::unit_test::simulation::test_data
         REJECT_UNKNOWN_SURVIVOR,
         ACCEPT_KNOWN_SURVIVOR,
         SETTING_DOES_NOT_MOVE,
-        UPDATE_ADVANCES_TICK,
+        UPDATE_APPLIES_MOVE_INTENT,
         CLEAR_UNKNOWN_INTENT,
+        CLEAR_KNOWN_INTENT,
         IDS_RESTART_AT_ZERO
     };
 
@@ -50,8 +51,8 @@ namespace frontier::unit_test::simulation::test_data
         },
         SimulationMoveIntentScenario
         {
-            .name      = "Update_with_an_intent_advances_the_tick",
-            .action    = SimulationMoveIntentAction::UPDATE_ADVANCES_TICK,
+            .name      = "Update_advances_the_survivor",
+            .action    = SimulationMoveIntentAction::UPDATE_APPLIES_MOVE_INTENT,
             .direction = Direction::WEST
         },
         SimulationMoveIntentScenario
@@ -59,6 +60,12 @@ namespace frontier::unit_test::simulation::test_data
             .name      = "Clearing_an_unknown_intent_is_harmless",
             .action    = SimulationMoveIntentAction::CLEAR_UNKNOWN_INTENT,
             .direction = Direction::NORTH
+        },
+        SimulationMoveIntentScenario
+        {
+            .name      = "Clearing_a_known_intent_stops_movement",
+            .action    = SimulationMoveIntentAction::CLEAR_KNOWN_INTENT,
+            .direction = Direction::WEST
         },
         SimulationMoveIntentScenario
         {

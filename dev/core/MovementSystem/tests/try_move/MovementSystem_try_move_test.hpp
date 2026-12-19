@@ -1,6 +1,8 @@
-#ifndef __MOVEMENTS_SYSTEM_TRY_MOVE_HPP__
-#define __MOVEMENTS_SYSTEM_TRY_MOVE_HPP__
+#ifndef __MOVEMENT_SYSTEM_ADVANCE_TESTS_HPP__
+#define __MOVEMENT_SYSTEM_ADVANCE_TESTS_HPP__
 
+#include <array>
+#include <cstdint>
 #include <string_view>
 
 #include "MovementSystem.hpp"
@@ -9,243 +11,116 @@ namespace frontier::unit_test::movement_system::test_data
 {
     using frontier::core::movement_system::Direction;
     using frontier::core::survivor::position_t;
+    using frontier::core::survivor::precise_position_t;
 
-
-    struct MovementSystemTryMoveInput
+    struct MovementSystemAdvanceInputs
     {
-        position_t position;
-        Direction  direction;
-        bool       destination_is_water = false;
+        precise_position_t position;
+        Direction         direction;
+        bool              water_cell_is_set = false;
+        position_t        water_cell        = {0U, 0U};
     };
 
-    struct MovementSystemTryMoveExpected
+    struct MovementSystemAdvanceExpected
     {
-        bool       success;
-        position_t position;
+        bool              moved;
+        precise_position_t position;
     };
 
-    struct MovementSystemTryMoveScenario
+    struct MovementSystemAdvanceScenario
     {
-        std::string_view               name;
-        MovementSystemTryMoveInput     inputs;
-        MovementSystemTryMoveExpected  expected;
+        std::string_view                 name;
+        MovementSystemAdvanceInputs      inputs;
+        MovementSystemAdvanceExpected   expected;
     };
 
-    constexpr std::array movement_system_try_move_scenarios
+    constexpr std::array movement_system_advance_scenarios
     {
-        // Nominal cases
-        MovementSystemTryMoveScenario
+        MovementSystemAdvanceScenario
         {
-            .name   = "Move_north",
-            .inputs =
-            {
-                .position  = {2, 2},
-                .direction = Direction::NORTH,
-            },
-            .expected =
-            {
-                .success  = true,
-                .position = {2, 1}
-            }
+            .name = "Move_north_one_tick",
+            .inputs = {{2500, 2500}, Direction::NORTH},
+            .expected = {true, {2500, 1500}}
         },
-
-        MovementSystemTryMoveScenario
+        MovementSystemAdvanceScenario
         {
-            .name   = "Move_south",
+            .name = "Move_south_one_tick",
+            .inputs = {{2500, 2500}, Direction::SOUTH},
+            .expected = {true, {2500, 3500}}
+        },
+        MovementSystemAdvanceScenario
+        {
+            .name = "Move_east_one_tick",
+            .inputs = {{2500, 2500}, Direction::EAST},
+            .expected = {true, {3500, 2500}}
+        },
+        MovementSystemAdvanceScenario
+        {
+            .name = "Move_west_one_tick",
+            .inputs = {{2500, 2500}, Direction::WEST},
+            .expected = {true, {1500, 2500}}
+        },
+        MovementSystemAdvanceScenario
+        {
+            .name = "Move_north_east_one_tick",
+            .inputs = {{2500, 2500}, Direction::NORTH_EAST},
+            .expected = {true, {3207, 1793}}
+        },
+        MovementSystemAdvanceScenario
+        {
+            .name = "Move_north_west_one_tick",
+            .inputs = {{2500, 2500}, Direction::NORTH_WEST},
+            .expected = {true, {1793, 1793}}
+        },
+        MovementSystemAdvanceScenario
+        {
+            .name = "Move_south_east_one_tick",
+            .inputs = {{2500, 2500}, Direction::SOUTH_EAST},
+            .expected = {true, {3207, 3207}}
+        },
+        MovementSystemAdvanceScenario
+        {
+            .name = "Move_south_west_one_tick",
+            .inputs = {{2500, 2500}, Direction::SOUTH_WEST},
+            .expected = {true, {1793, 3207}}
+        },
+        MovementSystemAdvanceScenario
+        {
+            .name = "Stop_at_water_edge",
             .inputs =
             {
-                .position  = {2, 2},
+                .position = {500, 500},
                 .direction = Direction::SOUTH,
+                .water_cell_is_set = true,
+                .water_cell = {0U, 1U}
             },
-            .expected =
-            {
-                .success  = true,
-                .position = {2, 3}
-            }
+            .expected = {true, {500, 750}}
         },
-
-        MovementSystemTryMoveScenario
+        MovementSystemAdvanceScenario
         {
-            .name   = "Move_east",
+            .name = "Clamp_to_west_world_boundary",
+            .inputs = {{500, 500}, Direction::WEST},
+            .expected = {true, {250, 500}}
+        },
+        MovementSystemAdvanceScenario
+        {
+            .name = "Slide_north_along_water_wall",
             .inputs =
             {
-                .position  = {2, 2},
-                .direction = Direction::EAST,
-            },
-            .expected =
-            {
-                .success  = true,
-                .position = {3, 2}
-            }
-        },
-
-        MovementSystemTryMoveScenario
-        {
-            .name   = "Move_west",
-            .inputs =
-            {
-                .position  = {2, 2},
-                .direction = Direction::WEST,
-            },
-            .expected =
-            {
-                .success  = true,
-                .position = {1, 2}
-            }
-        },
-
-        MovementSystemTryMoveScenario
-        {
-            .name   = "Move_north_east",
-            .inputs =
-            {
-                .position  = {2, 2},
+                .position = {1500, 1500},
                 .direction = Direction::NORTH_EAST,
+                .water_cell_is_set = true,
+                .water_cell = {2U, 1U}
             },
-            .expected =
-            {
-                .success  = true,
-                .position = {3, 1}
-            }
+            .expected = {true, {1750, 793}}
         },
-
-        MovementSystemTryMoveScenario
+        MovementSystemAdvanceScenario
         {
-            .name   = "Move_north_west",
-            .inputs =
-            {
-                .position  = {2, 2},
-                .direction = Direction::NORTH_WEST,
-            },
-            .expected =
-            {
-                .success  = true,
-                .position = {1, 1}
-            }
-        },
-
-        MovementSystemTryMoveScenario
-        {
-            .name   = "Move_south_east",
-            .inputs =
-            {
-                .position  = {2, 2},
-                .direction = Direction::SOUTH_EAST,
-            },
-            .expected =
-            {
-                .success  = true,
-                .position = {3, 3}
-            }
-        },
-
-        MovementSystemTryMoveScenario
-        {
-            .name   = "Move_south_west",
-            .inputs =
-            {
-                .position  = {2, 2},
-                .direction = Direction::SOUTH_WEST,
-            },
-            .expected =
-            {
-                .success  = true,
-                .position = {1, 3}
-            }
-        },
-
-        MovementSystemTryMoveScenario
-        {
-            .name   = "Move_water",
-            .inputs =
-            {
-                .position  = {0, 0},
-                .direction = Direction::SOUTH,
-                .destination_is_water = true
-            },
-            .expected =
-            {
-                .success  = false,
-                .position = {0, 0}
-            }
-        },
-
-        MovementSystemTryMoveScenario
-        {
-            .name   = "North_boundary",
-            .inputs =
-            {
-                .position  = {2, 0},
-                .direction = Direction::NORTH,
-            },
-            .expected =
-            {
-                .success  = false,
-                .position = {2, 0}
-            }
-        },
-
-        MovementSystemTryMoveScenario
-        {
-            .name   = "South_boundary",
-            .inputs =
-            {
-                .position  = {2, 4},
-                .direction = Direction::SOUTH,
-            },
-            .expected =
-            {
-                .success  = false,
-                .position = {2, 4}
-            }
-        },
-
-        MovementSystemTryMoveScenario
-        {
-            .name   = "East_boundary",
-            .inputs =
-            {
-                .position = {4, 2},
-                .direction = Direction::EAST,
-            },
-            .expected =
-            {
-                .success  = false,
-                .position = {4, 2}
-            }
-        },
-
-        MovementSystemTryMoveScenario
-        {
-            .name   = "West_boundary",
-            .inputs =
-            {
-                .position  = {0, 2},
-                .direction = Direction::WEST,
-            },
-            .expected =
-            {
-                .success  = false,
-                .position = {0, 2}
-            }
-        },
-
-        // Abnormal cases: invalid direction
-        MovementSystemTryMoveScenario
-        {
-            .name   = "Invalid_direction",
-            .inputs =
-            {
-                .position  = {2, 2},
-                .direction = static_cast<Direction>(255),
-            },
-            .expected =
-            {
-                .success  = false,
-                .position = {2, 2}
-            }
+            .name = "Invalid_direction_does_not_move",
+            .inputs = {{2500, 2500}, static_cast<Direction>(255)},
+            .expected = {false, {2500, 2500}}
         }
     };
 }
 
-#endif /* __MOVEMENTS_SYSTEM_TRY_MOVE_HPP__ */
+#endif /* __MOVEMENT_SYSTEM_ADVANCE_TESTS_HPP__ */

@@ -12,59 +12,58 @@ namespace frontier::unit_test::movement_system
     using frontier::core::cell::Cell;
     using frontier::core::terrain::Terrain;
 
-    class MovementSystemTryMoveTest:
+    class MovementSystemAdvanceTest:
         public ::testing::Test,
-        public ::testing::WithParamInterface<test_data::MovementSystemTryMoveScenario>
+        public ::testing::WithParamInterface<test_data::MovementSystemAdvanceScenario>
     {
     };
 
-    TEST_P(MovementSystemTryMoveTest, )
+    TEST_P(MovementSystemAdvanceTest, )
     {
         const auto& scenario = GetParam();
 
         World world{WorldConfig{.width = 5U, .height = 5U, .seed = 1234U}};
-
-        if (scenario.inputs.destination_is_water)
+        for (std::size_t y = 0U; y < world.getHeight(); ++y)
         {
-            world.getCell(0U, 1U) = Cell(Terrain::WATER);
-        }
-        else if (
-            (scenario.inputs.direction == test_data::Direction::NORTH_EAST)
-            || (scenario.inputs.direction == test_data::Direction::NORTH_WEST)
-            || (scenario.inputs.direction == test_data::Direction::SOUTH_EAST)
-            || (scenario.inputs.direction == test_data::Direction::SOUTH_WEST))
-        {
-            world.getCell(scenario.expected.position) = Cell(Terrain::GRASS);
+            for (std::size_t x = 0U; x < world.getWidth(); ++x)
+            {
+                world.getCell(x, y) = Cell(Terrain::GRASS);
+            }
         }
 
-        Survivor survivor(1, scenario.inputs.position);
-        survivor.moveTo(scenario.inputs.position);
+        if (scenario.inputs.water_cell_is_set)
+        {
+            world.getCell(scenario.inputs.water_cell) = Cell(Terrain::WATER);
+        }
+
+        Survivor survivor(1U);
+        survivor.moveToPrecise(scenario.inputs.position);
 
         const MovementSystem movement_system;
 
-        const bool result = movement_system.tryMove(
-                                                survivor,
-                                                scenario.inputs.direction,
-                                                world);
+        const bool result = movement_system.advance(
+            survivor,
+            scenario.inputs.direction,
+            world);
 
-        EXPECT_EQ(result, scenario.expected.success);
+        EXPECT_EQ(result, scenario.expected.moved);
 
         EXPECT_EQ(
-            survivor.getPosition().x,
+            survivor.getPrecisePosition().x,
             scenario.expected.position.x);
 
         EXPECT_EQ(
-            survivor.getPosition().y,
+            survivor.getPrecisePosition().y,
             scenario.expected.position.y);
     }
 
     INSTANTIATE_TEST_SUITE_P
     (
         Scenarios,
-        MovementSystemTryMoveTest,
-        ::testing::ValuesIn(test_data::movement_system_try_move_scenarios),
+        MovementSystemAdvanceTest,
+        ::testing::ValuesIn(test_data::movement_system_advance_scenarios),
         [](const ::testing::TestParamInfo<
-            test_data::MovementSystemTryMoveScenario>& scenario_info)
+            test_data::MovementSystemAdvanceScenario>& scenario_info)
         {
             return std::string(scenario_info.param.name);
         }

@@ -7,16 +7,16 @@
 
 namespace frontier::integration::simulation::test_data
 {
-    struct SimulationMoveInvalidPositionScenario
+    struct SimulationMoveBoundaryScenario
     {
         std::string_view name;
     };
 
-    constexpr std::array simulation_move_invalid_position_scenarios
+    constexpr std::array simulation_move_boundary_scenarios
     {
-        SimulationMoveInvalidPositionScenario
+        SimulationMoveBoundaryScenario
         {
-            .name = "Move_to_invalid_position",
+            .name = "Movement_stops_at_world_boundary",
         },
     };
 }

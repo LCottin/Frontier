@@ -47,6 +47,14 @@ namespace frontier::unit_test::survivor
             snapshot.position.y,
             scenario.expected.position.y);
 
+            EXPECT_EQ(
+                snapshot.precise_position.x,
+                scenario.expected.precise_position.x);
+
+            EXPECT_EQ(
+                snapshot.precise_position.y,
+                scenario.expected.precise_position.y);
+
         survivor.moveTo(scenario.inputs.position_after_snapshot);
 
         EXPECT_EQ(
@@ -56,6 +64,14 @@ namespace frontier::unit_test::survivor
         EXPECT_EQ(
             snapshot.position.y,
             scenario.expected.position.y);
+
+        EXPECT_EQ(
+            snapshot.precise_position.x,
+            scenario.expected.precise_position.x);
+
+        EXPECT_EQ(
+            snapshot.precise_position.y,
+            scenario.expected.precise_position.y);
     }
 
     INSTANTIATE_TEST_SUITE_P

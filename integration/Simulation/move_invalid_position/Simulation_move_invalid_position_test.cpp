@@ -6,50 +6,44 @@
 namespace frontier::integration::simulation::test_data
 {
     using frontier::core::simulation::Simulation;
-    using frontier::core::time::tick_t;
-    using frontier::core::survivor::Survivor;
-    using frontier::core::survivor::survivorID_t;
     using frontier::core::movement_system::Direction;
+    using frontier::core::world::WorldConfig;
 
-    class SimulationMoveInvalidPositionTest:
+    class SimulationMoveBoundaryTest:
         public ::testing::Test,
-        public ::testing::WithParamInterface<test_data::SimulationMoveInvalidPositionScenario>
+        public ::testing::WithParamInterface<test_data::SimulationMoveBoundaryScenario>
     {
     };
 
-    TEST_P(SimulationMoveInvalidPositionTest, )
+    TEST_P(SimulationMoveBoundaryTest, )
     {
-        Simulation simulation;
-        Survivor survivor     = simulation.getSurvivors().front();
-        const survivorID_t id = survivor.getID();
+        const auto& scenario = GetParam();
+        SCOPED_TRACE(std::string(scenario.name));
 
-        /* Top left corner */
-        survivor.moveTo({0, 0});
-        EXPECT_FALSE(
-            simulation.tryMoveSurvivor(
-                id,
-                Direction::NORTH));
+        Simulation simulation{
+            WorldConfig{.width = 5U, .height = 5U, .seed = 1U},
+            1U
+        };
+        auto* survivor = simulation.findSurvivorById(0U);
+        ASSERT_NE(survivor, nullptr);
+        survivor->moveTo({0U, 0U});
+        ASSERT_TRUE(simulation.getWorld().canMoveTo({0U, 0U}));
 
-        EXPECT_FALSE(
-            simulation.tryMoveSurvivor(
-                id,
-                Direction::WEST));
+        EXPECT_TRUE(simulation.tryMoveSurvivor(survivor->getID(), Direction::WEST));
+        EXPECT_EQ(survivor->getPrecisePosition().x, 250);
+        EXPECT_EQ(survivor->getPrecisePosition().y, 500);
 
-        EXPECT_EQ(
-            survivor.getPosition().x,
-            0U);
-
-        EXPECT_EQ(
-            survivor.getPosition().y,
-            0U);
+        EXPECT_FALSE(simulation.tryMoveSurvivor(survivor->getID(), Direction::WEST));
+        EXPECT_EQ(survivor->getPrecisePosition().x, 250);
+        EXPECT_EQ(survivor->getPrecisePosition().y, 500);
     }
 
     INSTANTIATE_TEST_SUITE_P
     (
         Scenarios,
-        SimulationMoveInvalidPositionTest,
-        ::testing::ValuesIn(test_data::simulation_move_invalid_position_scenarios),
-        [](const ::testing::TestParamInfo<test_data::SimulationMoveInvalidPositionScenario>& scenario_info)
+        SimulationMoveBoundaryTest,
+        ::testing::ValuesIn(test_data::simulation_move_boundary_scenarios),
+        [](const ::testing::TestParamInfo<test_data::SimulationMoveBoundaryScenario>& scenario_info)
         {
             return std::string(scenario_info.param.name);
         }

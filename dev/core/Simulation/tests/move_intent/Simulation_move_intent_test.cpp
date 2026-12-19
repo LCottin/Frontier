@@ -9,6 +9,7 @@ namespace frontier::unit_test::simulation
 {
     using frontier::core::simulation::Simulation;
     using frontier::core::survivor::survivorID_t;
+    using frontier::core::world::WorldConfig;
 
     class SimulationMoveIntentTest:
         public ::testing::Test,
@@ -50,20 +51,37 @@ namespace frontier::unit_test::simulation
 
                 EXPECT_EQ(before.position.x, after.position.x);
                 EXPECT_EQ(before.position.y, after.position.y);
+                EXPECT_EQ(before.precise_position.x, after.precise_position.x);
+                EXPECT_EQ(before.precise_position.y, after.precise_position.y);
                 break;
             }
 
-            case test_data::SimulationMoveIntentAction::UPDATE_ADVANCES_TICK:
+            case test_data::SimulationMoveIntentAction::UPDATE_APPLIES_MOVE_INTENT:
             {
-                Simulation simulation;
+                Simulation simulation{
+                    WorldConfig{.width = 5U, .height = 5U, .seed = 1U},
+                    1U
+                };
                 const survivorID_t id = simulation.getSurvivors().front().getID();
+                auto* survivor = simulation.findSurvivorById(id);
+                ASSERT_NE(survivor, nullptr);
+                survivor->moveTo({0U, 0U});
 
                 ASSERT_TRUE(simulation.setMoveIntent(id, scenario.direction));
 
-                const auto tick_before = simulation.getSnapshot().tick;
+                const auto before = simulation.getSnapshot();
                 simulation.update();
+                const auto after = simulation.getSnapshot();
 
-                EXPECT_EQ(simulation.getSnapshot().tick, tick_before + 1U);
+                EXPECT_EQ(after.tick, before.tick + 1U);
+                ASSERT_EQ(after.survivors_snapshot.size(), 1U);
+                EXPECT_EQ(after.survivors_snapshot.front().precise_position.x, 250);
+                EXPECT_EQ(after.survivors_snapshot.front().precise_position.y, 500);
+
+                simulation.update();
+                const auto after_second_update = simulation.getSnapshot();
+                EXPECT_EQ(after_second_update.survivors_snapshot.front().precise_position.x, 250);
+                EXPECT_EQ(after_second_update.survivors_snapshot.front().precise_position.y, 500);
                 break;
             }
 
@@ -72,6 +90,27 @@ namespace frontier::unit_test::simulation
                 Simulation simulation;
 
                 EXPECT_NO_THROW(simulation.clearMoveIntent(UINT32_MAX));
+                break;
+            }
+
+            case test_data::SimulationMoveIntentAction::CLEAR_KNOWN_INTENT:
+            {
+                Simulation simulation{
+                    WorldConfig{.width = 5U, .height = 5U, .seed = 1U},
+                    1U
+                };
+                const survivorID_t id = simulation.getSurvivors().front().getID();
+                auto* survivor = simulation.findSurvivorById(id);
+                ASSERT_NE(survivor, nullptr);
+                survivor->moveTo({0U, 0U});
+
+                ASSERT_TRUE(simulation.setMoveIntent(id, scenario.direction));
+                simulation.clearMoveIntent(id);
+                simulation.update();
+
+                const auto after = simulation.getSnapshot().survivors_snapshot.front();
+                EXPECT_EQ(after.precise_position.x, 500);
+                EXPECT_EQ(after.precise_position.y, 500);
                 break;
             }
 
