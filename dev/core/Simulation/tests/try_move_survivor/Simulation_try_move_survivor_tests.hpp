@@ -2,7 +2,6 @@
 #define __SIMULATION_TRY_MOVE_SURVIVOR_TESTS_HPP__
 
 #include <array>
-#include <cstdint>
 #include <string_view>
 
 #include "Simulation.hpp"
@@ -11,54 +10,33 @@ namespace frontier::unit_test::simulation::test_data
 {
     using frontier::core::movement_system::Direction;
 
-    struct SimulationTryMoveSurvivorInputs
+    enum class Action
     {
-        Direction direction;
+        REJECT_UNKNOWN_SURVIVOR,
+        ADVANCE_TO_WORLD_BOUNDARY
     };
 
     struct SimulationTryMoveSurvivorScenario
     {
-        std::string_view                    name;
-        SimulationTryMoveSurvivorInputs     inputs;
+        std::string_view name;
+        Action          action;
+        Direction       direction;
     };
 
     constexpr std::array simulation_try_move_survivor_scenarios
     {
         SimulationTryMoveSurvivorScenario
         {
-            .name   = "Move_north",
-            .inputs =
-            {
-                Direction::NORTH
-            },
+            .name      = "Unknown_survivor_is_rejected",
+            .action    = Action::REJECT_UNKNOWN_SURVIVOR,
+            .direction = Direction::WEST
         },
-
         SimulationTryMoveSurvivorScenario
         {
-            .name   = "Move_east",
-            .inputs =
-            {
-                Direction::EAST
-            },
-        },
-
-        SimulationTryMoveSurvivorScenario
-        {
-            .name   = "Move_south",
-            .inputs =
-            {
-                Direction::SOUTH
-            },
-        },
-
-        SimulationTryMoveSurvivorScenario
-        {
-            .name   = "Move_west",
-            .inputs =
-            {
-                Direction::WEST
-            },
-        },
+            .name      = "Movement_stops_at_world_boundary",
+            .action    = Action::ADVANCE_TO_WORLD_BOUNDARY,
+            .direction = Direction::WEST
+        }
     };
 }
 

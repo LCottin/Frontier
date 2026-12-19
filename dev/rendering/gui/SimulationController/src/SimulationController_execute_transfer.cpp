@@ -1,3 +1,4 @@
+#include "Binding.hpp"
 #include "SimulationController.hpp"
 
 #include <godot_cpp/variant/string.hpp>

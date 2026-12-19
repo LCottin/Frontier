@@ -19,11 +19,16 @@ namespace frontier::integration::simulation::test_data
     TEST_P(SimulationMoveInvalidDirectionTest, )
     {
         Simulation simulation;
+        const auto before = simulation.getSnapshot().survivors_snapshot.front().precise_position;
 
         EXPECT_FALSE(
             simulation.tryMoveSurvivor(
                 simulation.getSurvivors().front().getID(),
                 static_cast<Direction>(UINT8_MAX)));
+
+        const auto after = simulation.getSnapshot().survivors_snapshot.front().precise_position;
+        EXPECT_EQ(after.x, before.x);
+        EXPECT_EQ(after.y, before.y);
     }
 
     INSTANTIATE_TEST_SUITE_P

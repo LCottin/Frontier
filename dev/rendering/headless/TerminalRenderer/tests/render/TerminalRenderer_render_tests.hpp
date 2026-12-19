@@ -18,6 +18,7 @@ namespace frontier::unit_test::terminal_render::test_data
         std::uint64_t world_width;
         std::uint64_t world_height;
         seed_t        world_seed;
+        bool          verify_survivor_resources = false;
     };
 
     struct TerminalRendererExpected
@@ -100,6 +101,31 @@ namespace frontier::unit_test::terminal_render::test_data
                 .world_width  = world_constants::MAX_WIDTH,
                 .world_height = world_constants::MAX_HEIGHT,
                 .world_seed   = UINT32_MAX
+            },
+            .expected =
+            {
+                .tag_world_size      = "World:",
+                .tag_world_seed      = "Seed:",
+                .tag_world_legend    = "Legend:",
+                .tag_world_resources = "Resources:",
+                .tag_world_survivors = "Survivors:",
+                .tag_world_S         = "S",
+                .tag_world_ID        = "ID:",
+                .tag_world_health    = "Health:",
+                .tag_world_satiety   = "Satiety:",
+                .tag_survivor_inventory = "Inventory:",
+                .tag_survivor_resources = "Available resources:",
+            }
+        },
+        TerminalRendererScenario
+        {
+            .name   = "Survivor_cell_resources",
+            .inputs =
+            {
+                .world_width  = world_constants::MIN_WIDTH,
+                .world_height = world_constants::MIN_HEIGHT,
+                .world_seed   = world_constants::DEFAULT_SEED,
+                .verify_survivor_resources = true
             },
             .expected =
             {

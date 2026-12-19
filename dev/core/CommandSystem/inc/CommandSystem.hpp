@@ -6,8 +6,8 @@
 #include <variant>
 
 #include "Resource.hpp"
-#include "Survivor.hpp"
 #include "Simulation.hpp"
+#include "Survivor.hpp"
 
 
 namespace frontier::core::command_system
@@ -81,4 +81,4 @@ namespace frontier::core::command_system
     };
 }
 
-#endif /* __COMMAND_HPP__ */
+#endif /* __COMMAND_SYSTEM_HPP__ */

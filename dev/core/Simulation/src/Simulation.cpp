@@ -3,11 +3,8 @@
 namespace frontier::core::simulation
 {
     using namespace std;
-    using survivor::survivorID_t;
     using world::seed_t;
     using world::WorldConfig;
-
-    static survivorID_t G_survivor_id = 0;
 
     Simulation::Simulation(
         const WorldConfig &config,
@@ -18,10 +15,10 @@ namespace frontier::core::simulation
 
         for (size_t i = 0; i < survivors; i++)
         {
-            _Survivors.emplace_back(G_survivor_id);
-            _NeedsSystem.onSurvivorCreated(G_survivor_id);
+            _Survivors.emplace_back(_NextSurvivorId);
+            _NeedsSystem.onSurvivorCreated(_NextSurvivorId);
 
-            G_survivor_id += 1U;
+            _NextSurvivorId += 1U;
         }
     }
 }

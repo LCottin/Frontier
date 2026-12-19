@@ -51,6 +51,7 @@ namespace frontier::unit_test::command_system
         survivor::Survivor *target      = simulation.findSurvivorById(id);
 
         ASSERT_NE(target, nullptr);
+        target->moveTo({0U, 0U});
 
         if (scenario.inputs.ground_quantity > 0U)
         {

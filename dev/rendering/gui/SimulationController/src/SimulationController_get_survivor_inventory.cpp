@@ -1,5 +1,5 @@
+#include "Binding.hpp"
 #include "SimulationController.hpp"
-
 namespace frontier::rendering::gui::simulation_controller
 {
     namespace binding   = frontier::rendering::gui::binding;
@@ -9,13 +9,17 @@ namespace frontier::rendering::gui::simulation_controller
     {
         core::resource::ResourceStacks stacks;
 
-        const inventory::slots_t &slots = _Simulation->getSurvivorInventory(survivor_Id).getSlots();
-
-        for (const inventory::slot_t &slot: slots)
+        /* Unknown id (e.g. the selected survivor just died): empty inventory, no exception */
+        if ((_Simulation != nullptr) && (_Simulation->findSurvivorById(survivor_Id) != nullptr))
         {
-            if (slot.has_value() == true)
+            const inventory::slots_t &slots = _Simulation->getSurvivorInventory(survivor_Id).getSlots();
+
+            for (const inventory::slot_t &slot: slots)
             {
-                stacks.push_back(*slot);
+                if (slot.has_value() == true)
+                {
+                    stacks.push_back(*slot);
+                }
             }
         }
 

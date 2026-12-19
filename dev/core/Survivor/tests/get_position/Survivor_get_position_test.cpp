@@ -36,6 +36,14 @@ namespace frontier::unit_test::survivor
         EXPECT_EQ(
             survivor.getPosition().y,
             scenario.expected.position.y);
+
+        EXPECT_EQ(
+            survivor.getPrecisePosition().x,
+            scenario.expected.precise_position.x);
+
+        EXPECT_EQ(
+            survivor.getPrecisePosition().y,
+            scenario.expected.precise_position.y);
     }
 
     INSTANTIATE_TEST_SUITE_P

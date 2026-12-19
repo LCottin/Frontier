@@ -21,8 +21,14 @@ const SelectionManager  := preload("res://scripts/interaction/SelectionManager.g
 const SurvivorPicker    := preload("res://scripts/interaction/SurvivorPicker.gd")
 const MovementInput     := preload("res://scripts/interaction/MovementInput.gd")
 
+const TICK_DURATION       := 0.1
+const MAX_TICKS_PER_FRAME := 5
+
 @onready var simulation_controller = $SimulationController
 
+var accumulator :=     0.0
+var paused :=          false
+var speed:=            1.0
 var layout:            WorldLayout
 var survivor_picker:   SurvivorPicker
 var selection_manager: SelectionManager
@@ -61,6 +67,7 @@ func _ready() -> void:
 	add_child(LightingRig.new())
 	_create_terrain(world_config)
 	_create_ui()
+	_sync_survivor_views()
 	_refresh_view()
 
 
@@ -78,7 +85,29 @@ func _on_selection_changed(survivor_id: int) -> void:
 
 func _process(delta: float) -> void:
 	movement_input.process(delta)
+	if not paused:
+		accumulator += delta * speed
+		var ticks := 0
+		while accumulator >= TICK_DURATION and ticks < MAX_TICKS_PER_FRAME:
+			_step_simulation()
+			accumulator -= TICK_DURATION
+			ticks += 1
+		if ticks == MAX_TICKS_PER_FRAME:
+			accumulator = 0.0
 	_refresh_view()
+
+	# Position inside the current tick: what makes motion smooth at any frame rate.
+	var alpha := accumulator / TICK_DURATION
+	for view in survivor_views.values():
+		view.render(alpha)
+
+
+## One simulation tick. Every tick is pushed to the views, even when several
+## run in the same frame, so the interpolation always spans exactly one tick.
+func _step_simulation() -> void:
+	simulation_controller.update()
+	update_snapshot()
+	_sync_survivor_views()
 
 
 func _create_terrain(world_config: Dictionary) -> void:
@@ -140,7 +169,7 @@ func update_snapshot() -> void:
 
 
 func _on_advance_pressed() -> void:
-	simulation_controller.update()
+	_step_simulation()
 	_refresh_view()
 
 
@@ -153,29 +182,28 @@ func _refresh_view() -> void:
 	var lines := PackedStringArray()
 	lines.append("SETTLERS")
 	lines.append("")
+	if latest_snapshot["survivors"].is_empty():
+		lines.append("No survivors remain.")
+	info_label.text = "\n".join(lines)
 
+
+## Creates / removes the views to match the latest snapshot, then gives each one
+## the exact position of this tick.
+func _sync_survivor_views() -> void:
 	var alive_ids: Dictionary = {}
 	for survivor: Dictionary in latest_snapshot["survivors"]:
 		var survivor_id: int = survivor["id"]
-		var cell: Vector2    = survivor["position"]
 		alive_ids[survivor_id] = true
-		_update_survivor_visual(survivor_id, cell)
+
+		if not survivor_views.has(survivor_id):
+			var view := SurvivorView.new()
+			add_child(view)
+			view.setup(layout, survivor_id)
+			survivor_views[survivor_id] = view
+
+		survivor_views[survivor_id].push_state(survivor["precise_position"])
 
 	for survivor_id: int in survivor_views.keys():
 		if not alive_ids.has(survivor_id):
 			survivor_views[survivor_id].queue_free()
 			survivor_views.erase(survivor_id)
-
-	if alive_ids.is_empty():
-		lines.append("No survivors remain.")
-	info_label.text = "\n".join(lines)
-
-
-func _update_survivor_visual(survivor_id: int, cell: Vector2) -> void:
-	if not survivor_views.has(survivor_id):
-		var view := SurvivorView.new()
-		add_child(view)
-		view.setup(layout, survivor_id)
-		survivor_views[survivor_id] = view
-
-	survivor_views[survivor_id].show_at(cell)

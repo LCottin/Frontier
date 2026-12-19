@@ -30,6 +30,11 @@ namespace frontier::rendering::gui::simulation_controller
                     static_cast<godot::real_t>(survivor_snapshot.position.x),
                     static_cast<godot::real_t>(survivor_snapshot.position.y));
 
+                constexpr double scale = static_cast<double>(survivor::constants::SUBCELL_PER_CELL);
+                godot_survivor_snapshot["precise_position"] = godot::Vector2(
+                    static_cast<godot::real_t>((survivor_snapshot.precise_position.x / scale) - 0.5),
+                    static_cast<godot::real_t>((survivor_snapshot.precise_position.y / scale) - 0.5));
+
                 godot_survivors.push_back(godot_survivor_snapshot);
             }
 

@@ -9,6 +9,7 @@ namespace frontier::core::simulation
             if (!survivor.isAlive())
             {
                 _NeedsSystem.onSurvivorRemoved(survivor.getID());
+                _MoveIntents.erase(survivor.getID());
             }
         }
 

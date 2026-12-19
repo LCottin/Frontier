@@ -3,7 +3,9 @@ set(CMP_PATH ${CMAKE_CURRENT_SOURCE_DIR})
 
 # Source files of the library
 set(CMP_SRC
-    ${CMP_PATH}/src/MovementSystem_try_move.cpp
+    ${CMP_PATH}/src/MovementSystem_advance.cpp
+    ${CMP_PATH}/src/MovementSystem_can_occupy.cpp
+    ${CMP_PATH}/src/MovementSystem_move_along_axis.cpp
 )
 
 # Include directories of the library

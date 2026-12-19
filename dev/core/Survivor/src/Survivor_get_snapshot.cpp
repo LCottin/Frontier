@@ -6,10 +6,11 @@ namespace frontier::core::survivor
     {
         snapshot_t snapshot =
         {
-            .health   = _Health,
-            .satiety  = _Satiety,
-            .id       = _ID,
-            .position = _Position,
+            .health           = _Health,
+            .satiety          = _Satiety,
+            .id               = _ID,
+            .position         = _Position,
+            .precise_position = _PrecisePosition,
         };
 
         return snapshot;
