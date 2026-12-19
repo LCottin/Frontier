@@ -27,22 +27,6 @@ namespace frontier::rendering::gui::simulation_controller
             &SimulationController::stopMoveSurvivor);
 
         godot::ClassDB::bind_method(
-            godot::D_METHOD("moveSurvivorDown", "survivor_id"),
-            &SimulationController::moveSurvivorDown);
-
-        godot::ClassDB::bind_method(
-            godot::D_METHOD("moveSurvivorUp", "survivor_id"),
-            &SimulationController::moveSurvivorUp);
-
-        godot::ClassDB::bind_method(
-            godot::D_METHOD("moveSurvivorLeft", "survivor_id"),
-            &SimulationController::moveSurvivorLeft);
-
-        godot::ClassDB::bind_method(
-            godot::D_METHOD("moveSurvivorRight", "survivor_id"),
-            &SimulationController::moveSurvivorRight);
-
-        godot::ClassDB::bind_method(
             godot::D_METHOD("getSurvivorInventory", "survivor_id"),
             &SimulationController::getSurvivorInventory);
 
