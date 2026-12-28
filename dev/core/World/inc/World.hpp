@@ -2,6 +2,7 @@
 #define __WORLD_HPP__
 
 #include <cstdint>
+#include <optional>
 #include <vector>
 
 #include "Cell.hpp"
@@ -12,13 +13,19 @@ namespace frontier::core::world
 {
     namespace constants
     {
-        inline constexpr std::size_t   MIN_WIDTH      =    1U;
-        inline constexpr std::size_t   MIN_HEIGHT     =    1U;
-        inline constexpr std::size_t   DEFAULT_WIDTH  =  800U;
-        inline constexpr std::size_t   DEFAULT_HEIGHT =  600U;
-        inline constexpr std::uint32_t DEFAULT_SEED   =    0U;
-        inline constexpr std::size_t   MAX_WIDTH      = 1920U;
-        inline constexpr std::size_t   MAX_HEIGHT     = 1080U;
+        inline constexpr std::size_t    MIN_WIDTH                   =    1U;
+        inline constexpr std::size_t    MIN_HEIGHT                  =    1U;
+        inline constexpr std::size_t    DEFAULT_WIDTH               =  800U;
+        inline constexpr std::size_t    DEFAULT_HEIGHT              =  600U;
+        inline constexpr std::uint32_t  DEFAULT_SEED                =    0U;
+        inline constexpr std::size_t    MAX_WIDTH                   = 1920U;
+        inline constexpr std::size_t    MAX_HEIGHT                  = 1080U;
+        inline constexpr std::size_t    DEFAULT_SMOOTHING_PASSES    =    2U;
+        inline constexpr double         DEFAULT_WATER_RATIO         =   0.20;
+        inline constexpr double         DEFAULT_FOREST_RATIO        =   0.35;
+        inline constexpr double         DEFAULT_ELEVATION_SCALE     =  24.0;
+        inline constexpr double         DEFAULT_MOISTURE_SCALE      =  16.0;
+        inline constexpr double         DEFAULT_ISLAND_STRENGTH     =   0.0;
     }
 
     namespace cell     = frontier::core::cell;
@@ -29,9 +36,15 @@ namespace frontier::core::world
 
     struct WorldConfig
     {
-        std::size_t width  = constants::DEFAULT_WIDTH;
-        std::size_t height = constants::DEFAULT_HEIGHT;
-        seed_t      seed   = constants::DEFAULT_SEED;
+        std::size_t width           = constants::DEFAULT_WIDTH;
+        std::size_t height          = constants::DEFAULT_HEIGHT;
+        seed_t      seed            = constants::DEFAULT_SEED;
+        double      waterRatio      = constants::DEFAULT_WATER_RATIO;
+        double      forestRatio     = constants::DEFAULT_FOREST_RATIO;
+        double      elevationScale  = constants::DEFAULT_ELEVATION_SCALE;
+        double      moistureScale   = constants::DEFAULT_MOISTURE_SCALE;
+        double      islandStrength  = constants::DEFAULT_ISLAND_STRENGTH;
+        std::size_t smoothingPasses = constants::DEFAULT_SMOOTHING_PASSES;
     };
 
     class World
@@ -51,6 +64,7 @@ namespace frontier::core::world
             cell::Cell       &getCell(
                                 const std::size_t row,
                                 const std::size_t line);
+            std::optional<survivor::position_t> findSpawnCell(void)                const noexcept;
 
         private:
             WorldConfig             _WorldConfig;
@@ -62,7 +76,8 @@ namespace frontier::core::world
                     const std::size_t row,
                     const std::size_t line)                   const noexcept;
 
-            bool _IsCellWalkable(const terrain::Terrain cell) const noexcept;
+            std::optional<survivor::position_t> _FindNearestCell(const terrain::Terrain kind) const noexcept;
+            bool                                _IsCellWalkable(const terrain::Terrain cell)  const noexcept;
     };
 }
 

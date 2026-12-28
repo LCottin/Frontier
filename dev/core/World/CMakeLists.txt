@@ -9,6 +9,8 @@ set(CMP_SRC
     ${CMP_PATH}/src/World_get_width.cpp
     ${CMP_PATH}/src/World_get_height.cpp
     ${CMP_PATH}/src/World_get_seed.cpp
+    ${CMP_PATH}/src/World_find_spawn_cell.cpp
+    ${CMP_PATH}/src/World_find_nearest_cell.cpp
     ${CMP_PATH}/src/World_is_cell_walkable.cpp
     ${CMP_PATH}/src/World_is_position_inside.cpp
     ${CMP_PATH}/src/World.cpp
