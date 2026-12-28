@@ -2,6 +2,7 @@ set(WORLD_TEST_NAME_LIST
     can_move_to
     construction_error
     construction_nominal
+    find_spawn_cell
     generate
     generate_resources
     get_cell
